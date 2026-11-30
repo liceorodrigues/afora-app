@@ -6,6 +6,12 @@ import React from 'react';
 export default function Screens({ vm }) {
   return (
     <>
+      {vm.th.vip ? (<>
+        {vm.vipShine}
+      </>) : null}
+      {vm.isNormal ? (<>
+        {vm.normalShine}
+      </>) : null}
       {vm.show.splash ? (<>
         <div onClick={vm.skipSplash} style={{ position: "absolute", inset: "0", background: "#4d2535", cursor: "pointer", overflow: "hidden" }}>
           <img src="assets/catedral.jpg" alt="" style={{ position: "absolute", left: "0", right: "0", bottom: "0", width: "100%", height: "64%", objectFit: "cover", opacity: vm.splash.imgOpacity, transform: vm.splash.imgScale, transition: "opacity 1.8s ease,transform 4s ease" }} />
@@ -84,8 +90,8 @@ export default function Screens({ vm }) {
       {vm.show.home ? (<>
         <div style={{ position: "absolute", inset: "0", overflowY: "auto", padding: "calc(var(--st) + 8px) 0 112px", scrollbarWidth: "none" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "6px 20px 0" }}>
-            <img src="assets/logo-vinho.png" alt="AFORA" style={{ width: "84px", display: "block" }} />
-            <button onClick={vm.openLocation} style={{ display: "flex", alignItems: "center", gap: "3px", border: "0", background: "none", padding: "6px 4px", font: "500 13px 'Glacial Indifference',sans-serif", color: "#6b5660", cursor: "pointer" }}>
+            <img src={vm.th.logo} alt="AFORA" style={{ width: "84px", display: "block" }} />
+            <button onClick={vm.openLocation} style={{ display: "flex", alignItems: "center", gap: "3px", border: "0", background: "none", padding: "6px 4px", font: "500 13px 'Glacial Indifference',sans-serif", color: vm.th.ink2, cursor: "pointer" }}>
               <span style={{ display: "flex" }}>
                 {vm.ic.pinSm}
               </span>
@@ -95,12 +101,12 @@ export default function Screens({ vm }) {
               </span>
             </button>
             <div style={{ flex: "1" }}></div>
-            <button onClick={vm.openSearch} aria-label="Pesquisar" style={{ width: "40px", height: "40px", borderRadius: "50%", border: "0", background: "transparent", color: "#4d2535", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+            <button onClick={vm.openSearch} aria-label="Pesquisar" style={{ width: "40px", height: "40px", borderRadius: "50%", border: "0", background: "transparent", color: vm.th.ink, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
               {vm.ic.search}
             </button>
-            <button onClick={vm.goProfile} aria-label="Perfil" style={{ width: "38px", height: "38px", borderRadius: "50%", border: "1px solid rgba(77,37,53,.2)", background: "#e3d3c1", color: "#4d2535", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", overflow: "hidden", padding: "0" }}>
+            <button onClick={vm.goProfile} aria-label="Perfil" style={{ width: "38px", height: "38px", borderRadius: "50%", border: `1px solid ${vm.th.line2}`, background: "#e3d3c1", color: vm.th.ink, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", overflow: "hidden", padding: "0" }}>
               {vm.logged ? (<>
-                <img src="assets/avatar.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <img src="assets/avatar-perfil.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </>) : null}
               {vm.notLogged ? (<>
                 <span style={{ display: "flex" }}>
@@ -110,22 +116,41 @@ export default function Screens({ vm }) {
             </button>
           </div>
           <div style={{ padding: "18px 20px 18px", display: "flex", flexDirection: "column", gap: "6px" }}>
-            <span style={{ font: "600 10.5px 'Glacial Indifference',sans-serif", letterSpacing: ".18em", color: "#8c2f4f" }}>
+            <span style={{ font: "600 10.5px 'Glacial Indifference',sans-serif", letterSpacing: ".18em", color: vm.th.accent }}>
               {vm.todayLabel}
             </span>
-            <h1 style={{ margin: "0", font: "400 28px/1.15 'TAN Aegean','Gilda Display',serif", color: "#4d2535", textWrap: "pretty" }}>
+            <h1 style={{ margin: "0", font: "400 28px/1.15 'TAN Aegean','Gilda Display',serif", color: vm.th.ink, textWrap: "pretty" }}>
               {vm.greeting}
             </h1>
             {vm.notLogged ? (<>
-              <button onClick={vm.login} style={{ alignSelf: "flex-start", border: "0", background: "none", padding: "2px 0", font: "500 13px 'Glacial Indifference',sans-serif", color: "#6b5660", cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+              <button onClick={vm.login} style={{ alignSelf: "flex-start", border: "0", background: "none", padding: "2px 0", font: "500 13px 'Glacial Indifference',sans-serif", color: vm.th.ink2, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>
                 {"Entre para salvar favoritos e ver seus ingressos"}
               </button>
             </>) : null}
           </div>
+          {vm.subscribed ? (<>
+            <button onClick={vm.goBenefits} style={{ margin: "0 16px 14px", width: "calc(100% - 32px)", display: "flex", alignItems: "center", gap: "14px", padding: "14px 16px", borderRadius: "20px", border: "1px solid rgba(192,213,143,.4)", background: "linear-gradient(135deg,#2c1d24,#1f151a)", color: "#eee0d1", textAlign: "left", cursor: "pointer" }}>
+              <img src="assets/mono-verde.png" alt="" style={{ height: "40px", display: "block", flex: "none" }} />
+              <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "3px" }}>
+                <span style={{ font: "700 10px 'Glacial Indifference',sans-serif", letterSpacing: ".2em", color: "#c0d58f" }}>
+                  {"MEMBRO AFORA CLUB"}
+                </span>
+                <span style={{ font: "400 16px/1.25 'TAN Aegean','Gilda Display',serif" }}>
+                  {"2 experiências incluídas em dezembro"}
+                </span>
+                <span style={{ font: "400 12px 'Glacial Indifference',sans-serif", color: "#bba9b0" }}>
+                  {"Seu brinde do mês está a caminho"}
+                </span>
+              </span>
+              <span style={{ display: "flex", color: "#c0d58f" }}>
+                {vm.ic.rightSm}
+              </span>
+            </button>
+          </>) : null}
           <div onClick={vm.hero.open} style={{ position: "relative", margin: "0 16px", height: "420px", borderRadius: "26px", overflow: "hidden", cursor: "pointer", background: "#4d2535" }}>
             <img src={vm.hero.img} alt={vm.hero.title} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
             <div style={{ position: "absolute", inset: "0", background: "linear-gradient(180deg,rgba(77,37,53,0) 30%,rgba(77,37,53,.55) 58%,rgba(45,26,34,.94) 100%)" }}></div>
-            <span style={{ position: "absolute", top: "16px", left: "16px", padding: "6px 11px", borderRadius: "999px", background: "rgba(238,224,209,.92)", color: "#4d2535", font: "600 10.5px 'Glacial Indifference',sans-serif", letterSpacing: ".12em" }}>
+            <span style={{ position: "absolute", top: "16px", left: "16px", padding: "6px 11px", borderRadius: "999px", background: "#c0d58f", color: "#2d3a47", font: "700 10.5px 'Glacial Indifference',sans-serif", letterSpacing: ".12em" }}>
               {"EM DESTAQUE"}
             </span>
             <button onClick={vm.hero.toggleFav} aria-label="Favoritar" style={{ position: "absolute", top: "12px", right: "12px", width: "40px", height: "40px", borderRadius: "50%", border: "0", background: "rgba(238,224,209,.92)", color: vm.hero.favColor, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
@@ -169,14 +194,14 @@ export default function Screens({ vm }) {
           </button>
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "12px", padding: "0 20px", margin: "38px 0 14px" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-              <h2 style={{ margin: "0", font: "400 23px/1.15 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+              <h2 style={{ margin: "0", font: "400 23px/1.15 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                 {"Experiências para descobrir"}
               </h2>
-              <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {"Escolhidas para tirar você da rotina"}
               </span>
             </div>
-            <button onClick={vm.goExploreTab} style={{ border: "0", background: "none", padding: "0", font: "600 13px 'Glacial Indifference',sans-serif", color: "#8c2f4f", cursor: "pointer", whiteSpace: "nowrap" }}>
+            <button onClick={vm.goExploreTab} style={{ border: "0", background: "none", padding: "0", font: "600 13px 'Glacial Indifference',sans-serif", color: vm.th.accent, cursor: "pointer", whiteSpace: "nowrap" }}>
               {"Ver todas"}
             </button>
           </div>
@@ -188,18 +213,18 @@ export default function Screens({ vm }) {
                   <button onClick={e.toggleFav} aria-label="Favoritar" style={{ position: "absolute", top: "10px", right: "10px", width: "36px", height: "36px", borderRadius: "50%", border: "0", background: "rgba(238,224,209,.92)", color: e.favColor, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
                     {e.favIcon}
                   </button>
-                  <span style={{ position: "absolute", left: "10px", bottom: "10px", padding: "5px 10px", borderRadius: "999px", background: "rgba(77,37,53,.85)", color: "#eee0d1", font: "600 10px 'Glacial Indifference',sans-serif", letterSpacing: ".08em" }}>
+                  <span style={{ position: "absolute", left: "10px", bottom: "10px", padding: "5px 10px", borderRadius: "999px", background: vm.th.tint2, color: "#eee0d1", font: "600 10px 'Glacial Indifference',sans-serif", letterSpacing: ".08em" }}>
                     {e.catLabelUp}
                   </span>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "3px", padding: "0 2px" }}>
-                  <span style={{ font: "400 18px/1.2 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                  <span style={{ font: "400 18px/1.2 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                     {e.title}
                   </span>
-                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {e.dateTime}{" · "}{e.region}
                   </span>
-                  <span style={{ font: "600 13.5px 'Glacial Indifference',sans-serif", color: "#4d2535", marginTop: "2px" }}>
+                  <span style={{ font: "600 13.5px 'Glacial Indifference',sans-serif", color: vm.th.ink, marginTop: "2px" }}>
                     {e.priceLabel}
                   </span>
                 </div>
@@ -208,50 +233,50 @@ export default function Screens({ vm }) {
           </div>
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "12px", padding: "0 20px", margin: "40px 0 6px" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-              <h2 style={{ margin: "0", font: "400 23px/1.15 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+              <h2 style={{ margin: "0", font: "400 23px/1.15 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                 {"Acontece em Brasília"}
               </h2>
-              <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {"A agenda dos próximos dias"}
               </span>
             </div>
-            <button onClick={vm.goExploreTab} style={{ border: "0", background: "none", padding: "0", font: "600 13px 'Glacial Indifference',sans-serif", color: "#8c2f4f", cursor: "pointer", whiteSpace: "nowrap" }}>
+            <button onClick={vm.goExploreTab} style={{ border: "0", background: "none", padding: "0", font: "600 13px 'Glacial Indifference',sans-serif", color: vm.th.accent, cursor: "pointer", whiteSpace: "nowrap" }}>
               {"Agenda"}
             </button>
           </div>
           <div style={{ display: "flex", flexDirection: "column", padding: "0 20px" }}>
             {(vm.happening || []).map((e, i2) => (<React.Fragment key={i2}>
-              <div onClick={e.open} style={{ display: "flex", alignItems: "center", gap: "16px", padding: "14px 0", borderBottom: "1px solid rgba(77,37,53,.1)", cursor: "pointer" }}>
+              <div onClick={e.open} style={{ display: "flex", alignItems: "center", gap: "16px", padding: "14px 0", borderBottom: `1px solid ${vm.th.line}`, cursor: "pointer" }}>
                 <div style={{ width: "46px", flex: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: "1px" }}>
-                  <span style={{ font: "600 10px 'Glacial Indifference',sans-serif", letterSpacing: ".12em", color: "#8c2f4f" }}>
+                  <span style={{ font: "600 10px 'Glacial Indifference',sans-serif", letterSpacing: ".12em", color: vm.th.accent }}>
                     {e.dow3}
                   </span>
-                  <span style={{ font: "400 28px/1 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                  <span style={{ font: "400 28px/1 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                     {e.dayNum}
                   </span>
-                  <span style={{ font: "500 10px 'Glacial Indifference',sans-serif", letterSpacing: ".12em", color: "#6b5660" }}>
+                  <span style={{ font: "500 10px 'Glacial Indifference',sans-serif", letterSpacing: ".12em", color: vm.th.ink2 }}>
                     {"DEZ"}
                   </span>
                 </div>
                 <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
-                  <span style={{ font: "600 15px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                  <span style={{ font: "600 15px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                     {e.title}
                   </span>
-                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {e.time}{" · "}{e.region}{" · "}{e.partnerName}
                   </span>
                 </div>
-                <span style={{ font: "600 13px 'Glacial Indifference',sans-serif", color: "#4d2535", whiteSpace: "nowrap" }}>
+                <span style={{ font: "600 13px 'Glacial Indifference',sans-serif", color: vm.th.ink, whiteSpace: "nowrap" }}>
                   {e.priceLabel}
                 </span>
               </div>
             </React.Fragment>))}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "4px", padding: "0 20px", margin: "40px 0 14px" }}>
-            <h2 style={{ margin: "0", font: "400 23px/1.15 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <h2 style={{ margin: "0", font: "400 23px/1.15 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {"Para sair da rotina"}
             </h2>
-            <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+            <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
               {"Comece pelo que você está com vontade de fazer"}
             </span>
           </div>
@@ -274,10 +299,10 @@ export default function Screens({ vm }) {
           </div>
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "12px", padding: "0 20px", margin: "40px 0 14px" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-              <h2 style={{ margin: "0", font: "400 23px/1.15 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+              <h2 style={{ margin: "0", font: "400 23px/1.15 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                 {"Experiências perto de você"}
               </h2>
-              <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {"A partir da Asa Sul · localização simulada"}
               </span>
             </div>
@@ -299,17 +324,17 @@ export default function Screens({ vm }) {
           </div>
           <div style={{ display: "flex", flexDirection: "column", padding: "6px 20px 0" }}>
             {(vm.nearby || []).map((e, i5) => (<React.Fragment key={i5}>
-              <div onClick={e.open} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "12px 0", borderBottom: "1px solid rgba(77,37,53,.1)", cursor: "pointer" }}>
+              <div onClick={e.open} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "12px 0", borderBottom: `1px solid ${vm.th.line}`, cursor: "pointer" }}>
                 <img src={e.img} alt="" style={{ width: "56px", height: "56px", borderRadius: "14px", objectFit: "cover", flex: "none" }} />
                 <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
-                  <span style={{ font: "600 14.5px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                  <span style={{ font: "600 14.5px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                     {e.title}
                   </span>
-                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {e.distLabel}{" · "}{e.region}{" · "}{e.dateLabel}
                   </span>
                 </div>
-                <span style={{ font: "600 13px 'Glacial Indifference',sans-serif", color: "#4d2535", whiteSpace: "nowrap" }}>
+                <span style={{ font: "600 13px 'Glacial Indifference',sans-serif", color: vm.th.ink, whiteSpace: "nowrap" }}>
                   {e.priceLabel}
                 </span>
               </div>
@@ -317,21 +342,21 @@ export default function Screens({ vm }) {
           </div>
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "12px", padding: "0 20px", margin: "40px 0 16px" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-              <h2 style={{ margin: "0", font: "400 23px/1.15 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+              <h2 style={{ margin: "0", font: "400 23px/1.15 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                 {"Parceiros AFORA"}
               </h2>
-              <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {"Negócios locais que fazem a cidade acontecer"}
               </span>
             </div>
-            <button onClick={vm.goBenefits} style={{ border: "0", background: "none", padding: "0", font: "600 13px 'Glacial Indifference',sans-serif", color: "#8c2f4f", cursor: "pointer", whiteSpace: "nowrap" }}>
+            <button onClick={vm.goBenefits} style={{ border: "0", background: "none", padding: "0", font: "600 13px 'Glacial Indifference',sans-serif", color: vm.th.accent, cursor: "pointer", whiteSpace: "nowrap" }}>
               {"Benefícios"}
             </button>
           </div>
           <div style={{ display: "flex", gap: "16px", overflowX: "auto", padding: "0 20px 4px", scrollbarWidth: "none" }}>
             {(vm.partnersRow || []).map((p, i6) => (<React.Fragment key={i6}>
               <button onClick={p.open} style={{ flex: "none", width: "84px", border: "0", background: "none", padding: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", cursor: "pointer", textAlign: "center" }}>
-                <span style={{ width: "72px", height: "72px", borderRadius: "50%", background: p.bg, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", border: "1px solid rgba(77,37,53,.15)" }}>
+                <span style={{ width: "72px", height: "72px", borderRadius: "50%", background: p.bg, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", border: `1px solid ${vm.th.line}` }}>
                   {p.hasImg ? (<>
                     <img src={p.img} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                   </>) : null}
@@ -341,36 +366,36 @@ export default function Screens({ vm }) {
                     </span>
                   </>) : null}
                 </span>
-                <span style={{ font: "600 11.5px/1.25 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                <span style={{ font: "600 11.5px/1.25 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                   {p.name}
                 </span>
               </button>
             </React.Fragment>))}
           </div>
-          <button onClick={vm.openSub} style={{ margin: "40px 20px 0", width: "calc(100% - 40px)", display: "flex", gap: "14px", alignItems: "flex-start", padding: "18px", border: "1px solid rgba(77,37,53,.2)", borderRadius: "20px", background: "transparent", textAlign: "left", cursor: "pointer", color: "#4d2535" }}>
-            <span style={{ display: "flex", color: "#8c2f4f", paddingTop: "2px" }}>
+          <button onClick={vm.openSub} style={{ margin: "40px 20px 0", width: "calc(100% - 40px)", display: "flex", gap: "14px", alignItems: "flex-start", padding: "18px", border: `1px solid ${vm.th.line2}`, borderRadius: "20px", background: "transparent", textAlign: "left", cursor: "pointer", color: vm.th.ink }}>
+            <span style={{ display: "flex", color: vm.th.accent, paddingTop: "2px" }}>
               {vm.ic.starFill}
             </span>
             <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "4px" }}>
               <span style={{ font: "400 18px 'TAN Aegean','Gilda Display',serif" }}>
                 {"AFORA CLUB · R$ 79,90/mês"}
               </span>
-              <span style={{ font: "400 13px/1.45 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "400 13px/1.45 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {"Duas experiências presenciais por mês, brinde físico e benefícios em parceiros. É opcional: ingressos avulsos seguem disponíveis para todos."}
               </span>
-              <span style={{ font: "600 13px 'Glacial Indifference',sans-serif", color: "#8c2f4f", marginTop: "4px" }}>
+              <span style={{ font: "600 13px 'Glacial Indifference',sans-serif", color: vm.th.accent, marginTop: "4px" }}>
                 {"Conhecer a assinatura"}
               </span>
             </span>
           </button>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "10px", padding: "44px 32px 8px", textAlign: "center" }}>
             <img src="assets/mono-vinho.png" alt="" style={{ height: "38px", display: "block" }} />
-            <p style={{ margin: "0", font: "italic 400 17px/1.4 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <p style={{ margin: "0", font: "italic 400 17px/1.4 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {"A vida acontece quando"}
               <br />
               {"você sai do automático."}
             </p>
-            <span style={{ font: "400 11px/1.5 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+            <span style={{ font: "400 11px/1.5 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
               {"Eventos, parceiros, preços e endereços deste protótipo são fictícios e demonstrativos."}
             </span>
           </div>
@@ -379,34 +404,34 @@ export default function Screens({ vm }) {
       {vm.show.explore ? (<>
         <div style={{ position: "absolute", inset: "0", overflowY: "auto", padding: "calc(var(--st) + 8px) 0 112px", scrollbarWidth: "none" }}>
           <div style={{ padding: "10px 20px 0", display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
-            <h1 style={{ margin: "0", font: "400 30px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <h1 style={{ margin: "0", font: "400 30px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {"Explorar"}
             </h1>
-            <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+            <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
               {"Brasília"}
             </span>
           </div>
           <div style={{ display: "flex", gap: "8px", padding: "14px 20px 0" }}>
-            <div style={{ flex: "1", display: "flex", alignItems: "center", gap: "8px", height: "48px", padding: "0 14px", borderRadius: "999px", background: "#f6ede3", border: "1px solid rgba(77,37,53,.14)", color: "#6b5660" }}>
+            <div style={{ flex: "1", display: "flex", alignItems: "center", gap: "8px", height: "48px", padding: "0 14px", borderRadius: "999px", background: vm.th.surf, border: `1px solid ${vm.th.line}`, color: vm.th.ink2 }}>
               <span style={{ display: "flex" }}>
                 {vm.ic.search}
               </span>
-              <input ref={vm.searchRef} value={vm.q} onChange={vm.onQ} placeholder="Eventos, lugares e parceiros" style={{ flex: "1", minWidth: "0", border: "0", background: "transparent", outline: "none", font: "400 15px 'Glacial Indifference',sans-serif", color: "#4d2535" }} />
+              <input ref={vm.searchRef} value={vm.q} onChange={vm.onQ} placeholder="Eventos, lugares e parceiros" style={{ flex: "1", minWidth: "0", border: "0", background: "transparent", outline: "none", font: "400 15px 'Glacial Indifference',sans-serif", color: vm.th.ink }} />
               {vm.hasQ ? (<>
-                <button onClick={vm.clearQ} aria-label="Limpar" style={{ width: "24px", height: "24px", borderRadius: "50%", border: "0", background: "rgba(77,37,53,.12)", color: "#4d2535", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", padding: "0" }}>
+                <button onClick={vm.clearQ} aria-label="Limpar" style={{ width: "24px", height: "24px", borderRadius: "50%", border: "0", background: vm.th.tint2, color: vm.th.ink, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", padding: "0" }}>
                   {vm.ic.closeSm}
                 </button>
               </>) : null}
             </div>
-            <button onClick={vm.openFilters} aria-label="Filtros" style={{ position: "relative", width: "48px", height: "48px", borderRadius: "50%", border: "1px solid rgba(77,37,53,.14)", background: "#f6ede3", color: "#4d2535", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+            <button onClick={vm.openFilters} aria-label="Filtros" style={{ position: "relative", width: "48px", height: "48px", borderRadius: "50%", border: `1px solid ${vm.th.line}`, background: vm.th.surf, color: vm.th.ink, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
               {vm.ic.sliders}
               {vm.hasFilterCount ? (<>
-                <span style={{ position: "absolute", top: "-2px", right: "-2px", minWidth: "18px", height: "18px", borderRadius: "9px", background: "#8c2f4f", color: "#eee0d1", font: "700 10px/18px 'Glacial Indifference',sans-serif", textAlign: "center" }}>
+                <span style={{ position: "absolute", top: "-2px", right: "-2px", minWidth: "18px", height: "18px", borderRadius: "9px", background: "#c0d58f", color: "#2d3a47", font: "700 10px/18px 'Glacial Indifference',sans-serif", textAlign: "center" }}>
                   {vm.filterCount}
                 </span>
               </>) : null}
             </button>
-            <button onClick={vm.openMapHome} aria-label="Mapa" style={{ width: "48px", height: "48px", borderRadius: "50%", border: "1px solid rgba(77,37,53,.14)", background: "#f6ede3", color: "#4d2535", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+            <button onClick={vm.openMapHome} aria-label="Mapa" style={{ width: "48px", height: "48px", borderRadius: "50%", border: `1px solid ${vm.th.line}`, background: vm.th.surf, color: vm.th.ink, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
               {vm.ic.map}
             </button>
           </div>
@@ -427,7 +452,7 @@ export default function Screens({ vm }) {
                   </span>
                 </button>
               </React.Fragment>))}
-              <button onClick={vm.clearFilters} style={{ border: "0", background: "none", font: "600 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f", cursor: "pointer", padding: "0 6px" }}>
+              <button onClick={vm.clearFilters} style={{ border: "0", background: "none", font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.accent, cursor: "pointer", padding: "0 6px" }}>
                 {"Limpar tudo"}
               </button>
             </div>
@@ -450,7 +475,7 @@ export default function Screens({ vm }) {
               </span>
             </button>
             <div style={{ padding: "26px 20px 12px" }}>
-              <h2 style={{ margin: "0", font: "400 21px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+              <h2 style={{ margin: "0", font: "400 21px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                 {"Categorias"}
               </h2>
             </div>
@@ -472,32 +497,32 @@ export default function Screens({ vm }) {
             </div>
           </>) : null}
           <div style={{ padding: "26px 20px 12px", display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-            <h2 style={{ margin: "0", font: "400 21px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <h2 style={{ margin: "0", font: "400 21px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {vm.resultTitle}
             </h2>
-            <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+            <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
               {"Por data"}
             </span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "10px", padding: "0 20px" }}>
             {(vm.results || []).map((e, i10) => (<React.Fragment key={i10}>
-              <div onClick={e.open} style={{ position: "relative", display: "flex", gap: "14px", padding: "10px", borderRadius: "20px", background: "#f6ede3", cursor: "pointer", animation: "afin .35s ease both" }}>
+              <div onClick={e.open} style={{ position: "relative", display: "flex", gap: "14px", padding: "10px", borderRadius: "20px", background: vm.th.surf, cursor: "pointer", animation: "afin .35s ease both" }}>
                 <img src={e.img} alt={e.title} style={{ width: "96px", height: "112px", borderRadius: "14px", objectFit: "cover", flex: "none" }} />
                 <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px", padding: "3px 30px 3px 0" }}>
-                  <span style={{ font: "600 10px 'Glacial Indifference',sans-serif", letterSpacing: ".1em", color: "#8c2f4f" }}>
+                  <span style={{ font: "600 10px 'Glacial Indifference',sans-serif", letterSpacing: ".1em", color: vm.th.accent }}>
                     {e.catLabelUp}
                   </span>
-                  <span style={{ font: "400 17px/1.2 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                  <span style={{ font: "400 17px/1.2 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                     {e.title}
                   </span>
-                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {e.dateTime}
                   </span>
-                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {e.region}{" · "}{e.partnerName}
                   </span>
                   <span style={{ marginTop: "auto", display: "flex", gap: "8px", alignItems: "baseline" }}>
-                    <span style={{ font: "600 13.5px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                    <span style={{ font: "600 13.5px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                       {e.priceLabel}
                     </span>
                     <span style={{ font: "500 11.5px 'Glacial Indifference',sans-serif", color: e.vagasColor }}>
@@ -505,28 +530,28 @@ export default function Screens({ vm }) {
                     </span>
                   </span>
                 </div>
-                <button onClick={e.toggleFav} aria-label="Favoritar" style={{ position: "absolute", top: "8px", right: "8px", width: "36px", height: "36px", borderRadius: "50%", border: "0", background: "transparent", color: e.favColor, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+                <button onClick={e.toggleFav} aria-label="Favoritar" style={{ position: "absolute", top: "8px", right: "8px", width: "36px", height: "36px", borderRadius: "50%", border: "0", background: "transparent", color: e.favColorT, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
                   {e.favIcon}
                 </button>
               </div>
             </React.Fragment>))}
           </div>
           {vm.noResults ? (<>
-            <div style={{ margin: "4px 20px 0", padding: "32px 24px", borderRadius: "22px", border: "1px dashed rgba(77,37,53,.3)", display: "flex", flexDirection: "column", alignItems: "center", gap: "10px", textAlign: "center" }}>
-              <span style={{ display: "flex", color: "#8c2f4f" }}>
+            <div style={{ margin: "4px 20px 0", padding: "32px 24px", borderRadius: "22px", border: `1px dashed ${vm.th.line2}`, display: "flex", flexDirection: "column", alignItems: "center", gap: "10px", textAlign: "center" }}>
+              <span style={{ display: "flex", color: vm.th.accent }}>
                 {vm.ic.starLg}
               </span>
-              <span style={{ font: "400 20px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+              <span style={{ font: "400 20px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                 {"Nada por aqui com esses filtros"}
               </span>
-              <span style={{ font: "400 13.5px/1.5 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "400 13.5px/1.5 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {"Tente outra data ou região, ou deixe a AFORA escolher por você."}
               </span>
               <div style={{ display: "flex", gap: "8px", marginTop: "6px" }}>
-                <button onClick={vm.clearFilters} style={{ height: "44px", padding: "0 18px", borderRadius: "999px", border: "1px solid rgba(77,37,53,.35)", background: "transparent", color: "#4d2535", font: "600 13px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+                <button onClick={vm.clearFilters} style={{ height: "44px", padding: "0 18px", borderRadius: "999px", border: `1px solid ${vm.th.line2}`, background: "transparent", color: vm.th.ink, font: "600 13px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                   {"Limpar filtros"}
                 </button>
-                <button onClick={vm.surprise} style={{ height: "44px", padding: "0 18px", borderRadius: "999px", border: "0", background: "#4d2535", color: "#eee0d1", font: "600 13px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+                <button onClick={vm.surprise} style={{ height: "44px", padding: "0 18px", borderRadius: "999px", border: "0", background: vm.th.btn, color: vm.th.btnFg, font: "600 13px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                   {"Surpreenda-me"}
                 </button>
               </div>
@@ -535,19 +560,19 @@ export default function Screens({ vm }) {
         </div>
         {vm.filterSheet ? (<>
           <div onClick={vm.closeFilters} style={{ position: "absolute", inset: "0", background: "rgba(45,58,71,.45)", zIndex: "40" }}></div>
-          <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", zIndex: "41", background: "#eee0d1", borderRadius: "28px 28px 0 0", padding: "12px 20px calc(var(--sb) + 4px)", display: "flex", flexDirection: "column", gap: "18px", maxHeight: "82%", overflowY: "auto" }}>
-            <span style={{ alignSelf: "center", width: "40px", height: "4px", borderRadius: "2px", background: "rgba(77,37,53,.2)" }}></span>
+          <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", zIndex: "41", background: vm.th.bg, borderRadius: "28px 28px 0 0", padding: "12px 20px calc(var(--sb) + 4px)", display: "flex", flexDirection: "column", gap: "18px", maxHeight: "82%", overflowY: "auto" }}>
+            <span style={{ alignSelf: "center", width: "40px", height: "4px", borderRadius: "2px", background: vm.th.tint2 }}></span>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h2 style={{ margin: "0", font: "400 24px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+              <h2 style={{ margin: "0", font: "400 24px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                 {"Filtros"}
               </h2>
-              <button onClick={vm.closeFilters} aria-label="Fechar" style={{ width: "40px", height: "40px", borderRadius: "50%", border: "0", background: "rgba(77,37,53,.08)", color: "#4d2535", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+              <button onClick={vm.closeFilters} aria-label="Fechar" style={{ width: "40px", height: "40px", borderRadius: "50%", border: "0", background: vm.th.tint, color: vm.th.ink, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
                 {vm.ic.close}
               </button>
             </div>
             {(vm.filterGroups || []).map((g, i11) => (<React.Fragment key={i11}>
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                <span style={{ font: "600 11px 'Glacial Indifference',sans-serif", letterSpacing: ".16em", color: "#8c2f4f" }}>
+                <span style={{ font: "600 11px 'Glacial Indifference',sans-serif", letterSpacing: ".16em", color: vm.th.accent }}>
                   {g.title}
                 </span>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
@@ -560,10 +585,10 @@ export default function Screens({ vm }) {
               </div>
             </React.Fragment>))}
             <div style={{ display: "flex", gap: "10px", marginTop: "6px" }}>
-              <button onClick={vm.resetFilters} style={{ height: "52px", padding: "0 20px", borderRadius: "999px", border: "1px solid rgba(77,37,53,.35)", background: "transparent", color: "#4d2535", font: "600 14px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+              <button onClick={vm.resetFilters} style={{ height: "52px", padding: "0 20px", borderRadius: "999px", border: `1px solid ${vm.th.line2}`, background: "transparent", color: vm.th.ink, font: "600 14px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                 {"Limpar"}
               </button>
-              <button onClick={vm.closeFilters} style={{ flex: "1", height: "52px", borderRadius: "999px", border: "0", background: "#4d2535", color: "#eee0d1", font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+              <button onClick={vm.closeFilters} style={{ flex: "1", height: "52px", borderRadius: "999px", border: "0", background: vm.th.btn, color: vm.th.btnFg, font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                 {vm.filterApply}
               </button>
             </div>
@@ -573,33 +598,33 @@ export default function Screens({ vm }) {
       {vm.show.tickets ? (<>
         <div style={{ position: "absolute", inset: "0", overflowY: "auto", padding: "calc(var(--st) + 8px) 0 112px", scrollbarWidth: "none" }}>
           <div style={{ padding: "10px 20px 0" }}>
-            <h1 style={{ margin: "0", font: "400 30px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <h1 style={{ margin: "0", font: "400 30px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {"Ingressos"}
             </h1>
           </div>
           {vm.ticketsNeedLogin ? (<>
-            <div style={{ margin: "40px 20px 0", padding: "40px 24px", borderRadius: "24px", background: "#f6ede3", display: "flex", flexDirection: "column", alignItems: "center", gap: "12px", textAlign: "center" }}>
-              <span style={{ display: "flex", color: "#8c2f4f" }}>
+            <div style={{ margin: "40px 20px 0", padding: "40px 24px", borderRadius: "24px", background: vm.th.surf, display: "flex", flexDirection: "column", alignItems: "center", gap: "12px", textAlign: "center" }}>
+              <span style={{ display: "flex", color: vm.th.accent }}>
                 {vm.ic.ticketLg}
               </span>
-              <span style={{ font: "400 22px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+              <span style={{ font: "400 22px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                 {"Seus ingressos aparecem aqui"}
               </span>
-              <span style={{ font: "400 14px/1.5 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "400 14px/1.5 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {"Entre na sua conta para ver os ingressos comprados. Você pode explorar as experiências sem cadastro."}
               </span>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", width: "100%", marginTop: "8px" }}>
-                <button onClick={vm.login} style={{ height: "52px", border: "0", borderRadius: "999px", background: "#4d2535", color: "#eee0d1", font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+                <button onClick={vm.login} style={{ height: "52px", border: "0", borderRadius: "999px", background: vm.th.btn, color: vm.th.btnFg, font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                   {"Entrar"}
                 </button>
-                <button onClick={vm.goExploreTab} style={{ height: "52px", border: "1px solid rgba(77,37,53,.35)", borderRadius: "999px", background: "transparent", color: "#4d2535", font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+                <button onClick={vm.goExploreTab} style={{ height: "52px", border: `1px solid ${vm.th.line2}`, borderRadius: "999px", background: "transparent", color: vm.th.ink, font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                   {"Explorar experiências"}
                 </button>
               </div>
             </div>
           </>) : null}
           {vm.logged ? (<>
-            <div style={{ display: "flex", margin: "16px 20px 0", padding: "4px", borderRadius: "999px", background: "#f6ede3", border: "1px solid rgba(77,37,53,.1)" }}>
+            <div style={{ display: "flex", margin: "16px 20px 0", padding: "4px", borderRadius: "999px", background: vm.th.surf, border: `1px solid ${vm.th.line}` }}>
               {(vm.tSegs || []).map((t, i13) => (<React.Fragment key={i13}>
                 <button onClick={t.on} style={{ flex: "1", height: "40px", border: "0", borderRadius: "999px", background: t.bg, color: t.fg, font: "600 13.5px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                   {t.label}
@@ -639,12 +664,12 @@ export default function Screens({ vm }) {
                     </span>
                   </div>
                   <div style={{ position: "relative", height: "1px", margin: "0 14px", borderTop: "1.5px dashed rgba(238,224,209,.3)" }}>
-                    <span style={{ position: "absolute", left: "-26px", top: "-11px", width: "22px", height: "22px", borderRadius: "50%", background: "#eee0d1" }}></span>
-                    <span style={{ position: "absolute", right: "-26px", top: "-11px", width: "22px", height: "22px", borderRadius: "50%", background: "#eee0d1" }}></span>
+                    <span style={{ position: "absolute", left: "-26px", top: "-11px", width: "22px", height: "22px", borderRadius: "50%", background: vm.th.bg }}></span>
+                    <span style={{ position: "absolute", right: "-26px", top: "-11px", width: "22px", height: "22px", borderRadius: "50%", background: vm.th.bg }}></span>
                   </div>
                   {t.confirmed ? (<>
                     <div style={{ display: "flex", alignItems: "center", gap: "14px", padding: "16px 18px" }}>
-                      <button onClick={t.open} aria-label="Ver QR Code" style={{ width: "72px", height: "72px", borderRadius: "12px", background: "#eee0d1", border: "0", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", padding: "0" }}>
+                      <button onClick={t.open} aria-label="Ver QR Code" style={{ width: "72px", height: "72px", borderRadius: "12px", background: vm.th.bg, border: "0", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", padding: "0" }}>
                         {t.qrSm}
                       </button>
                       <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -685,14 +710,14 @@ export default function Screens({ vm }) {
             </div>
           </>) : null}
           {vm.noUpcoming ? (<>
-            <div style={{ margin: "24px 20px 0", padding: "32px 24px", borderRadius: "22px", border: "1px dashed rgba(77,37,53,.3)", display: "flex", flexDirection: "column", alignItems: "center", gap: "10px", textAlign: "center" }}>
-              <span style={{ font: "400 20px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <div style={{ margin: "24px 20px 0", padding: "32px 24px", borderRadius: "22px", border: `1px dashed ${vm.th.line2}`, display: "flex", flexDirection: "column", alignItems: "center", gap: "10px", textAlign: "center" }}>
+              <span style={{ font: "400 20px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                 {"Nenhum ingresso por enquanto"}
               </span>
-              <span style={{ font: "400 13.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "400 13.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {"Que tal escolher a próxima experiência?"}
               </span>
-              <button onClick={vm.goExploreTab} style={{ height: "44px", padding: "0 18px", borderRadius: "999px", border: "0", background: "#4d2535", color: "#eee0d1", font: "600 13px 'Glacial Indifference',sans-serif", cursor: "pointer", marginTop: "6px" }}>
+              <button onClick={vm.goExploreTab} style={{ height: "44px", padding: "0 18px", borderRadius: "999px", border: "0", background: vm.th.btn, color: vm.th.btnFg, font: "600 13px 'Glacial Indifference',sans-serif", cursor: "pointer", marginTop: "6px" }}>
                 {"Explorar"}
               </button>
             </div>
@@ -700,20 +725,20 @@ export default function Screens({ vm }) {
           {vm.showPast ? (<>
             <div style={{ display: "flex", flexDirection: "column", gap: "10px", padding: "18px 20px 0" }}>
               {(vm.past || []).map((t, i15) => (<React.Fragment key={i15}>
-                <div onClick={t.open} style={{ display: "flex", gap: "14px", alignItems: "center", padding: "10px", borderRadius: "18px", background: "#f6ede3", cursor: "pointer" }}>
+                <div onClick={t.open} style={{ display: "flex", gap: "14px", alignItems: "center", padding: "10px", borderRadius: "18px", background: vm.th.surf, cursor: "pointer" }}>
                   <img src={t.img} alt="" style={{ width: "64px", height: "64px", borderRadius: "12px", objectFit: "cover", filter: "grayscale(.7)", opacity: ".85" }} />
                   <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "3px" }}>
-                    <span style={{ font: "400 16px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                    <span style={{ font: "400 16px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                       {t.title}
                     </span>
-                    <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                    <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                       {t.date}{" · "}{t.time}{" · "}{t.region}
                     </span>
                     <span style={{ alignSelf: "flex-start", padding: "3px 8px", borderRadius: "999px", background: t.statusBg, color: t.statusFg, font: "700 10px 'Glacial Indifference',sans-serif", marginTop: "2px" }}>
                       {t.statusLabel}
                     </span>
                   </div>
-                  <span style={{ display: "flex", color: "#6b5660" }}>
+                  <span style={{ display: "flex", color: vm.th.ink2 }}>
                     {vm.ic.rightSm}
                   </span>
                 </div>
@@ -725,10 +750,10 @@ export default function Screens({ vm }) {
       {vm.show.benefits ? (<>
         <div style={{ position: "absolute", inset: "0", overflowY: "auto", padding: "calc(var(--st) + 8px) 0 112px", scrollbarWidth: "none" }}>
           <div style={{ padding: "10px 20px 0", display: "flex", flexDirection: "column", gap: "6px" }}>
-            <h1 style={{ margin: "0", font: "400 30px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <h1 style={{ margin: "0", font: "400 30px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {"Benefícios"}
             </h1>
-            <p style={{ margin: "0", font: "400 14px/1.5 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+            <p style={{ margin: "0", font: "400 14px/1.5 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
               {"Vantagens em parceiros de Brasília. Algumas são para todos; outras, exclusivas para assinantes."}
             </p>
           </div>
@@ -751,7 +776,7 @@ export default function Screens({ vm }) {
             </button>
           </>) : null}
           {vm.subscribed ? (<>
-            <div style={{ margin: "16px 20px 0", display: "flex", alignItems: "center", gap: "12px", padding: "14px 18px", borderRadius: "20px", background: "rgba(192,213,143,.35)", color: "#2d3a47" }}>
+            <div style={{ margin: "16px 20px 0", display: "flex", alignItems: "center", gap: "12px", padding: "14px 18px", borderRadius: "20px", background: vm.th.green, color: vm.th.greenFg }}>
               <span style={{ display: "flex" }}>
                 {vm.ic.starFill}
               </span>
@@ -760,7 +785,7 @@ export default function Screens({ vm }) {
               </span>
             </div>
           </>) : null}
-          <div style={{ display: "flex", margin: "18px 20px 0", padding: "4px", borderRadius: "999px", background: "#f6ede3", border: "1px solid rgba(77,37,53,.1)" }}>
+          <div style={{ display: "flex", margin: "18px 20px 0", padding: "4px", borderRadius: "999px", background: vm.th.surf, border: `1px solid ${vm.th.line}` }}>
             {(vm.bWhoSegs || []).map((t, i16) => (<React.Fragment key={i16}>
               <button onClick={t.on} style={{ flex: "1", height: "38px", border: "0", borderRadius: "999px", background: t.bg, color: t.fg, font: "600 13px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                 {t.label}
@@ -776,7 +801,7 @@ export default function Screens({ vm }) {
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "16px 20px 0" }}>
             {(vm.blist || []).map((b, i18) => (<React.Fragment key={i18}>
-              <div style={{ borderRadius: "22px", background: "#f6ede3", padding: "16px", display: "flex", flexDirection: "column", gap: "12px" }}>
+              <div style={{ borderRadius: "22px", background: vm.th.surf, padding: "16px", display: "flex", flexDirection: "column", gap: "12px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                   <span style={{ width: "46px", height: "46px", borderRadius: "50%", background: b.monoBg, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flex: "none" }}>
                     {b.hasImg ? (<>
@@ -789,10 +814,10 @@ export default function Screens({ vm }) {
                     </>) : null}
                   </span>
                   <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <span style={{ font: "600 13.5px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                    <span style={{ font: "600 13.5px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                       {b.partnerName}
                     </span>
-                    <span style={{ font: "400 12px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                    <span style={{ font: "400 12px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                       {b.partnerMeta}
                     </span>
                   </div>
@@ -801,26 +826,26 @@ export default function Screens({ vm }) {
                   <span style={{ padding: "4px 9px", borderRadius: "999px", background: b.whoBg, color: b.whoFg, font: "700 10.5px 'Glacial Indifference',sans-serif" }}>
                     {b.whoLabel}
                   </span>
-                  <span style={{ padding: "4px 9px", borderRadius: "999px", border: "1px solid rgba(77,37,53,.2)", color: "#4d2535", font: "600 10.5px 'Glacial Indifference',sans-serif" }}>
+                  <span style={{ padding: "4px 9px", borderRadius: "999px", border: `1px solid ${vm.th.line2}`, color: vm.th.ink, font: "600 10.5px 'Glacial Indifference',sans-serif" }}>
                     {b.typeLabel}
                   </span>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  <span style={{ font: "400 20px/1.2 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                  <span style={{ font: "400 20px/1.2 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                     {b.title}
                   </span>
-                  <span style={{ font: "400 13.5px/1.5 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 13.5px/1.5 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {b.desc}
                   </span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
-                  <span style={{ display: "flex", alignItems: "center", gap: "6px", font: "500 12px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ display: "flex", alignItems: "center", gap: "6px", font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     <span style={{ display: "flex" }}>
                       {vm.ic.clockSm}
                     </span>
                     {b.validLabel}
                   </span>
-                  <button onClick={b.toggleCond} style={{ display: "flex", alignItems: "center", gap: "4px", border: "0", background: "none", padding: "6px 0", font: "600 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f", cursor: "pointer" }}>
+                  <button onClick={b.toggleCond} style={{ display: "flex", alignItems: "center", gap: "4px", border: "0", background: "none", padding: "6px 0", font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.accent, cursor: "pointer" }}>
                     {"Condições de uso"}
                     <span style={{ display: "flex", transform: b.condRot, transition: "transform .2s" }}>
                       {vm.ic.downSm}
@@ -828,9 +853,9 @@ export default function Screens({ vm }) {
                   </button>
                 </div>
                 {b.condOpen ? (<>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "6px", padding: "12px 14px", borderRadius: "14px", background: "#eee0d1" }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "6px", padding: "12px 14px", borderRadius: "14px", background: vm.th.bg }}>
                     {(b.condList || []).map((c, i19) => (<React.Fragment key={i19}>
-                      <span style={{ font: "400 12.5px/1.4 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                      <span style={{ font: "400 12.5px/1.4 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                         {"· "}{c.t}
                       </span>
                     </React.Fragment>))}
@@ -842,16 +867,16 @@ export default function Screens({ vm }) {
                   </button>
                 </>) : null}
                 {b.redeemed ? (<>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 10px 10px 16px", borderRadius: "14px", border: "1.5px dashed #8c2f4f" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 10px 10px 16px", borderRadius: "14px", border: `1.5px dashed ${vm.th.accent}` }}>
                     <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-                      <span style={{ font: "600 10px 'Glacial Indifference',sans-serif", letterSpacing: ".12em", color: "#8c2f4f" }}>
+                      <span style={{ font: "600 10px 'Glacial Indifference',sans-serif", letterSpacing: ".12em", color: vm.th.accent }}>
                         {"CÓDIGO RESGATADO"}
                       </span>
-                      <span style={{ font: "700 15px 'Glacial Indifference',sans-serif", letterSpacing: ".08em", color: "#4d2535" }}>
+                      <span style={{ font: "700 15px 'Glacial Indifference',sans-serif", letterSpacing: ".08em", color: vm.th.ink }}>
                         {b.code}
                       </span>
                     </span>
-                    <button onClick={b.copy} style={{ height: "36px", padding: "0 12px", borderRadius: "999px", border: "0", background: "#4d2535", color: "#eee0d1", font: "600 12px 'Glacial Indifference',sans-serif", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
+                    <button onClick={b.copy} style={{ height: "36px", padding: "0 12px", borderRadius: "999px", border: "0", background: vm.th.btn, color: vm.th.btnFg, font: "600 12px 'Glacial Indifference',sans-serif", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
                       <span style={{ display: "flex" }}>
                         {vm.ic.copy}
                       </span>
@@ -863,13 +888,13 @@ export default function Screens({ vm }) {
             </React.Fragment>))}
           </div>
           <div style={{ padding: "34px 20px 12px" }}>
-            <h2 style={{ margin: "0", font: "400 23px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <h2 style={{ margin: "0", font: "400 23px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {"Parceiros AFORA"}
             </h2>
           </div>
           <div style={{ display: "flex", flexDirection: "column", padding: "0 20px" }}>
             {(vm.partnersRow || []).map((p, i20) => (<React.Fragment key={i20}>
-              <button onClick={p.open} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "12px 0", border: "0", borderBottom: "1px solid rgba(77,37,53,.1)", background: "none", textAlign: "left", cursor: "pointer", color: "#4d2535" }}>
+              <button onClick={p.open} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "12px 0", border: "0", borderBottom: `1px solid ${vm.th.line}`, background: "none", textAlign: "left", cursor: "pointer", color: vm.th.ink }}>
                 <span style={{ width: "48px", height: "48px", borderRadius: "50%", background: p.bg, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flex: "none" }}>
                   {p.hasImg ? (<>
                     <img src={p.img} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
@@ -884,17 +909,17 @@ export default function Screens({ vm }) {
                   <span style={{ font: "600 14.5px 'Glacial Indifference',sans-serif" }}>
                     {p.name}
                   </span>
-                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {p.type}{" · "}{p.region}
                   </span>
                 </span>
-                <span style={{ display: "flex", color: "#6b5660" }}>
+                <span style={{ display: "flex", color: vm.th.ink2 }}>
                   {vm.ic.rightSm}
                 </span>
               </button>
             </React.Fragment>))}
           </div>
-          <p style={{ margin: "16px 20px 0", font: "400 11px/1.5 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+          <p style={{ margin: "16px 20px 0", font: "400 11px/1.5 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
             {"Parceiros e benefícios fictícios, apenas para demonstração."}
           </p>
         </div>
@@ -902,21 +927,21 @@ export default function Screens({ vm }) {
       {vm.show.profile ? (<>
         <div style={{ position: "absolute", inset: "0", overflowY: "auto", padding: "calc(var(--st) + 8px) 0 112px", scrollbarWidth: "none" }}>
           <div style={{ padding: "10px 20px 0" }}>
-            <h1 style={{ margin: "0", font: "400 30px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <h1 style={{ margin: "0", font: "400 30px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {"Perfil"}
             </h1>
           </div>
           {vm.logged ? (<>
             <div style={{ display: "flex", alignItems: "center", gap: "16px", padding: "18px 20px 0" }}>
-              <img src="assets/avatar.jpg" alt="Foto de perfil" style={{ width: "76px", height: "76px", borderRadius: "50%", objectFit: "cover", border: "2px solid #f6ede3", boxShadow: "0 0 0 1px rgba(77,37,53,.2)" }} />
+              <img src="assets/avatar-perfil.jpg" alt="Foto de perfil" style={{ width: "76px", height: "76px", borderRadius: "50%", objectFit: "cover", border: `2px solid ${vm.th.bg}`, boxShadow: `0 0 0 2px ${vm.th.ring}` }} />
               <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
-                <span style={{ font: "400 24px/1.15 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                <span style={{ font: "400 24px/1.15 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                   {vm.user.name}
                 </span>
-                <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                   {vm.user.email}
                 </span>
-                <button onClick={vm.openEdit} style={{ alignSelf: "flex-start", marginTop: "6px", display: "flex", alignItems: "center", gap: "6px", height: "32px", padding: "0 12px", borderRadius: "999px", border: "1px solid rgba(77,37,53,.3)", background: "transparent", color: "#4d2535", font: "600 12px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+                <button onClick={vm.openEdit} style={{ alignSelf: "flex-start", marginTop: "6px", display: "flex", alignItems: "center", gap: "6px", height: "32px", padding: "0 12px", borderRadius: "999px", border: `1px solid ${vm.th.line2}`, background: "transparent", color: vm.th.ink, font: "600 12px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                   <span style={{ display: "flex" }}>
                     {vm.ic.edit}
                   </span>
@@ -925,7 +950,7 @@ export default function Screens({ vm }) {
               </div>
             </div>
             {vm.subscribed ? (<>
-              <button onClick={vm.openSub} style={{ margin: "20px 20px 0", width: "calc(100% - 40px)", display: "flex", alignItems: "center", gap: "14px", padding: "16px 18px", border: "0", borderRadius: "20px", background: "#4d2535", color: "#eee0d1", textAlign: "left", cursor: "pointer" }}>
+              <button onClick={vm.openSub} style={{ margin: "20px 20px 0", width: "calc(100% - 40px)", display: "flex", alignItems: "center", gap: "14px", padding: "16px 18px", border: "1px solid rgba(192,213,143,.45)", borderRadius: "20px", background: "#4d2535", color: "#eee0d1", textAlign: "left", cursor: "pointer" }}>
                 <span style={{ display: "flex", color: "#c0d58f" }}>
                   {vm.ic.starFill}
                 </span>
@@ -943,15 +968,15 @@ export default function Screens({ vm }) {
               </button>
             </>) : null}
             {vm.notSubscribed ? (<>
-              <button onClick={vm.openSub} style={{ margin: "20px 20px 0", width: "calc(100% - 40px)", display: "flex", alignItems: "center", gap: "14px", padding: "16px 18px", border: "1px solid rgba(77,37,53,.2)", borderRadius: "20px", background: "transparent", color: "#4d2535", textAlign: "left", cursor: "pointer" }}>
-                <span style={{ display: "flex", color: "#8c2f4f" }}>
+              <button onClick={vm.openSub} style={{ margin: "20px 20px 0", width: "calc(100% - 40px)", display: "flex", alignItems: "center", gap: "14px", padding: "16px 18px", border: `1px solid ${vm.th.line2}`, borderRadius: "20px", background: "transparent", color: vm.th.ink, textAlign: "left", cursor: "pointer" }}>
+                <span style={{ display: "flex", color: vm.th.accent }}>
                   {vm.ic.star}
                 </span>
                 <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
                   <span style={{ font: "600 14px 'Glacial Indifference',sans-serif" }}>
                     {"Você não possui assinatura"}
                   </span>
-                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {"Ingressos avulsos funcionam normalmente. Conhecer o plano"}
                   </span>
                 </span>
@@ -962,15 +987,15 @@ export default function Screens({ vm }) {
             </>) : null}
           </>) : null}
           {vm.notLogged ? (<>
-            <div style={{ margin: "18px 20px 0", padding: "24px", borderRadius: "24px", background: "#f6ede3", display: "flex", flexDirection: "column", gap: "12px" }}>
-              <span style={{ font: "400 22px/1.2 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <div style={{ margin: "18px 20px 0", padding: "24px", borderRadius: "24px", background: vm.th.surf, display: "flex", flexDirection: "column", gap: "12px" }}>
+              <span style={{ font: "400 22px/1.2 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                 {"Entre para acompanhar ingressos, favoritos e benefícios."}
               </span>
               <div style={{ display: "flex", gap: "8px" }}>
-                <button onClick={vm.login} style={{ flex: "1", height: "48px", border: "0", borderRadius: "999px", background: "#4d2535", color: "#eee0d1", font: "600 14px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+                <button onClick={vm.login} style={{ flex: "1", height: "48px", border: "0", borderRadius: "999px", background: vm.th.btn, color: vm.th.btnFg, font: "600 14px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                   {"Entrar"}
                 </button>
-                <button onClick={vm.signup} style={{ flex: "1", height: "48px", border: "1px solid rgba(77,37,53,.35)", borderRadius: "999px", background: "transparent", color: "#4d2535", font: "600 14px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+                <button onClick={vm.signup} style={{ flex: "1", height: "48px", border: `1px solid ${vm.th.line2}`, borderRadius: "999px", background: "transparent", color: vm.th.ink, font: "600 14px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                   {"Criar conta"}
                 </button>
               </div>
@@ -978,7 +1003,7 @@ export default function Screens({ vm }) {
           </>) : null}
           <div style={{ display: "flex", flexDirection: "column", padding: "14px 20px 0" }}>
             {(vm.menu || []).map((m, i21) => (<React.Fragment key={i21}>
-              <button onClick={m.onClick} style={{ display: "flex", alignItems: "center", gap: "14px", minHeight: "56px", border: "0", borderBottom: "1px solid rgba(77,37,53,.1)", background: "none", padding: "0", textAlign: "left", cursor: "pointer", color: "#4d2535" }}>
+              <button onClick={m.onClick} style={{ display: "flex", alignItems: "center", gap: "14px", minHeight: "56px", border: "0", borderBottom: `1px solid ${vm.th.line}`, background: "none", padding: "0", textAlign: "left", cursor: "pointer", color: vm.th.ink }}>
                 <span style={{ display: "flex" }}>
                   {m.icon}
                 </span>
@@ -986,17 +1011,17 @@ export default function Screens({ vm }) {
                   {m.label}
                 </span>
                 {m.hasMeta ? (<>
-                  <span style={{ font: "500 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "500 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {m.meta}
                   </span>
                 </>) : null}
-                <span style={{ display: "flex", color: "#6b5660" }}>
+                <span style={{ display: "flex", color: vm.th.ink2 }}>
                   {vm.ic.rightSm}
                 </span>
               </button>
             </React.Fragment>))}
             {vm.logged ? (<>
-              <button onClick={vm.logout} style={{ display: "flex", alignItems: "center", gap: "14px", minHeight: "56px", border: "0", background: "none", padding: "0", textAlign: "left", cursor: "pointer", color: "#8c2f4f" }}>
+              <button onClick={vm.logout} style={{ display: "flex", alignItems: "center", gap: "14px", minHeight: "56px", border: "0", background: "none", padding: "0", textAlign: "left", cursor: "pointer", color: vm.th.accent }}>
                 <span style={{ display: "flex" }}>
                   {vm.ic.logout}
                 </span>
@@ -1018,11 +1043,10 @@ export default function Screens({ vm }) {
         </div>
       </>) : null}
       {vm.show.tabbar ? (<>
-        <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", height: "calc(var(--sb) + 60px)", padding: "8px 6px var(--sb)", display: "flex", background: "rgba(238,224,209,.95)", backdropFilter: "blur(14px)", borderTop: "1px solid rgba(77,37,53,.1)", zIndex: "30" }}>
+        <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", height: "calc(var(--sb) + 60px)", padding: "8px 6px var(--sb)", display: "flex", background: vm.th.bar, backdropFilter: "blur(14px)", borderTop: `1px solid ${vm.th.line}`, zIndex: "30" }}>
           {(vm.tabItems || []).map((t, i22) => (<React.Fragment key={i22}>
             <button onClick={t.onClick} style={{ flex: "1", border: "0", background: "none", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "4px", color: t.color, cursor: "pointer", position: "relative", padding: "0" }}>
-              <span style={{ position: "absolute", top: "-6px", width: "4px", height: "4px", borderRadius: "50%", background: "#8c2f4f", opacity: t.dot }}></span>
-              <span style={{ display: "flex" }}>
+              <span style={{ display: "flex", padding: "4px 16px", borderRadius: "999px", background: t.pill, transition: "background .2s" }}>
                 {t.icon}
               </span>
               <span style={{ fontFamily: "'Glacial Indifference',sans-serif", fontSize: "10.5px", fontWeight: t.weight }}>
@@ -1034,31 +1058,31 @@ export default function Screens({ vm }) {
       </>) : null}
       {vm.hasRs ? (<>
         <div onClick={vm.rs.close} style={{ position: "absolute", inset: "0", background: "rgba(45,58,71,.5)", zIndex: "40" }}></div>
-        <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", zIndex: "41", background: "#eee0d1", borderRadius: "28px 28px 0 0", padding: "12px 22px calc(var(--sb) + 6px)", display: "flex", flexDirection: "column", gap: "16px" }}>
-          <span style={{ alignSelf: "center", width: "40px", height: "4px", borderRadius: "2px", background: "rgba(77,37,53,.2)" }}></span>
+        <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", zIndex: "41", background: vm.th.bg, borderRadius: "28px 28px 0 0", padding: "12px 22px calc(var(--sb) + 6px)", display: "flex", flexDirection: "column", gap: "16px" }}>
+          <span style={{ alignSelf: "center", width: "40px", height: "4px", borderRadius: "2px", background: vm.th.tint2 }}></span>
           {vm.rs.isConfirm ? (<>
-            <span style={{ font: "600 11px 'Glacial Indifference',sans-serif", letterSpacing: ".16em", color: "#8c2f4f" }}>
+            <span style={{ font: "600 11px 'Glacial Indifference',sans-serif", letterSpacing: ".16em", color: vm.th.accent }}>
               {vm.rs.partnerName}
             </span>
-            <span style={{ font: "400 26px/1.15 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <span style={{ font: "400 26px/1.15 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {vm.rs.title}
             </span>
-            <span style={{ font: "400 14px/1.5 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+            <span style={{ font: "400 14px/1.5 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
               {"Ao resgatar, geramos um código individual. Apresente-o no estabelecimento até "}{vm.rs.valid}{"."}
             </span>
-            <div style={{ display: "flex", flexDirection: "column", gap: "6px", padding: "12px 14px", borderRadius: "14px", background: "#f6ede3" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "6px", padding: "12px 14px", borderRadius: "14px", background: vm.th.surf }}>
               {(vm.rs.condList || []).map((c, i23) => (<React.Fragment key={i23}>
-                <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                   {"· "}{c.t}
                 </span>
               </React.Fragment>))}
             </div>
-            <button onClick={vm.rs.confirm} style={{ height: "54px", border: "0", borderRadius: "999px", background: "#4d2535", color: "#eee0d1", font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+            <button onClick={vm.rs.confirm} style={{ height: "54px", border: "0", borderRadius: "999px", background: vm.th.btn, color: vm.th.btnFg, font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
               {"Resgatar agora"}
             </button>
           </>) : null}
           {vm.rs.isLoading ? (<>
-            <div style={{ height: "220px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "16px", color: "#4d2535" }}>
+            <div style={{ height: "220px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "16px", color: vm.th.ink }}>
               {vm.ic.spinner}
               <span style={{ font: "500 14px 'Glacial Indifference',sans-serif" }}>
                 {"Gerando seu código…"}
@@ -1070,28 +1094,28 @@ export default function Screens({ vm }) {
               <span style={{ width: "56px", height: "56px", borderRadius: "50%", background: "#c0d58f", color: "#2d3a47", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {vm.ic.check}
               </span>
-              <span style={{ font: "400 24px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+              <span style={{ font: "400 24px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                 {"Benefício resgatado"}
               </span>
-              <span style={{ font: "400 13.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "400 13.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {vm.rs.partnerName}{" · "}{vm.rs.title}
               </span>
-              <div style={{ width: "100%", marginTop: "8px", padding: "18px", borderRadius: "16px", border: "1.5px dashed #8c2f4f", display: "flex", flexDirection: "column", gap: "4px" }}>
-                <span style={{ font: "600 10px 'Glacial Indifference',sans-serif", letterSpacing: ".14em", color: "#8c2f4f" }}>
+              <div style={{ width: "100%", marginTop: "8px", padding: "18px", borderRadius: "16px", border: `1.5px dashed ${vm.th.accent}`, display: "flex", flexDirection: "column", gap: "4px" }}>
+                <span style={{ font: "600 10px 'Glacial Indifference',sans-serif", letterSpacing: ".14em", color: vm.th.accent }}>
                   {"SEU CÓDIGO"}
                 </span>
-                <span style={{ font: "700 24px 'Glacial Indifference',sans-serif", letterSpacing: ".1em", color: "#4d2535" }}>
+                <span style={{ font: "700 24px 'Glacial Indifference',sans-serif", letterSpacing: ".1em", color: vm.th.ink }}>
                   {vm.rs.code}
                 </span>
-                <span style={{ font: "400 12px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                <span style={{ font: "400 12px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                   {vm.rs.validLabel}{" · código demonstrativo"}
                 </span>
               </div>
               <div style={{ display: "flex", gap: "8px", width: "100%", marginTop: "6px" }}>
-                <button onClick={vm.rs.copy} style={{ flex: "1", height: "50px", border: "1px solid rgba(77,37,53,.35)", borderRadius: "999px", background: "transparent", color: "#4d2535", font: "600 14px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+                <button onClick={vm.rs.copy} style={{ flex: "1", height: "50px", border: `1px solid ${vm.th.line2}`, borderRadius: "999px", background: "transparent", color: vm.th.ink, font: "600 14px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                   {"Copiar código"}
                 </button>
-                <button onClick={vm.rs.close} style={{ flex: "1", height: "50px", border: "0", borderRadius: "999px", background: "#4d2535", color: "#eee0d1", font: "600 14px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+                <button onClick={vm.rs.close} style={{ flex: "1", height: "50px", border: "0", borderRadius: "999px", background: vm.th.btn, color: vm.th.btnFg, font: "600 14px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                   {"Concluir"}
                 </button>
               </div>
@@ -1100,7 +1124,7 @@ export default function Screens({ vm }) {
         </div>
       </>) : null}
       {vm.show.event ? (<>
-        <div style={{ position: "absolute", inset: "0", background: "#eee0d1" }}>
+        <div style={{ position: "absolute", inset: "0", background: vm.th.screen }}>
           <div style={{ position: "absolute", inset: "0", overflowY: "auto", paddingBottom: "120px", scrollbarWidth: "none" }}>
             <div style={{ position: "relative", height: "380px", background: "#4d2535" }}>
               <img src={vm.ev.img} alt={vm.ev.title} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
@@ -1109,73 +1133,73 @@ export default function Screens({ vm }) {
                 {"Evento fictício · demonstração"}
               </span>
             </div>
-            <div style={{ position: "relative", marginTop: "-28px", borderRadius: "28px 28px 0 0", background: "#eee0d1", padding: "24px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
+            <div style={{ position: "relative", marginTop: "-28px", borderRadius: "28px 28px 0 0", background: vm.th.bg, padding: "24px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
                   {(vm.ev.catLabels || []).map((c, i24) => (<React.Fragment key={i24}>
-                    <span style={{ padding: "5px 10px", borderRadius: "999px", border: "1px solid rgba(77,37,53,.25)", font: "600 11px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                    <span style={{ padding: "5px 10px", borderRadius: "999px", border: `1px solid ${vm.th.line2}`, font: "600 11px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                       {c.label}
                     </span>
                   </React.Fragment>))}
                 </div>
-                <h1 style={{ margin: "0", font: "400 33px/1.08 'TAN Aegean','Gilda Display',serif", color: "#4d2535", textWrap: "pretty" }}>
+                <h1 style={{ margin: "0", font: "400 33px/1.08 'TAN Aegean','Gilda Display',serif", color: vm.th.ink, textWrap: "pretty" }}>
                   {vm.ev.title}
                 </h1>
-                <button onClick={vm.ev.partner.open} style={{ alignSelf: "flex-start", border: "0", background: "none", padding: "0", font: "500 13.5px 'Glacial Indifference',sans-serif", color: "#8c2f4f", cursor: "pointer" }}>
+                <button onClick={vm.ev.partner.open} style={{ alignSelf: "flex-start", border: "0", background: "none", padding: "0", font: "500 13.5px 'Glacial Indifference',sans-serif", color: vm.th.accent, cursor: "pointer" }}>
                   {"por "}{vm.ev.partner.name}
                 </button>
-                <p style={{ margin: "0", font: "italic 400 17px/1.45 'TAN Aegean','Gilda Display',serif", color: "#4d2535", textWrap: "pretty" }}>
+                <p style={{ margin: "0", font: "italic 400 17px/1.45 'TAN Aegean','Gilda Display',serif", color: vm.th.ink, textWrap: "pretty" }}>
                   {vm.ev.short}
                 </p>
               </div>
-              <div style={{ display: "flex", flexDirection: "column", borderTop: "1px solid rgba(77,37,53,.1)" }}>
-                <div style={{ display: "flex", gap: "14px", padding: "14px 0", borderBottom: "1px solid rgba(77,37,53,.1)" }}>
-                  <span style={{ display: "flex", color: "#8c2f4f" }}>
+              <div style={{ display: "flex", flexDirection: "column", borderTop: `1px solid ${vm.th.line}` }}>
+                <div style={{ display: "flex", gap: "14px", padding: "14px 0", borderBottom: `1px solid ${vm.th.line}` }}>
+                  <span style={{ display: "flex", color: vm.th.accent }}>
                     {vm.ic.cal}
                   </span>
                   <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <span style={{ font: "600 14.5px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                    <span style={{ font: "600 14.5px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                       {vm.ev.dateFull}
                     </span>
-                    <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                    <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                       {vm.ev.timeRange}{" · data demonstrativa"}
                     </span>
                   </span>
                 </div>
-                <div style={{ display: "flex", gap: "14px", padding: "14px 0", borderBottom: "1px solid rgba(77,37,53,.1)" }}>
-                  <span style={{ display: "flex", color: "#8c2f4f" }}>
+                <div style={{ display: "flex", gap: "14px", padding: "14px 0", borderBottom: `1px solid ${vm.th.line}` }}>
+                  <span style={{ display: "flex", color: vm.th.accent }}>
                     {vm.ic.pin}
                   </span>
                   <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <span style={{ font: "600 14.5px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                    <span style={{ font: "600 14.5px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                       {vm.ev.region}{", Brasília"}
                     </span>
-                    <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                    <span style={{ font: "400 13px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                       {vm.ev.partner.name}{" · endereço fictício"}
                     </span>
                   </span>
                 </div>
-                <div style={{ display: "flex", gap: "14px", padding: "14px 0", borderBottom: "1px solid rgba(77,37,53,.1)" }}>
-                  <span style={{ display: "flex", color: "#8c2f4f" }}>
+                <div style={{ display: "flex", gap: "14px", padding: "14px 0", borderBottom: `1px solid ${vm.th.line}` }}>
+                  <span style={{ display: "flex", color: vm.th.accent }}>
                     {vm.ic.ticket}
                   </span>
                   <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "8px" }}>
                     <span style={{ display: "flex", justifyContent: "space-between", gap: "8px" }}>
-                      <span style={{ font: "600 14.5px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                      <span style={{ font: "600 14.5px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                         {vm.ev.vagasLabel}
                       </span>
-                      <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                      <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                         {vm.ev.cap}{" no total"}
                       </span>
                     </span>
-                    <span style={{ height: "6px", borderRadius: "3px", background: "rgba(77,37,53,.12)", overflow: "hidden", display: "block" }}>
+                    <span style={{ height: "6px", borderRadius: "3px", background: vm.th.tint2, overflow: "hidden", display: "block" }}>
                       <span style={{ display: "block", height: "100%", width: vm.ev.vagasPct, background: "#8c2f4f", borderRadius: "3px" }}></span>
                     </span>
                   </span>
                 </div>
               </div>
               {vm.ev.hasPerk ? (<>
-                <div style={{ display: "flex", gap: "12px", padding: "16px", borderRadius: "18px", background: "rgba(192,213,143,.32)", color: "#2d3a47" }}>
+                <div style={{ display: "flex", gap: "12px", padding: "16px", borderRadius: "18px", background: vm.th.green, color: vm.th.greenFg }}>
                   <span style={{ display: "flex", paddingTop: "2px" }}>
                     {vm.ic.starFill}
                   </span>
@@ -1198,15 +1222,15 @@ export default function Screens({ vm }) {
                 </div>
               </>) : null}
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <h2 style={{ margin: "0", font: "400 21px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                <h2 style={{ margin: "0", font: "400 21px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                   {"Sobre a experiência"}
                 </h2>
-                <p style={{ margin: "0", font: "400 14.5px/1.6 'Glacial Indifference',sans-serif", color: "#4d2535", textWrap: "pretty" }}>
+                <p style={{ margin: "0", font: "400 14.5px/1.6 'Glacial Indifference',sans-serif", color: vm.th.ink, textWrap: "pretty" }}>
                   {vm.ev.desc}
                 </p>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                <h2 style={{ margin: "0", font: "400 21px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                <h2 style={{ margin: "0", font: "400 21px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                   {"O que está incluso"}
                 </h2>
                 {(vm.ev.incl || []).map((i, i25) => (<React.Fragment key={i25}>
@@ -1214,24 +1238,24 @@ export default function Screens({ vm }) {
                     <span style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#c0d58f", color: "#2d3a47", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
                       {vm.ic.checkSm}
                     </span>
-                    <span style={{ font: "400 14px/1.45 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                    <span style={{ font: "400 14px/1.45 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                       {i.t}
                     </span>
                   </div>
                 </React.Fragment>))}
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "10px", padding: "16px", borderRadius: "18px", background: "#f6ede3" }}>
-                <h2 style={{ margin: "0", font: "400 19px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px", padding: "16px", borderRadius: "18px", background: vm.th.surf }}>
+                <h2 style={{ margin: "0", font: "400 19px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                   {"Condições de participação"}
                 </h2>
                 {(vm.ev.cond || []).map((i, i26) => (<React.Fragment key={i26}>
-                  <span style={{ font: "400 13.5px/1.45 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                  <span style={{ font: "400 13.5px/1.45 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                     {"· "}{i.t}
                   </span>
                 </React.Fragment>))}
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                <h2 style={{ margin: "0", font: "400 21px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                <h2 style={{ margin: "0", font: "400 21px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                   {"Localização"}
                 </h2>
                 <div onClick={vm.ev.openMap} style={{ position: "relative", height: "170px", borderRadius: "18px", overflow: "hidden", cursor: "pointer", background: "#e6d8c6" }}>
@@ -1243,11 +1267,11 @@ export default function Screens({ vm }) {
                     {"Ver no mapa"}
                   </span>
                 </div>
-                <span style={{ font: "400 12.5px/1.5 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                <span style={{ font: "400 12.5px/1.5 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                   {"Endereço completo enviado após a compra. Localização ilustrativa, parceiro fictício."}
                 </span>
               </div>
-              <button onClick={vm.ev.partner.open} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px", borderRadius: "18px", border: "1px solid rgba(77,37,53,.15)", background: "transparent", textAlign: "left", cursor: "pointer", color: "#4d2535" }}>
+              <button onClick={vm.ev.partner.open} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "14px", borderRadius: "18px", border: `1px solid ${vm.th.line}`, background: "transparent", textAlign: "left", cursor: "pointer", color: vm.th.ink }}>
                 <span style={{ width: "52px", height: "52px", borderRadius: "50%", background: vm.ev.partner.bg, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flex: "none" }}>
                   {vm.ev.partner.hasImg ? (<>
                     <img src={vm.ev.partner.img} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
@@ -1259,17 +1283,17 @@ export default function Screens({ vm }) {
                   </>) : null}
                 </span>
                 <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-                  <span style={{ font: "600 10.5px 'Glacial Indifference',sans-serif", letterSpacing: ".12em", color: "#8c2f4f" }}>
+                  <span style={{ font: "600 10.5px 'Glacial Indifference',sans-serif", letterSpacing: ".12em", color: vm.th.accent }}>
                     {"PARCEIRO"}
                   </span>
                   <span style={{ font: "600 15px 'Glacial Indifference',sans-serif" }}>
                     {vm.ev.partner.name}
                   </span>
-                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {vm.ev.partner.type}{" · "}{vm.ev.partner.region}
                   </span>
                 </span>
-                <span style={{ display: "flex", color: "#6b5660" }}>
+                <span style={{ display: "flex", color: vm.th.ink2 }}>
                   {vm.ic.rightSm}
                 </span>
               </button>
@@ -1288,12 +1312,12 @@ export default function Screens({ vm }) {
               </button>
             </div>
           </div>
-          <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", padding: "14px 20px calc(var(--sb) + 2px)", background: "#eee0d1", borderTop: "1px solid rgba(77,37,53,.12)", display: "flex", alignItems: "center", gap: "14px", zIndex: "5" }}>
+          <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", padding: "14px 20px calc(var(--sb) + 2px)", background: vm.th.bg, borderTop: `1px solid ${vm.th.line}`, display: "flex", alignItems: "center", gap: "14px", zIndex: "5" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "1px" }}>
-              <span style={{ font: "700 20px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+              <span style={{ font: "700 20px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                 {vm.ev.priceLabel}
               </span>
-              <span style={{ font: "400 11px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "400 11px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {"por pessoa · valor ilustrativo"}
               </span>
             </div>
@@ -1304,17 +1328,17 @@ export default function Screens({ vm }) {
         </div>
       </>) : null}
       {vm.show.checkout ? (<>
-        <div style={{ position: "absolute", inset: "0", background: "#eee0d1", display: "flex", flexDirection: "column" }}>
+        <div style={{ position: "absolute", inset: "0", background: vm.th.screen, display: "flex", flexDirection: "column" }}>
           {vm.co.notDone ? (<>
             <div style={{ padding: "calc(var(--st) + 10px) 16px 10px", display: "flex", flexDirection: "column", gap: "12px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <button onClick={vm.co.back} aria-label="Voltar" style={{ width: "42px", height: "42px", borderRadius: "50%", border: "0", background: "rgba(77,37,53,.07)", color: "#4d2535", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+                <button onClick={vm.co.back} aria-label="Voltar" style={{ width: "42px", height: "42px", borderRadius: "50%", border: "0", background: vm.th.tint, color: vm.th.ink, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
                   {vm.ic.back}
                 </button>
-                <span style={{ flex: "1", textAlign: "center", font: "600 15px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                <span style={{ flex: "1", textAlign: "center", font: "600 15px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                   {"Garantir ingresso"}
                 </span>
-                <button onClick={vm.co.close} aria-label="Fechar" style={{ width: "42px", height: "42px", borderRadius: "50%", border: "0", background: "rgba(77,37,53,.07)", color: "#4d2535", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+                <button onClick={vm.co.close} aria-label="Fechar" style={{ width: "42px", height: "42px", borderRadius: "50%", border: "0", background: vm.th.tint, color: vm.th.ink, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
                   {vm.ic.close}
                 </button>
               </div>
@@ -1323,55 +1347,55 @@ export default function Screens({ vm }) {
                   <span style={{ flex: "1", height: "3px", borderRadius: "2px", background: s.bg, transition: "background .3s" }}></span>
                 </React.Fragment>))}
               </div>
-              <span style={{ padding: "0 4px", font: "600 11px 'Glacial Indifference',sans-serif", letterSpacing: ".12em", color: "#8c2f4f" }}>
+              <span style={{ padding: "0 4px", font: "600 11px 'Glacial Indifference',sans-serif", letterSpacing: ".12em", color: vm.th.accent }}>
                 {vm.co.stepLabel}
               </span>
             </div>
           </>) : null}
           {vm.co.isForm ? (<>
             <div style={{ flex: "1", overflowY: "auto", padding: "6px 20px 20px", display: "flex", flexDirection: "column", gap: "18px", scrollbarWidth: "none" }}>
-              <div style={{ display: "flex", gap: "12px", alignItems: "center", padding: "10px", borderRadius: "18px", background: "#f6ede3" }}>
+              <div style={{ display: "flex", gap: "12px", alignItems: "center", padding: "10px", borderRadius: "18px", background: vm.th.surf }}>
                 <img src={vm.co.ev.img} alt="" style={{ width: "60px", height: "60px", borderRadius: "12px", objectFit: "cover" }} />
                 <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                  <span style={{ font: "400 17px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                  <span style={{ font: "400 17px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                     {vm.co.ev.title}
                   </span>
-                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {vm.co.ev.dateTime}{" · "}{vm.co.ev.region}
                   </span>
                 </div>
               </div>
               {vm.co.is1 ? (<>
-                <h2 style={{ margin: "0", font: "400 25px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                <h2 style={{ margin: "0", font: "400 25px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                   {"Quantos ingressos?"}
                 </h2>
-                <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "16px", borderRadius: "18px", border: "1px solid rgba(77,37,53,.15)" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "16px", borderRadius: "18px", border: `1px solid ${vm.th.line}` }}>
                   <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <span style={{ font: "600 15px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                    <span style={{ font: "600 15px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                       {"Ingresso individual"}
                     </span>
-                    <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                    <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                       {vm.co.unitLabel}
                     </span>
                   </div>
-                  <button onClick={vm.co.dec} aria-label="Diminuir" style={{ width: "44px", height: "44px", borderRadius: "50%", border: "1px solid rgba(77,37,53,.3)", background: "transparent", color: "#4d2535", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", opacity: vm.co.decOp }}>
+                  <button onClick={vm.co.dec} aria-label="Diminuir" style={{ width: "44px", height: "44px", borderRadius: "50%", border: `1px solid ${vm.th.line2}`, background: "transparent", color: vm.th.ink, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", opacity: vm.co.decOp }}>
                     {vm.ic.minus}
                   </button>
-                  <span style={{ minWidth: "28px", textAlign: "center", font: "400 26px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                  <span style={{ minWidth: "28px", textAlign: "center", font: "400 26px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                     {vm.co.qty}
                   </span>
-                  <button onClick={vm.co.inc} aria-label="Aumentar" style={{ width: "44px", height: "44px", borderRadius: "50%", border: "0", background: "#4d2535", color: "#eee0d1", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", opacity: vm.co.incOp }}>
+                  <button onClick={vm.co.inc} aria-label="Aumentar" style={{ width: "44px", height: "44px", borderRadius: "50%", border: "0", background: vm.th.btn, color: vm.th.btnFg, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", opacity: vm.co.incOp }}>
                     {vm.ic.plus}
                   </button>
                 </div>
-                <span style={{ marginTop: "-8px", font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                <span style={{ marginTop: "-8px", font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                   {vm.co.vagasNote}
                 </span>
-                <div style={{ display: "flex", flexDirection: "column", gap: "10px", padding: "16px", borderRadius: "18px", background: "#f6ede3" }}>
-                  <span style={{ font: "600 11px 'Glacial Indifference',sans-serif", letterSpacing: ".14em", color: "#8c2f4f" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "10px", padding: "16px", borderRadius: "18px", background: vm.th.surf }}>
+                  <span style={{ font: "600 11px 'Glacial Indifference',sans-serif", letterSpacing: ".14em", color: vm.th.accent }}>
                     {"RESUMO DO PEDIDO"}
                   </span>
-                  <div style={{ display: "flex", justifyContent: "space-between", font: "400 14px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", font: "400 14px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                     <span>
                       {vm.co.lineLabel}
                     </span>
@@ -1380,7 +1404,7 @@ export default function Screens({ vm }) {
                     </span>
                   </div>
                   {vm.co.hasDiscount ? (<>
-                    <div style={{ display: "flex", justifyContent: "space-between", font: "500 14px 'Glacial Indifference',sans-serif", color: "#4a6420" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", font: "500 14px 'Glacial Indifference',sans-serif", color: vm.th.discount }}>
                       <span>
                         {"Desconto assinante (15%)"}
                       </span>
@@ -1389,7 +1413,7 @@ export default function Screens({ vm }) {
                       </span>
                     </div>
                   </>) : null}
-                  <div style={{ display: "flex", justifyContent: "space-between", paddingTop: "10px", borderTop: "1px solid rgba(77,37,53,.12)", font: "700 16px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", paddingTop: "10px", borderTop: `1px solid ${vm.th.line}`, font: "700 16px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                     <span>
                       {"Total"}
                     </span>
@@ -1398,7 +1422,7 @@ export default function Screens({ vm }) {
                     </span>
                   </div>
                 </div>
-                <span style={{ display: "flex", gap: "8px", font: "400 12.5px/1.45 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                <span style={{ display: "flex", gap: "8px", font: "400 12.5px/1.45 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                   <span style={{ display: "flex", flex: "none" }}>
                     {vm.ic.info}
                   </span>
@@ -1406,33 +1430,33 @@ export default function Screens({ vm }) {
                 </span>
               </>) : null}
               {vm.co.is2 ? (<>
-                <h2 style={{ margin: "0", font: "400 25px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                <h2 style={{ margin: "0", font: "400 25px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                   {"Identificação"}
                 </h2>
                 {vm.co.logged ? (<>
-                  <div style={{ display: "flex", alignItems: "center", gap: "14px", padding: "16px", borderRadius: "18px", border: "1px solid rgba(77,37,53,.15)" }}>
-                    <img src="assets/avatar.jpg" alt="" style={{ width: "48px", height: "48px", borderRadius: "50%", objectFit: "cover" }} />
+                  <div style={{ display: "flex", alignItems: "center", gap: "14px", padding: "16px", borderRadius: "18px", border: `1px solid ${vm.th.line}` }}>
+                    <img src="assets/avatar-perfil.jpg" alt="" style={{ width: "48px", height: "48px", borderRadius: "50%", objectFit: "cover" }} />
                     <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-                      <span style={{ font: "600 11px 'Glacial Indifference',sans-serif", letterSpacing: ".12em", color: "#8c2f4f" }}>
+                      <span style={{ font: "600 11px 'Glacial Indifference',sans-serif", letterSpacing: ".12em", color: vm.th.accent }}>
                         {"COMPRANDO COMO"}
                       </span>
-                      <span style={{ font: "600 15px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                      <span style={{ font: "600 15px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                         {vm.co.userName}
                       </span>
-                      <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                      <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                         {vm.co.userEmail}
                       </span>
                     </div>
                   </div>
-                  <button onClick={vm.co.switchUser} style={{ alignSelf: "flex-start", border: "0", background: "none", padding: "0", font: "600 13px 'Glacial Indifference',sans-serif", color: "#8c2f4f", cursor: "pointer" }}>
+                  <button onClick={vm.co.switchUser} style={{ alignSelf: "flex-start", border: "0", background: "none", padding: "0", font: "600 13px 'Glacial Indifference',sans-serif", color: vm.th.accent, cursor: "pointer" }}>
                     {"Não é você? Trocar conta"}
                   </button>
                 </>) : null}
                 {vm.co.notLogged ? (<>
-                  <span style={{ marginTop: "-8px", font: "400 14px/1.5 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ marginTop: "-8px", font: "400 14px/1.5 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {"Entre ou crie uma conta para receber seus ingressos. Não é preciso assinar nada."}
                   </span>
-                  <div style={{ display: "flex", padding: "4px", borderRadius: "999px", background: "#f6ede3", border: "1px solid rgba(77,37,53,.1)" }}>
+                  <div style={{ display: "flex", padding: "4px", borderRadius: "999px", background: vm.th.surf, border: `1px solid ${vm.th.line}` }}>
                     <button onClick={vm.co.amLogin.on} style={{ flex: "1", height: "40px", border: "0", borderRadius: "999px", background: vm.co.amLogin.bg, color: vm.co.amLogin.fg, font: "600 13.5px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                       {"Entrar"}
                     </button>
@@ -1442,115 +1466,115 @@ export default function Screens({ vm }) {
                   </div>
                   {vm.co.isSignup ? (<>
                     <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                      <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                      <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                         {"Nome"}
                       </span>
-                      <input value={vm.cf.aname.value} onChange={vm.cf.aname.onChange} placeholder="Como devemos te chamar?" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.aname.bd}`, background: "#f7efe5", padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: "#4d2535", outline: "none" }} />
+                      <input value={vm.cf.aname.value} onChange={vm.cf.aname.onChange} placeholder="Como devemos te chamar?" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.aname.bd}`, background: vm.th.inp, padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: vm.th.ink, outline: "none" }} />
                       {vm.cf.aname.hasErr ? (<>
-                        <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f" }}>
+                        <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.accent }}>
                           {vm.cf.aname.err}
                         </span>
                       </>) : null}
                     </label>
                   </>) : null}
                   <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                    <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                    <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                       {"E-mail"}
                     </span>
-                    <input value={vm.cf.aemail.value} onChange={vm.cf.aemail.onChange} type="email" placeholder="voce@email.com" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.aemail.bd}`, background: "#f7efe5", padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: "#4d2535", outline: "none" }} />
+                    <input value={vm.cf.aemail.value} onChange={vm.cf.aemail.onChange} type="email" placeholder="voce@email.com" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.aemail.bd}`, background: vm.th.inp, padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: vm.th.ink, outline: "none" }} />
                     {vm.cf.aemail.hasErr ? (<>
-                      <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f" }}>
+                      <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.accent }}>
                         {vm.cf.aemail.err}
                       </span>
                     </>) : null}
                   </label>
                   <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                    <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                    <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                       {"Senha"}
                     </span>
-                    <input value={vm.cf.apass.value} onChange={vm.cf.apass.onChange} type="password" placeholder="Mínimo de 6 caracteres" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.apass.bd}`, background: "#f7efe5", padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: "#4d2535", outline: "none" }} />
+                    <input value={vm.cf.apass.value} onChange={vm.cf.apass.onChange} type="password" placeholder="Mínimo de 6 caracteres" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.apass.bd}`, background: vm.th.inp, padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: vm.th.ink, outline: "none" }} />
                     {vm.cf.apass.hasErr ? (<>
-                      <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f" }}>
+                      <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.accent }}>
                         {vm.cf.apass.err}
                       </span>
                     </>) : null}
                   </label>
-                  <span style={{ font: "400 12px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 12px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {"Autenticação demonstrativa: nenhum dado é enviado."}
                   </span>
                 </>) : null}
               </>) : null}
               {vm.co.is3 ? (<>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-                  <h2 style={{ margin: "0", font: "400 25px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                  <h2 style={{ margin: "0", font: "400 25px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                     {"Seus dados"}
                   </h2>
-                  <button onClick={vm.co.fillData} style={{ border: "0", background: "none", padding: "0", font: "600 12.5px 'Glacial Indifference',sans-serif", color: "#8c2f4f", cursor: "pointer" }}>
+                  <button onClick={vm.co.fillData} style={{ border: "0", background: "none", padding: "0", font: "600 12.5px 'Glacial Indifference',sans-serif", color: vm.th.accent, cursor: "pointer" }}>
                     {"Preencher teste"}
                   </button>
                 </div>
                 <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                  <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                     {"Nome completo"}
                   </span>
-                  <input value={vm.cf.fullName.value} onChange={vm.cf.fullName.onChange} placeholder="Nome e sobrenome" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.fullName.bd}`, background: "#f7efe5", padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: "#4d2535", outline: "none" }} />
+                  <input value={vm.cf.fullName.value} onChange={vm.cf.fullName.onChange} placeholder="Nome e sobrenome" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.fullName.bd}`, background: vm.th.inp, padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: vm.th.ink, outline: "none" }} />
                   {vm.cf.fullName.hasErr ? (<>
-                    <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f" }}>
+                    <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.accent }}>
                       {vm.cf.fullName.err}
                     </span>
                   </>) : null}
                 </label>
                 <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                  <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                     {"CPF"}
                   </span>
-                  <input value={vm.cf.cpf.value} onChange={vm.cf.cpf.onChange} inputMode="numeric" placeholder="000.000.000-00" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.cpf.bd}`, background: "#f7efe5", padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: "#4d2535", outline: "none" }} />
+                  <input value={vm.cf.cpf.value} onChange={vm.cf.cpf.onChange} inputMode="numeric" placeholder="000.000.000-00" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.cpf.bd}`, background: vm.th.inp, padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: vm.th.ink, outline: "none" }} />
                   {vm.cf.cpf.hasErr ? (<>
-                    <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f" }}>
+                    <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.accent }}>
                       {vm.cf.cpf.err}
                     </span>
                   </>) : null}
                 </label>
                 <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                  <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                     {"Celular"}
                   </span>
-                  <input value={vm.cf.phone.value} onChange={vm.cf.phone.onChange} inputMode="tel" placeholder="(61) 90000-0000" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.phone.bd}`, background: "#f7efe5", padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: "#4d2535", outline: "none" }} />
+                  <input value={vm.cf.phone.value} onChange={vm.cf.phone.onChange} inputMode="tel" placeholder="(61) 90000-0000" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.phone.bd}`, background: vm.th.inp, padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: vm.th.ink, outline: "none" }} />
                   {vm.cf.phone.hasErr ? (<>
-                    <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f" }}>
+                    <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.accent }}>
                       {vm.cf.phone.err}
                     </span>
                   </>) : null}
                 </label>
                 {vm.co.hasParticipants ? (<>
-                  <span style={{ font: "600 11px 'Glacial Indifference',sans-serif", letterSpacing: ".14em", color: "#8c2f4f", marginTop: "4px" }}>
+                  <span style={{ font: "600 11px 'Glacial Indifference',sans-serif", letterSpacing: ".14em", color: vm.th.accent, marginTop: "4px" }}>
                     {"INGRESSOS NOMINAIS"}
                   </span>
                   {(vm.co.participants || []).map((p, i28) => (<React.Fragment key={i28}>
                     <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                      <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                      <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                         {p.label}
                       </span>
-                      <input value={p.value} onChange={p.onChange} placeholder="Nome completo" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${p.bd}`, background: "#f7efe5", padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: "#4d2535", outline: "none" }} />
+                      <input value={p.value} onChange={p.onChange} placeholder="Nome completo" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${p.bd}`, background: vm.th.inp, padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: vm.th.ink, outline: "none" }} />
                       {p.hasErr ? (<>
-                        <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f" }}>
+                        <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.accent }}>
                           {p.err}
                         </span>
                       </>) : null}
                     </label>
                   </React.Fragment>))}
                 </>) : null}
-                <span style={{ font: "400 12px/1.45 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                <span style={{ font: "400 12px/1.45 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                   {"Cada ingresso é individual e terá seu próprio QR Code."}
                 </span>
               </>) : null}
               {vm.co.is4 ? (<>
-                <h2 style={{ margin: "0", font: "400 25px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                <h2 style={{ margin: "0", font: "400 25px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                   {"Pagamento"}
                 </h2>
                 <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                   {(vm.co.payOpts || []).map((o, i29) => (<React.Fragment key={i29}>
-                    <button onClick={o.on} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "16px", borderRadius: "16px", border: `1.5px solid ${o.bd}`, background: "transparent", textAlign: "left", cursor: "pointer", color: "#4d2535" }}>
+                    <button onClick={o.on} style={{ display: "flex", alignItems: "center", gap: "14px", padding: "16px", borderRadius: "16px", border: `1.5px solid ${o.bd}`, background: "transparent", textAlign: "left", cursor: "pointer", color: vm.th.ink }}>
                       <span style={{ display: "flex" }}>
                         {o.icon}
                       </span>
@@ -1558,11 +1582,11 @@ export default function Screens({ vm }) {
                         <span style={{ font: "600 15px 'Glacial Indifference',sans-serif" }}>
                           {o.label}
                         </span>
-                        <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                        <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                           {o.sub}
                         </span>
                       </span>
-                      <span style={{ width: "22px", height: "22px", borderRadius: "50%", border: "1.5px solid #4d2535", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <span style={{ width: "22px", height: "22px", borderRadius: "50%", border: `1.5px solid ${vm.th.ink}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
                         <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: o.dot }}></span>
                       </span>
                     </button>
@@ -1570,63 +1594,63 @@ export default function Screens({ vm }) {
                 </div>
                 {vm.co.isCard ? (<>
                   <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "-6px" }}>
-                    <button onClick={vm.co.fillTest} style={{ border: "0", background: "none", padding: "0", font: "600 12.5px 'Glacial Indifference',sans-serif", color: "#8c2f4f", cursor: "pointer" }}>
+                    <button onClick={vm.co.fillTest} style={{ border: "0", background: "none", padding: "0", font: "600 12.5px 'Glacial Indifference',sans-serif", color: vm.th.accent, cursor: "pointer" }}>
                       {"Usar cartão de teste"}
                     </button>
                   </div>
                   <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                    <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                    <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                       {"Número do cartão"}
                     </span>
-                    <input value={vm.cf.cardNum.value} onChange={vm.cf.cardNum.onChange} inputMode="numeric" placeholder="0000 0000 0000 0000" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.cardNum.bd}`, background: "#f7efe5", padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: "#4d2535", outline: "none" }} />
+                    <input value={vm.cf.cardNum.value} onChange={vm.cf.cardNum.onChange} inputMode="numeric" placeholder="0000 0000 0000 0000" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.cardNum.bd}`, background: vm.th.inp, padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: vm.th.ink, outline: "none" }} />
                     {vm.cf.cardNum.hasErr ? (<>
-                      <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f" }}>
+                      <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.accent }}>
                         {vm.cf.cardNum.err}
                       </span>
                     </>) : null}
                   </label>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
                     <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                      <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                      <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                         {"Validade"}
                       </span>
-                      <input value={vm.cf.cardExp.value} onChange={vm.cf.cardExp.onChange} inputMode="numeric" placeholder="MM/AA" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.cardExp.bd}`, background: "#f7efe5", padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: "#4d2535", outline: "none", minWidth: "0" }} />
+                      <input value={vm.cf.cardExp.value} onChange={vm.cf.cardExp.onChange} inputMode="numeric" placeholder="MM/AA" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.cardExp.bd}`, background: vm.th.inp, padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: vm.th.ink, outline: "none", minWidth: "0" }} />
                       {vm.cf.cardExp.hasErr ? (<>
-                        <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f" }}>
+                        <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.accent }}>
                           {vm.cf.cardExp.err}
                         </span>
                       </>) : null}
                     </label>
                     <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                      <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                      <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                         {"CVV"}
                       </span>
-                      <input value={vm.cf.cardCvv.value} onChange={vm.cf.cardCvv.onChange} inputMode="numeric" placeholder="000" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.cardCvv.bd}`, background: "#f7efe5", padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: "#4d2535", outline: "none", minWidth: "0" }} />
+                      <input value={vm.cf.cardCvv.value} onChange={vm.cf.cardCvv.onChange} inputMode="numeric" placeholder="000" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.cardCvv.bd}`, background: vm.th.inp, padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: vm.th.ink, outline: "none", minWidth: "0" }} />
                       {vm.cf.cardCvv.hasErr ? (<>
-                        <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f" }}>
+                        <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.accent }}>
                           {vm.cf.cardCvv.err}
                         </span>
                       </>) : null}
                     </label>
                   </div>
                   <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                    <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                    <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                       {"Nome no cartão"}
                     </span>
-                    <input value={vm.cf.cardName.value} onChange={vm.cf.cardName.onChange} placeholder="Como impresso no cartão" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.cardName.bd}`, background: "#f7efe5", padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: "#4d2535", outline: "none" }} />
+                    <input value={vm.cf.cardName.value} onChange={vm.cf.cardName.onChange} placeholder="Como impresso no cartão" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.cf.cardName.bd}`, background: vm.th.inp, padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: vm.th.ink, outline: "none" }} />
                     {vm.cf.cardName.hasErr ? (<>
-                      <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f" }}>
+                      <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.accent }}>
                         {vm.cf.cardName.err}
                       </span>
                     </>) : null}
                   </label>
                 </>) : null}
                 {vm.co.isPix ? (<>
-                  <span style={{ font: "400 13px/1.5 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 13px/1.5 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {"Ao confirmar, simulamos a geração e a aprovação de um Pix. O QR Code do ingresso só é liberado depois da confirmação."}
                   </span>
                 </>) : null}
-                <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 16px", borderRadius: "16px", background: "#f6ede3", font: "700 15px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 16px", borderRadius: "16px", background: vm.th.surf, font: "700 15px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                   <span>
                     {"Total · "}{vm.co.qtyLabel}
                   </span>
@@ -1634,7 +1658,7 @@ export default function Screens({ vm }) {
                     {vm.co.totalLabel}
                   </span>
                 </div>
-                <div style={{ display: "flex", gap: "10px", padding: "14px 16px", borderRadius: "16px", background: "rgba(169,183,198,.35)", color: "#2d3a47" }}>
+                <div style={{ display: "flex", gap: "10px", padding: "14px 16px", borderRadius: "16px", background: vm.th.info, color: vm.th.infoFg }}>
                   <span style={{ display: "flex", flex: "none" }}>
                     {vm.ic.info}
                   </span>
@@ -1642,7 +1666,7 @@ export default function Screens({ vm }) {
                     {"Pagamento demonstrativo: nenhuma cobrança real é feita e não há integração financeira."}
                   </span>
                 </div>
-                <button onClick={vm.co.toggleFail} style={{ display: "flex", alignItems: "center", gap: "10px", border: "0", background: "none", padding: "4px 0", cursor: "pointer", color: "#4d2535", textAlign: "left" }}>
+                <button onClick={vm.co.toggleFail} style={{ display: "flex", alignItems: "center", gap: "10px", border: "0", background: "none", padding: "4px 0", cursor: "pointer", color: vm.th.ink, textAlign: "left" }}>
                   <span style={{ width: "22px", height: "22px", borderRadius: "6px", border: `1.5px solid ${vm.co.failBd}`, background: vm.co.failBg, color: "#eee0d1", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
                     {vm.co.failOn ? (<>
                       {vm.ic.checkSm}
@@ -1654,27 +1678,27 @@ export default function Screens({ vm }) {
                 </button>
               </>) : null}
             </div>
-            <div style={{ padding: "12px 20px calc(var(--sb) + 2px)", borderTop: "1px solid rgba(77,37,53,.12)", display: "flex", alignItems: "center", gap: "14px" }}>
+            <div style={{ padding: "12px 20px calc(var(--sb) + 2px)", borderTop: `1px solid ${vm.th.line}`, display: "flex", alignItems: "center", gap: "14px" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "1px" }}>
-                <span style={{ font: "400 11px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                <span style={{ font: "400 11px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                   {"Total"}
                 </span>
-                <span style={{ font: "700 18px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                <span style={{ font: "700 18px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                   {vm.co.totalLabel}
                 </span>
               </div>
-              <button onClick={vm.co.next} style={{ flex: "1", height: "54px", border: "0", borderRadius: "999px", background: "#4d2535", color: "#eee0d1", font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+              <button onClick={vm.co.next} style={{ flex: "1", height: "54px", border: "0", borderRadius: "999px", background: vm.th.btn, color: vm.th.btnFg, font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                 {vm.co.nextLabel}
               </button>
             </div>
           </>) : null}
           {vm.co.isLoading ? (<>
-            <div style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "18px", padding: "0 40px 80px", textAlign: "center", color: "#4d2535" }}>
+            <div style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "18px", padding: "0 40px 80px", textAlign: "center", color: vm.th.ink }}>
               {vm.ic.spinner}
               <span style={{ font: "400 24px 'TAN Aegean','Gilda Display',serif" }}>
                 {vm.co.loadingTitle}
               </span>
-              <span style={{ font: "400 13.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "400 13.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {vm.co.loadingSub}
               </span>
             </div>
@@ -1684,38 +1708,39 @@ export default function Screens({ vm }) {
               <span style={{ width: "64px", height: "64px", borderRadius: "50%", background: "#8c2f4f", color: "#eee0d1", display: "flex", alignItems: "center", justifyContent: "center", font: "700 28px 'Glacial Indifference',sans-serif" }}>
                 {"!"}
               </span>
-              <span style={{ font: "400 26px/1.15 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+              <span style={{ font: "400 26px/1.15 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                 {"Pagamento não aprovado"}
               </span>
-              <span style={{ font: "400 14px/1.5 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "400 14px/1.5 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {"A operação demonstrativa foi recusada. Nenhum valor foi cobrado e suas vagas continuam reservadas por 10 minutos."}
               </span>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", width: "100%", marginTop: "10px" }}>
-                <button onClick={vm.co.retry} style={{ height: "54px", border: "0", borderRadius: "999px", background: "#4d2535", color: "#eee0d1", font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+                <button onClick={vm.co.retry} style={{ height: "54px", border: "0", borderRadius: "999px", background: vm.th.btn, color: vm.th.btnFg, font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                   {"Tentar novamente"}
                 </button>
-                <button onClick={vm.co.changePay} style={{ height: "54px", border: "1px solid rgba(77,37,53,.35)", borderRadius: "999px", background: "transparent", color: "#4d2535", font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+                <button onClick={vm.co.changePay} style={{ height: "54px", border: `1px solid ${vm.th.line2}`, borderRadius: "999px", background: "transparent", color: vm.th.ink, font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
                   {"Trocar forma de pagamento"}
                 </button>
               </div>
             </div>
           </>) : null}
           {vm.co.isSuccess ? (<>
-            <div style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "14px", padding: "0 32px 80px", textAlign: "center", color: "#4d2535" }}>
+            <div style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "14px", padding: "0 32px 80px", textAlign: "center", color: vm.th.ink }}>
               <span style={{ width: "72px", height: "72px", borderRadius: "50%", background: "#c0d58f", color: "#2d3a47", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {vm.ic.checkLg}
               </span>
               <span style={{ font: "400 28px 'TAN Aegean','Gilda Display',serif" }}>
                 {"Compra confirmada"}
               </span>
-              <span style={{ display: "flex", alignItems: "center", gap: "10px", font: "500 13.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ display: "flex", alignItems: "center", gap: "10px", font: "500 13.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {vm.ic.spinnerSm}{"Gerando seu ingresso digital…"}
               </span>
             </div>
           </>) : null}
           {vm.co.isDone ? (<>
-            <div style={{ flex: "1", overflowY: "auto", background: "#4d2535", color: "#eee0d1", padding: "64px 22px calc(var(--sb) + 6px)", display: "flex", flexDirection: "column", alignItems: "center", gap: "18px", textAlign: "center" }}>
-              <span style={{ display: "flex", color: "#c0d58f" }}>
+            <div style={{ position: "relative", flex: "1", overflowY: "auto", overflowX: "hidden", background: "#4d2535", color: "#eee0d1", padding: "64px 22px calc(var(--sb) + 6px)", display: "flex", flexDirection: "column", alignItems: "center", gap: "18px", textAlign: "center" }}>
+              {"\n"}{vm.purchaseFx}{"\n"}
+              <span style={{ display: "flex", color: "#c0d58f", animation: "afpop .7s cubic-bezier(.3,1.4,.5,1) both" }}>
                 {vm.ic.starLg}
               </span>
               <span style={{ font: "400 30px/1.15 'TAN Aegean','Gilda Display',serif", textWrap: "pretty" }}>
@@ -1724,7 +1749,7 @@ export default function Screens({ vm }) {
               <span style={{ font: "400 14px/1.5 'Glacial Indifference',sans-serif", color: "#e0cfc0" }}>
                 {"Seu ingresso está em Ingressos e também foi enviado por e-mail (simulação)."}
               </span>
-              <div style={{ width: "100%", marginTop: "6px", padding: "20px", borderRadius: "20px", background: "#eee0d1", color: "#4d2535", display: "flex", flexDirection: "column", gap: "6px", textAlign: "left" }}>
+              <div style={{ width: "100%", marginTop: "6px", padding: "20px", borderRadius: "20px", background: "#eee0d1", color: "#4d2535", display: "flex", flexDirection: "column", gap: "6px", textAlign: "left", animation: "afrise .8s cubic-bezier(.2,.8,.2,1) .35s both", position: "relative", zIndex: "2" }}>
                 <span style={{ font: "600 10px 'Glacial Indifference',sans-serif", letterSpacing: ".16em", color: "#8c2f4f" }}>
                   {"INGRESSO CONFIRMADO"}
                 </span>
@@ -2136,7 +2161,7 @@ export default function Screens({ vm }) {
         </div>
       </>) : null}
       {vm.show.parceiro ? (<>
-        <div style={{ position: "absolute", inset: "0", background: "#eee0d1", overflowY: "auto", paddingBottom: "40px", scrollbarWidth: "none" }}>
+        <div style={{ position: "absolute", inset: "0", background: vm.th.screen, overflowY: "auto", paddingBottom: "40px", scrollbarWidth: "none" }}>
           <div style={{ position: "relative", height: "250px", background: vm.pt.bg, display: "flex", alignItems: "center", justifyContent: "center" }}>
             {vm.pt.hasImg ? (<>
               <img src={vm.pt.img} alt="" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
@@ -2152,19 +2177,19 @@ export default function Screens({ vm }) {
             </button>
           </div>
           <div style={{ padding: "22px 20px 0", display: "flex", flexDirection: "column", gap: "8px" }}>
-            <span style={{ font: "600 10.5px 'Glacial Indifference',sans-serif", letterSpacing: ".16em", color: "#8c2f4f" }}>
+            <span style={{ font: "600 10.5px 'Glacial Indifference',sans-serif", letterSpacing: ".16em", color: vm.th.accent }}>
               {"PARCEIRO AFORA"}
             </span>
-            <h1 style={{ margin: "0", font: "400 30px/1.1 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <h1 style={{ margin: "0", font: "400 30px/1.1 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {vm.pt.name}
             </h1>
-            <span style={{ font: "500 13.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+            <span style={{ font: "500 13.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
               {vm.pt.type}{" · "}{vm.pt.region}{", Brasília"}
             </span>
-            <p style={{ margin: "6px 0 0", font: "400 14.5px/1.6 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+            <p style={{ margin: "6px 0 0", font: "400 14.5px/1.6 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
               {vm.pt.desc}
             </p>
-            <span style={{ alignSelf: "flex-start", marginTop: "4px", padding: "4px 10px", borderRadius: "999px", background: "rgba(169,183,198,.4)", color: "#2d3a47", font: "600 11px 'Glacial Indifference',sans-serif" }}>
+            <span style={{ alignSelf: "flex-start", marginTop: "4px", padding: "4px 10px", borderRadius: "999px", background: vm.th.info, color: vm.th.infoFg, font: "600 11px 'Glacial Indifference',sans-serif" }}>
               {"Estabelecimento fictício para demonstração"}
             </span>
           </div>
@@ -2179,20 +2204,20 @@ export default function Screens({ vm }) {
           </div>
           {vm.pt.hasBenefits ? (<>
             <div style={{ padding: "28px 20px 10px" }}>
-              <h2 style={{ margin: "0", font: "400 21px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+              <h2 style={{ margin: "0", font: "400 21px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                 {"Benefícios"}
               </h2>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "10px", padding: "0 20px" }}>
               {(vm.pt.benefits || []).map((b, i33) => (<React.Fragment key={i33}>
-                <div style={{ padding: "16px", borderRadius: "18px", background: "#f6ede3", display: "flex", flexDirection: "column", gap: "8px" }}>
+                <div style={{ padding: "16px", borderRadius: "18px", background: vm.th.surf, display: "flex", flexDirection: "column", gap: "8px" }}>
                   <span style={{ alignSelf: "flex-start", padding: "4px 9px", borderRadius: "999px", background: b.whoBg, color: b.whoFg, font: "700 10.5px 'Glacial Indifference',sans-serif" }}>
                     {b.whoLabel}
                   </span>
-                  <span style={{ font: "400 19px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                  <span style={{ font: "400 19px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                     {b.title}
                   </span>
-                  <span style={{ font: "400 13px/1.5 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 13px/1.5 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {b.desc}{" "}{b.validLabel}{"."}
                   </span>
                   {b.notRedeemed ? (<>
@@ -2201,7 +2226,7 @@ export default function Screens({ vm }) {
                     </button>
                   </>) : null}
                   {b.redeemed ? (<>
-                    <span style={{ padding: "10px 14px", borderRadius: "12px", border: "1.5px dashed #8c2f4f", font: "700 14px 'Glacial Indifference',sans-serif", letterSpacing: ".08em", color: "#4d2535" }}>
+                    <span style={{ padding: "10px 14px", borderRadius: "12px", border: `1.5px dashed ${vm.th.accent}`, font: "700 14px 'Glacial Indifference',sans-serif", letterSpacing: ".08em", color: vm.th.ink }}>
                       {b.code}
                     </span>
                   </>) : null}
@@ -2211,26 +2236,26 @@ export default function Screens({ vm }) {
           </>) : null}
           {vm.pt.hasEvents ? (<>
             <div style={{ padding: "28px 20px 10px" }}>
-              <h2 style={{ margin: "0", font: "400 21px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+              <h2 style={{ margin: "0", font: "400 21px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                 {"Experiências neste parceiro"}
               </h2>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "10px", padding: "0 20px" }}>
               {(vm.pt.events || []).map((e, i34) => (<React.Fragment key={i34}>
-                <div onClick={e.open} style={{ display: "flex", gap: "14px", alignItems: "center", padding: "10px", borderRadius: "18px", background: "#f6ede3", cursor: "pointer" }}>
+                <div onClick={e.open} style={{ display: "flex", gap: "14px", alignItems: "center", padding: "10px", borderRadius: "18px", background: vm.th.surf, cursor: "pointer" }}>
                   <img src={e.img} alt="" style={{ width: "72px", height: "72px", borderRadius: "12px", objectFit: "cover" }} />
                   <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "3px" }}>
-                    <span style={{ font: "400 17px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                    <span style={{ font: "400 17px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                       {e.title}
                     </span>
-                    <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                    <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                       {e.dateTime}
                     </span>
-                    <span style={{ font: "600 13px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+                    <span style={{ font: "600 13px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
                       {e.priceLabel}
                     </span>
                   </div>
-                  <span style={{ display: "flex", color: "#6b5660" }}>
+                  <span style={{ display: "flex", color: vm.th.ink2 }}>
                     {vm.ic.rightSm}
                   </span>
                 </div>
@@ -2597,45 +2622,45 @@ export default function Screens({ vm }) {
         </div>
       </>) : null}
       {vm.show.favoritos ? (<>
-        <div style={{ position: "absolute", inset: "0", background: "#eee0d1", overflowY: "auto", padding: "calc(var(--st) + 10px) 20px calc(var(--sb) + 24px)", scrollbarWidth: "none" }}>
+        <div style={{ position: "absolute", inset: "0", background: vm.th.screen, overflowY: "auto", padding: "calc(var(--st) + 10px) 20px calc(var(--sb) + 24px)", scrollbarWidth: "none" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <button onClick={vm.back} aria-label="Voltar" style={{ width: "42px", height: "42px", borderRadius: "50%", border: "0", background: "rgba(77,37,53,.07)", color: "#4d2535", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+            <button onClick={vm.back} aria-label="Voltar" style={{ width: "42px", height: "42px", borderRadius: "50%", border: "0", background: vm.th.tint, color: vm.th.ink, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
               {vm.ic.back}
             </button>
-            <h1 style={{ margin: "0", font: "400 26px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <h1 style={{ margin: "0", font: "400 26px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {"Eventos favoritos"}
             </h1>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "20px" }}>
             {(vm.favList || []).map((e, i39) => (<React.Fragment key={i39}>
-              <div onClick={e.open} style={{ position: "relative", display: "flex", gap: "14px", padding: "10px", borderRadius: "20px", background: "#f6ede3", cursor: "pointer" }}>
+              <div onClick={e.open} style={{ position: "relative", display: "flex", gap: "14px", padding: "10px", borderRadius: "20px", background: vm.th.surf, cursor: "pointer" }}>
                 <img src={e.img} alt="" style={{ width: "84px", height: "84px", borderRadius: "14px", objectFit: "cover" }} />
                 <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "3px", paddingRight: "30px" }}>
-                  <span style={{ font: "400 17px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                  <span style={{ font: "400 17px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                     {e.title}
                   </span>
-                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {e.dateTime}{" · "}{e.region}
                   </span>
-                  <span style={{ font: "600 13px 'Glacial Indifference',sans-serif", color: "#4d2535", marginTop: "auto" }}>
+                  <span style={{ font: "600 13px 'Glacial Indifference',sans-serif", color: vm.th.ink, marginTop: "auto" }}>
                     {e.priceLabel}
                   </span>
                 </div>
-                <button onClick={e.toggleFav} aria-label="Remover" style={{ position: "absolute", top: "8px", right: "8px", width: "36px", height: "36px", borderRadius: "50%", border: "0", background: "transparent", color: e.favColor, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+                <button onClick={e.toggleFav} aria-label="Remover" style={{ position: "absolute", top: "8px", right: "8px", width: "36px", height: "36px", borderRadius: "50%", border: "0", background: "transparent", color: e.favColorT, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
                   {e.favIcon}
                 </button>
               </div>
             </React.Fragment>))}
           </div>
           {vm.noFavs ? (<>
-            <div style={{ marginTop: "30px", display: "flex", flexDirection: "column", alignItems: "center", gap: "10px", textAlign: "center", color: "#4d2535" }}>
-              <span style={{ display: "flex", color: "#8c2f4f" }}>
+            <div style={{ marginTop: "30px", display: "flex", flexDirection: "column", alignItems: "center", gap: "10px", textAlign: "center", color: vm.th.ink }}>
+              <span style={{ display: "flex", color: vm.th.accent }}>
                 {vm.ic.heartLg}
               </span>
               <span style={{ font: "400 20px 'TAN Aegean','Gilda Display',serif" }}>
                 {"Nenhum favorito ainda"}
               </span>
-              <span style={{ font: "400 13.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "400 13.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {"Toque no coração de uma experiência para salvá-la aqui."}
               </span>
             </div>
@@ -2643,16 +2668,16 @@ export default function Screens({ vm }) {
         </div>
       </>) : null}
       {vm.show.historico ? (<>
-        <div style={{ position: "absolute", inset: "0", background: "#eee0d1", overflowY: "auto", padding: "calc(var(--st) + 10px) 20px calc(var(--sb) + 24px)", scrollbarWidth: "none" }}>
+        <div style={{ position: "absolute", inset: "0", background: vm.th.screen, overflowY: "auto", padding: "calc(var(--st) + 10px) 20px calc(var(--sb) + 24px)", scrollbarWidth: "none" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <button onClick={vm.back} aria-label="Voltar" style={{ width: "42px", height: "42px", borderRadius: "50%", border: "0", background: "rgba(77,37,53,.07)", color: "#4d2535", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+            <button onClick={vm.back} aria-label="Voltar" style={{ width: "42px", height: "42px", borderRadius: "50%", border: "0", background: vm.th.tint, color: vm.th.ink, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
               {vm.ic.back}
             </button>
-            <h1 style={{ margin: "0", font: "400 26px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <h1 style={{ margin: "0", font: "400 26px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {"Histórico"}
             </h1>
           </div>
-          <p style={{ margin: "16px 0 0", font: "italic 400 17px/1.4 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+          <p style={{ margin: "16px 0 0", font: "italic 400 17px/1.4 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
             {"Cada experiência vivida é uma vez em que você saiu do automático."}
           </p>
           <div style={{ display: "flex", flexDirection: "column", marginTop: "16px", borderLeft: "1.5px solid rgba(140,47,79,.35)", paddingLeft: "18px", gap: "16px" }}>
@@ -2661,13 +2686,13 @@ export default function Screens({ vm }) {
                 <span style={{ position: "absolute", left: "-25px", top: "50%", width: "12px", height: "12px", marginTop: "-6px", borderRadius: "50%", background: "#8c2f4f", border: "2px solid #eee0d1" }}></span>
                 <img src={t.img} alt="" style={{ width: "64px", height: "64px", borderRadius: "12px", objectFit: "cover" }} />
                 <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "3px" }}>
-                  <span style={{ font: "600 10.5px 'Glacial Indifference',sans-serif", letterSpacing: ".12em", color: "#8c2f4f" }}>
+                  <span style={{ font: "600 10.5px 'Glacial Indifference',sans-serif", letterSpacing: ".12em", color: vm.th.accent }}>
                     {t.date}
                   </span>
-                  <span style={{ font: "400 17px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+                  <span style={{ font: "400 17px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
                     {t.title}
                   </span>
-                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {t.partner}{" · "}{t.qtyLabel}
                   </span>
                 </div>
@@ -2677,17 +2702,17 @@ export default function Screens({ vm }) {
         </div>
       </>) : null}
       {vm.show.config ? (<>
-        <div style={{ position: "absolute", inset: "0", background: "#eee0d1", overflowY: "auto", padding: "calc(var(--st) + 10px) 20px calc(var(--sb) + 24px)", scrollbarWidth: "none" }}>
+        <div style={{ position: "absolute", inset: "0", background: vm.th.screen, overflowY: "auto", padding: "calc(var(--st) + 10px) 20px calc(var(--sb) + 24px)", scrollbarWidth: "none" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <button onClick={vm.back} aria-label="Voltar" style={{ width: "42px", height: "42px", borderRadius: "50%", border: "0", background: "rgba(77,37,53,.07)", color: "#4d2535", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+            <button onClick={vm.back} aria-label="Voltar" style={{ width: "42px", height: "42px", borderRadius: "50%", border: "0", background: vm.th.tint, color: vm.th.ink, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
               {vm.ic.back}
             </button>
-            <h1 style={{ margin: "0", font: "400 26px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <h1 style={{ margin: "0", font: "400 26px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {"Configurações"}
             </h1>
           </div>
           <div style={{ display: "flex", flexDirection: "column", marginTop: "18px" }}>
-            <button onClick={vm.tgNotif.on} style={{ display: "flex", alignItems: "center", gap: "14px", minHeight: "64px", border: "0", borderBottom: "1px solid rgba(77,37,53,.1)", background: "none", padding: "0", textAlign: "left", cursor: "pointer", color: "#4d2535" }}>
+            <button onClick={vm.tgNotif.on} style={{ display: "flex", alignItems: "center", gap: "14px", minHeight: "64px", border: "0", borderBottom: `1px solid ${vm.th.line}`, background: "none", padding: "0", textAlign: "left", cursor: "pointer", color: vm.th.ink }}>
               <span style={{ display: "flex" }}>
                 {vm.ic.bell}
               </span>
@@ -2695,7 +2720,7 @@ export default function Screens({ vm }) {
                 <span style={{ font: "500 15px 'Glacial Indifference',sans-serif" }}>
                   {"Notificações de experiências"}
                 </span>
-                <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                   {"Novidades e lembretes de ingressos"}
                 </span>
               </span>
@@ -2703,7 +2728,7 @@ export default function Screens({ vm }) {
                 <span style={{ position: "absolute", top: "2px", left: vm.tgNotif.knob, width: "22px", height: "22px", borderRadius: "50%", background: "#fff", transition: "left .2s" }}></span>
               </span>
             </button>
-            <button onClick={vm.tgAlo.on} style={{ display: "flex", alignItems: "center", gap: "14px", minHeight: "64px", border: "0", borderBottom: "1px solid rgba(77,37,53,.1)", background: "none", padding: "0", textAlign: "left", cursor: "pointer", color: "#4d2535" }}>
+            <button onClick={vm.tgAlo.on} style={{ display: "flex", alignItems: "center", gap: "14px", minHeight: "64px", border: "0", borderBottom: `1px solid ${vm.th.line}`, background: "none", padding: "0", textAlign: "left", cursor: "pointer", color: vm.th.ink }}>
               <span style={{ display: "flex" }}>
                 {vm.ic.phone}
               </span>
@@ -2711,7 +2736,7 @@ export default function Screens({ vm }) {
                 <span style={{ font: "500 15px 'Glacial Indifference',sans-serif" }}>
                   {"Alertas ALÔ, AFORA?"}
                 </span>
-                <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                <span style={{ font: "400 12.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                   {"Aviso quando os convites da semana chegarem"}
                 </span>
               </span>
@@ -2719,30 +2744,30 @@ export default function Screens({ vm }) {
                 <span style={{ position: "absolute", top: "2px", left: vm.tgAlo.knob, width: "22px", height: "22px", borderRadius: "50%", background: "#fff", transition: "left .2s" }}></span>
               </span>
             </button>
-            <div style={{ display: "flex", alignItems: "center", gap: "14px", minHeight: "60px", borderBottom: "1px solid rgba(77,37,53,.1)", color: "#4d2535" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "14px", minHeight: "60px", borderBottom: `1px solid ${vm.th.line}`, color: vm.th.ink }}>
               <span style={{ display: "flex" }}>
                 {vm.ic.pin}
               </span>
               <span style={{ flex: "1", font: "500 15px 'Glacial Indifference',sans-serif" }}>
                 {"Cidade"}
               </span>
-              <span style={{ font: "500 13px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "500 13px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {"Brasília, DF"}
               </span>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "14px", minHeight: "60px", borderBottom: "1px solid rgba(77,37,53,.1)", color: "#4d2535" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "14px", minHeight: "60px", borderBottom: `1px solid ${vm.th.line}`, color: vm.th.ink }}>
               <span style={{ display: "flex" }}>
                 {vm.ic.info}
               </span>
               <span style={{ flex: "1", font: "500 15px 'Glacial Indifference',sans-serif" }}>
                 {"Idioma"}
               </span>
-              <span style={{ font: "500 13px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+              <span style={{ font: "500 13px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                 {"Português (Brasil)"}
               </span>
             </div>
             {vm.logged ? (<>
-              <button onClick={vm.logout} style={{ display: "flex", alignItems: "center", gap: "14px", minHeight: "60px", border: "0", background: "none", padding: "0", textAlign: "left", cursor: "pointer", color: "#8c2f4f" }}>
+              <button onClick={vm.logout} style={{ display: "flex", alignItems: "center", gap: "14px", minHeight: "60px", border: "0", background: "none", padding: "0", textAlign: "left", cursor: "pointer", color: vm.th.accent }}>
                 <span style={{ display: "flex" }}>
                   {vm.ic.logout}
                 </span>
@@ -2752,25 +2777,25 @@ export default function Screens({ vm }) {
               </button>
             </>) : null}
           </div>
-          <p style={{ margin: "20px 0 0", font: "400 11.5px 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+          <p style={{ margin: "20px 0 0", font: "400 11.5px 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
             {"AFORA · protótipo de alta fidelidade · v1"}
           </p>
         </div>
       </>) : null}
       {vm.show.ajuda ? (<>
-        <div style={{ position: "absolute", inset: "0", background: "#eee0d1", overflowY: "auto", padding: "calc(var(--st) + 10px) 20px calc(var(--sb) + 24px)", scrollbarWidth: "none" }}>
+        <div style={{ position: "absolute", inset: "0", background: vm.th.screen, overflowY: "auto", padding: "calc(var(--st) + 10px) 20px calc(var(--sb) + 24px)", scrollbarWidth: "none" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <button onClick={vm.back} aria-label="Voltar" style={{ width: "42px", height: "42px", borderRadius: "50%", border: "0", background: "rgba(77,37,53,.07)", color: "#4d2535", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+            <button onClick={vm.back} aria-label="Voltar" style={{ width: "42px", height: "42px", borderRadius: "50%", border: "0", background: vm.th.tint, color: vm.th.ink, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
               {vm.ic.back}
             </button>
-            <h1 style={{ margin: "0", font: "400 26px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <h1 style={{ margin: "0", font: "400 26px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {"Ajuda e suporte"}
             </h1>
           </div>
           <div style={{ display: "flex", flexDirection: "column", marginTop: "18px" }}>
             {(vm.faq || []).map((f, i41) => (<React.Fragment key={i41}>
-              <div style={{ borderBottom: "1px solid rgba(77,37,53,.1)" }}>
-                <button onClick={f.on} style={{ width: "100%", display: "flex", alignItems: "center", gap: "12px", minHeight: "60px", border: "0", background: "none", padding: "10px 0", textAlign: "left", cursor: "pointer", color: "#4d2535" }}>
+              <div style={{ borderBottom: `1px solid ${vm.th.line}` }}>
+                <button onClick={f.on} style={{ width: "100%", display: "flex", alignItems: "center", gap: "12px", minHeight: "60px", border: "0", background: "none", padding: "10px 0", textAlign: "left", cursor: "pointer", color: vm.th.ink }}>
                   <span style={{ flex: "1", font: "500 15px/1.35 'Glacial Indifference',sans-serif" }}>
                     {f.q}
                   </span>
@@ -2779,58 +2804,58 @@ export default function Screens({ vm }) {
                   </span>
                 </button>
                 {f.open ? (<>
-                  <p style={{ margin: "0 0 16px", font: "400 14px/1.55 'Glacial Indifference',sans-serif", color: "#6b5660" }}>
+                  <p style={{ margin: "0 0 16px", font: "400 14px/1.55 'Glacial Indifference',sans-serif", color: vm.th.ink2 }}>
                     {f.a}
                   </p>
                 </>) : null}
               </div>
             </React.Fragment>))}
           </div>
-          <button onClick={vm.support} style={{ marginTop: "24px", width: "100%", height: "54px", border: "0", borderRadius: "999px", background: "#4d2535", color: "#eee0d1", font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+          <button onClick={vm.support} style={{ marginTop: "24px", width: "100%", height: "54px", border: "0", borderRadius: "999px", background: vm.th.btn, color: vm.th.btnFg, font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
             {"Falar com a AFORA"}
           </button>
         </div>
       </>) : null}
       {vm.show.editar ? (<>
-        <div style={{ position: "absolute", inset: "0", background: "#eee0d1", overflowY: "auto", padding: "calc(var(--st) + 10px) 20px calc(var(--sb) + 24px)", scrollbarWidth: "none", display: "flex", flexDirection: "column", gap: "18px" }}>
+        <div style={{ position: "absolute", inset: "0", background: vm.th.screen, overflowY: "auto", padding: "calc(var(--st) + 10px) 20px calc(var(--sb) + 24px)", scrollbarWidth: "none", display: "flex", flexDirection: "column", gap: "18px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <button onClick={vm.back} aria-label="Voltar" style={{ width: "42px", height: "42px", borderRadius: "50%", border: "0", background: "rgba(77,37,53,.07)", color: "#4d2535", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+            <button onClick={vm.back} aria-label="Voltar" style={{ width: "42px", height: "42px", borderRadius: "50%", border: "0", background: vm.th.tint, color: vm.th.ink, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
               {vm.ic.back}
             </button>
-            <h1 style={{ margin: "0", font: "400 26px 'TAN Aegean','Gilda Display',serif", color: "#4d2535" }}>
+            <h1 style={{ margin: "0", font: "400 26px 'TAN Aegean','Gilda Display',serif", color: vm.th.ink }}>
               {"Editar perfil"}
             </h1>
           </div>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "10px" }}>
-            <img src="assets/avatar.jpg" alt="" style={{ width: "92px", height: "92px", borderRadius: "50%", objectFit: "cover" }} />
-            <button onClick={vm.changePhoto} style={{ border: "0", background: "none", padding: "4px", font: "600 13px 'Glacial Indifference',sans-serif", color: "#8c2f4f", cursor: "pointer" }}>
+            <img src="assets/avatar-perfil.jpg" alt="" style={{ width: "92px", height: "92px", borderRadius: "50%", objectFit: "cover" }} />
+            <button onClick={vm.changePhoto} style={{ border: "0", background: "none", padding: "4px", font: "600 13px 'Glacial Indifference',sans-serif", color: vm.th.accent, cursor: "pointer" }}>
               {"Alterar foto"}
             </button>
           </div>
           <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-            <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+            <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
               {"Nome"}
             </span>
-            <input value={vm.ef.name.value} onChange={vm.ef.name.onChange} style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.ef.name.bd}`, background: "#f7efe5", padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: "#4d2535", outline: "none" }} />
+            <input value={vm.ef.name.value} onChange={vm.ef.name.onChange} style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.ef.name.bd}`, background: vm.th.inp, padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: vm.th.ink, outline: "none" }} />
             {vm.ef.name.hasErr ? (<>
-              <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f" }}>
+              <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.accent }}>
                 {vm.ef.name.err}
               </span>
             </>) : null}
           </label>
           <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-            <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+            <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
               {"E-mail"}
             </span>
-            <input value={vm.ef.email.value} onChange={vm.ef.email.onChange} type="email" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.ef.email.bd}`, background: "#f7efe5", padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: "#4d2535", outline: "none" }} />
+            <input value={vm.ef.email.value} onChange={vm.ef.email.onChange} type="email" style={{ height: "50px", borderRadius: "12px", border: `1px solid ${vm.ef.email.bd}`, background: vm.th.inp, padding: "0 14px", font: "400 15px 'Glacial Indifference',sans-serif", color: vm.th.ink, outline: "none" }} />
             {vm.ef.email.hasErr ? (<>
-              <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: "#8c2f4f" }}>
+              <span style={{ font: "500 12px 'Glacial Indifference',sans-serif", color: vm.th.accent }}>
                 {vm.ef.email.err}
               </span>
             </>) : null}
           </label>
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-            <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+            <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
               {"Onde você mora"}
             </span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
@@ -2842,7 +2867,7 @@ export default function Screens({ vm }) {
             </div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-            <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: "#4d2535" }}>
+            <span style={{ font: "600 12px 'Glacial Indifference',sans-serif", color: vm.th.ink }}>
               {"Interesses"}
             </span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
@@ -2853,7 +2878,7 @@ export default function Screens({ vm }) {
               </React.Fragment>))}
             </div>
           </div>
-          <button onClick={vm.saveEdit} style={{ marginTop: "8px", height: "54px", border: "0", borderRadius: "999px", background: "#4d2535", color: "#eee0d1", font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
+          <button onClick={vm.saveEdit} style={{ marginTop: "8px", height: "54px", border: "0", borderRadius: "999px", background: vm.th.btn, color: vm.th.btnFg, font: "600 15px 'Glacial Indifference',sans-serif", cursor: "pointer" }}>
             {"Salvar alterações"}
           </button>
         </div>

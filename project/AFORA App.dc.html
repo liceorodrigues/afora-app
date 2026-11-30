@@ -21,12 +21,26 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 @keyframes afspin{to{transform:rotate(360deg)}}
 @keyframes afring{0%,100%{transform:rotate(0)}10%{transform:rotate(-16deg)}20%{transform:rotate(14deg)}30%{transform:rotate(-10deg)}40%{transform:rotate(8deg)}50%{transform:rotate(0)}}
 @keyframes afscan{0%{top:14%}50%{top:82%}100%{top:14%}}
+@keyframes afsweep{0%{transform:translateX(-140%) skewX(-12deg)}55%,100%{transform:translateX(320%) skewX(-12deg)}}
+@keyframes aftwinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+@keyframes afglow{0%,100%{opacity:.55;transform:translate(0,0)}50%{opacity:1;transform:translate(-18px,24px)}}
+@keyframes afstar{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}45%,55%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes afburst{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0deg)}12%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--r))}}
+@keyframes affall{0%{opacity:0;transform:translateY(-30px) rotate(0deg)}10%{opacity:1}100%{opacity:0;transform:translateY(860px) rotate(var(--r))}}
+@keyframes afpop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes afrise{from{opacity:0;transform:translateY(40px) rotate(-3deg)}to{opacity:1;transform:none}}
+@keyframes affloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(26px,-18px) scale(1.08)}66%{transform:translate(-20px,22px) scale(.95)}}
+@keyframes afsoft{0%{transform:translateX(-160%) skewX(-14deg)}60%,100%{transform:translateX(360%) skewX(-14deg)}}
+@keyframes afdrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @keyframes afin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#4d2535"/><path d="M50 30c.8 9 8 17 17 17-9 .8-16.2 8-17 17-.8-9-8-16.2-17-17 9-.8 16.2-8 17-17z" fill="#c0d58f"/></svg></template>
 </helmet>
 <div style="min-height:100vh;display:flex;flex-wrap:wrap;gap:56px;justify-content:center;align-items:flex-start;padding:40px 24px 56px">
 <div style="flex:none;width:410px;height:864px;padding:10px;border-radius:62px;background:#1c1316;box-shadow:0 40px 80px -30px rgba(77,37,53,.55),0 0 0 1px rgba(0,0,0,.35)">
-<div style="position:relative;width:390px;height:844px;border-radius:52px;overflow:hidden;background:#eee0d1;isolation:isolate">
+<div style="position:relative;width:390px;height:844px;border-radius:52px;overflow:hidden;background:{{ th.bg }};isolation:isolate">
+<sc-if value="{{ th.vip }}" hint-placeholder-val="{{ false }}">{{ vipShine }}</sc-if>
+<sc-if value="{{ isNormal }}" hint-placeholder-val="{{ true }}">{{ normalShine }}</sc-if>
 
 <sc-if value="{{ show.splash }}" hint-placeholder-val="{{ true }}">
 <div onClick="{{ skipSplash }}" style="position:absolute;inset:0;background:#4d2535;cursor:pointer;overflow:hidden">
@@ -78,24 +92,31 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 <sc-if value="{{ show.home }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;overflow-y:auto;padding:52px 0 112px;scrollbar-width:none">
 <div style="display:flex;align-items:center;gap:10px;padding:6px 20px 0">
-<img src="assets/logo-vinho.png" alt="AFORA" style="width:84px;display:block">
-<button onClick="{{ openLocation }}" style="display:flex;align-items:center;gap:3px;border:0;background:none;padding:6px 4px;font:500 13px 'Glacial Indifference',sans-serif;color:#6b5660;cursor:pointer"><span style="display:flex">{{ ic.pinSm }}</span>Brasília<span style="display:flex">{{ ic.downSm }}</span></button>
+<img src="{{ th.logo }}" alt="AFORA" style="width:84px;display:block">
+<button onClick="{{ openLocation }}" style="display:flex;align-items:center;gap:3px;border:0;background:none;padding:6px 4px;font:500 13px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }};cursor:pointer"><span style="display:flex">{{ ic.pinSm }}</span>Brasília<span style="display:flex">{{ ic.downSm }}</span></button>
 <div style="flex:1"></div>
-<button onClick="{{ openSearch }}" aria-label="Pesquisar" style="width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.search }}</button>
-<button onClick="{{ goProfile }}" aria-label="Perfil" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(77,37,53,.2);background:#e3d3c1;color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;padding:0">
-<sc-if value="{{ logged }}" hint-placeholder-val="{{ false }}"><img src="assets/avatar.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if>
+<button onClick="{{ openSearch }}" aria-label="Pesquisar" style="width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:{{ th.ink }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.search }}</button>
+<button onClick="{{ goProfile }}" aria-label="Perfil" style="width:38px;height:38px;border-radius:50%;border:1px solid {{ th.line2 }};background:#e3d3c1;color:{{ th.ink }};display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;padding:0">
+<sc-if value="{{ logged }}" hint-placeholder-val="{{ false }}"><img src="assets/avatar-perfil.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if>
 <sc-if value="{{ notLogged }}" hint-placeholder-val="{{ true }}"><span style="display:flex">{{ ic.user }}</span></sc-if>
 </button>
 </div>
 <div style="padding:18px 20px 18px;display:flex;flex-direction:column;gap:6px">
-<span style="font:600 10.5px 'Glacial Indifference',sans-serif;letter-spacing:.18em;color:#8c2f4f">{{ todayLabel }}</span>
-<h1 style="margin:0;font:400 28px/1.15 'TAN Aegean','Gilda Display',serif;color:#4d2535;text-wrap:pretty">{{ greeting }}</h1>
-<sc-if value="{{ notLogged }}" hint-placeholder-val="{{ true }}"><button onClick="{{ login }}" style="align-self:flex-start;border:0;background:none;padding:2px 0;font:500 13px 'Glacial Indifference',sans-serif;color:#6b5660;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Entre para salvar favoritos e ver seus ingressos</button></sc-if>
+<span style="font:600 10.5px 'Glacial Indifference',sans-serif;letter-spacing:.18em;color:{{ th.accent }}">{{ todayLabel }}</span>
+<h1 style="margin:0;font:400 28px/1.15 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }};text-wrap:pretty">{{ greeting }}</h1>
+<sc-if value="{{ notLogged }}" hint-placeholder-val="{{ true }}"><button onClick="{{ login }}" style="align-self:flex-start;border:0;background:none;padding:2px 0;font:500 13px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }};cursor:pointer;text-decoration:underline;text-underline-offset:3px">Entre para salvar favoritos e ver seus ingressos</button></sc-if>
 </div>
+<sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ goBenefits }}" style="margin:0 16px 14px;width:calc(100% - 32px);display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;border:1px solid rgba(192,213,143,.4);background:linear-gradient(135deg,#2c1d24,#1f151a);color:#eee0d1;text-align:left;cursor:pointer">
+<img src="assets/mono-verde.png" alt="" style="height:40px;display:block;flex:none">
+<span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:700 10px 'Glacial Indifference',sans-serif;letter-spacing:.2em;color:#c0d58f">MEMBRO AFORA CLUB</span><span style="font:400 16px/1.25 'TAN Aegean','Gilda Display',serif">2 experiências incluídas em dezembro</span><span style="font:400 12px 'Glacial Indifference',sans-serif;color:#bba9b0">Seu brinde do mês está a caminho</span></span>
+<span style="display:flex;color:#c0d58f">{{ ic.rightSm }}</span>
+</button>
+</sc-if>
 <div onClick="{{ hero.open }}" style="position:relative;margin:0 16px;height:420px;border-radius:26px;overflow:hidden;cursor:pointer;background:#4d2535">
 <img src="{{ hero.img }}" alt="{{ hero.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(77,37,53,0) 30%,rgba(77,37,53,.55) 58%,rgba(45,26,34,.94) 100%)"></div>
-<span style="position:absolute;top:16px;left:16px;padding:6px 11px;border-radius:999px;background:rgba(238,224,209,.92);color:#4d2535;font:600 10.5px 'Glacial Indifference',sans-serif;letter-spacing:.12em">EM DESTAQUE</span>
+<span style="position:absolute;top:16px;left:16px;padding:6px 11px;border-radius:999px;background:#c0d58f;color:#2d3a47;font:700 10.5px 'Glacial Indifference',sans-serif;letter-spacing:.12em">EM DESTAQUE</span>
 <button onClick="{{ hero.toggleFav }}" aria-label="Favoritar" style="position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(238,224,209,.92);color:{{ hero.favColor }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ hero.favIcon }}</button>
 <div style="position:absolute;left:22px;right:22px;bottom:22px;display:flex;flex-direction:column;gap:12px;color:#eee0d1">
 <h2 style="margin:0;font:400 31px/1.1 'TAN Aegean','Gilda Display',serif;text-wrap:pretty">Seu próximo fim de semana começa aqui.</h2>
@@ -114,8 +135,8 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 </button>
 
 <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 20px;margin:38px 0 14px">
-<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font:400 23px/1.15 'TAN Aegean','Gilda Display',serif;color:#4d2535">Experiências para descobrir</h2><span style="font:400 13px 'Glacial Indifference',sans-serif;color:#6b5660">Escolhidas para tirar você da rotina</span></div>
-<button onClick="{{ goExploreTab }}" style="border:0;background:none;padding:0;font:600 13px 'Glacial Indifference',sans-serif;color:#8c2f4f;cursor:pointer;white-space:nowrap">Ver todas</button>
+<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font:400 23px/1.15 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Experiências para descobrir</h2><span style="font:400 13px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Escolhidas para tirar você da rotina</span></div>
+<button onClick="{{ goExploreTab }}" style="border:0;background:none;padding:0;font:600 13px 'Glacial Indifference',sans-serif;color:{{ th.accent }};cursor:pointer;white-space:nowrap">Ver todas</button>
 </div>
 <div style="display:flex;gap:14px;overflow-x:auto;padding:0 20px 4px;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none">
 <sc-for list="{{ discover }}" as="e" hint-placeholder-count="3">
@@ -123,32 +144,32 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 <div style="position:relative;height:250px;border-radius:18px;overflow:hidden;background:#d9c7b3">
 <img src="{{ e.img }}" alt="{{ e.title }}" style="width:100%;height:100%;object-fit:cover;display:block">
 <button onClick="{{ e.toggleFav }}" aria-label="Favoritar" style="position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(238,224,209,.92);color:{{ e.favColor }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ e.favIcon }}</button>
-<span style="position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:999px;background:rgba(77,37,53,.85);color:#eee0d1;font:600 10px 'Glacial Indifference',sans-serif;letter-spacing:.08em">{{ e.catLabelUp }}</span>
+<span style="position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:999px;background:{{ th.tint2 }};color:#eee0d1;font:600 10px 'Glacial Indifference',sans-serif;letter-spacing:.08em">{{ e.catLabelUp }}</span>
 </div>
 <div style="display:flex;flex-direction:column;gap:3px;padding:0 2px">
-<span style="font:400 18px/1.2 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ e.title }}</span>
-<span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ e.dateTime }} · {{ e.region }}</span>
-<span style="font:600 13.5px 'Glacial Indifference',sans-serif;color:#4d2535;margin-top:2px">{{ e.priceLabel }}</span>
+<span style="font:400 18px/1.2 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ e.title }}</span>
+<span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ e.dateTime }} · {{ e.region }}</span>
+<span style="font:600 13.5px 'Glacial Indifference',sans-serif;color:{{ th.ink }};margin-top:2px">{{ e.priceLabel }}</span>
 </div>
 </div>
 </sc-for>
 </div>
 
 <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 20px;margin:40px 0 6px">
-<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font:400 23px/1.15 'TAN Aegean','Gilda Display',serif;color:#4d2535">Acontece em Brasília</h2><span style="font:400 13px 'Glacial Indifference',sans-serif;color:#6b5660">A agenda dos próximos dias</span></div>
-<button onClick="{{ goExploreTab }}" style="border:0;background:none;padding:0;font:600 13px 'Glacial Indifference',sans-serif;color:#8c2f4f;cursor:pointer;white-space:nowrap">Agenda</button>
+<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font:400 23px/1.15 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Acontece em Brasília</h2><span style="font:400 13px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">A agenda dos próximos dias</span></div>
+<button onClick="{{ goExploreTab }}" style="border:0;background:none;padding:0;font:600 13px 'Glacial Indifference',sans-serif;color:{{ th.accent }};cursor:pointer;white-space:nowrap">Agenda</button>
 </div>
 <div style="display:flex;flex-direction:column;padding:0 20px">
 <sc-for list="{{ happening }}" as="e" hint-placeholder-count="5">
-<div onClick="{{ e.open }}" style="display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid rgba(77,37,53,.1);cursor:pointer">
-<div style="width:46px;flex:none;display:flex;flex-direction:column;align-items:center;gap:1px"><span style="font:600 10px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:#8c2f4f">{{ e.dow3 }}</span><span style="font:400 28px/1 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ e.dayNum }}</span><span style="font:500 10px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:#6b5660">DEZ</span></div>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font:600 15px 'Glacial Indifference',sans-serif;color:#4d2535">{{ e.title }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ e.time }} · {{ e.region }} · {{ e.partnerName }}</span></div>
-<span style="font:600 13px 'Glacial Indifference',sans-serif;color:#4d2535;white-space:nowrap">{{ e.priceLabel }}</span>
+<div onClick="{{ e.open }}" style="display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid {{ th.line }};cursor:pointer">
+<div style="width:46px;flex:none;display:flex;flex-direction:column;align-items:center;gap:1px"><span style="font:600 10px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:{{ th.accent }}">{{ e.dow3 }}</span><span style="font:400 28px/1 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ e.dayNum }}</span><span style="font:500 10px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:{{ th.ink2 }}">DEZ</span></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font:600 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ e.title }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ e.time }} · {{ e.region }} · {{ e.partnerName }}</span></div>
+<span style="font:600 13px 'Glacial Indifference',sans-serif;color:{{ th.ink }};white-space:nowrap">{{ e.priceLabel }}</span>
 </div>
 </sc-for>
 </div>
 
-<div style="display:flex;flex-direction:column;gap:4px;padding:0 20px;margin:40px 0 14px"><h2 style="margin:0;font:400 23px/1.15 'TAN Aegean','Gilda Display',serif;color:#4d2535">Para sair da rotina</h2><span style="font:400 13px 'Glacial Indifference',sans-serif;color:#6b5660">Comece pelo que você está com vontade de fazer</span></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:0 20px;margin:40px 0 14px"><h2 style="margin:0;font:400 23px/1.15 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Para sair da rotina</h2><span style="font:400 13px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Comece pelo que você está com vontade de fazer</span></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px">
 <sc-for list="{{ moods }}" as="m" hint-placeholder-count="6">
 <button onClick="{{ m.onClick }}" style="height:104px;border:0;border-radius:18px;background:{{ m.bg }};color:{{ m.fg }};padding:14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;cursor:pointer">
@@ -159,7 +180,7 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 </div>
 
 <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 20px;margin:40px 0 14px">
-<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font:400 23px/1.15 'TAN Aegean','Gilda Display',serif;color:#4d2535">Experiências perto de você</h2><span style="font:400 13px 'Glacial Indifference',sans-serif;color:#6b5660">A partir da Asa Sul · localização simulada</span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font:400 23px/1.15 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Experiências perto de você</h2><span style="font:400 13px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">A partir da Asa Sul · localização simulada</span></div>
 </div>
 <div onClick="{{ openMapHome }}" style="position:relative;margin:0 20px;height:180px;border-radius:20px;overflow:hidden;cursor:pointer;background:#e6d8c6">
 <div style="position:absolute;width:390px;height:720px;left:35px;top:-330px">
@@ -171,54 +192,54 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 </div>
 <div style="display:flex;flex-direction:column;padding:6px 20px 0">
 <sc-for list="{{ nearby }}" as="e" hint-placeholder-count="3">
-<div onClick="{{ e.open }}" style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(77,37,53,.1);cursor:pointer">
+<div onClick="{{ e.open }}" style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid {{ th.line }};cursor:pointer">
 <img src="{{ e.img }}" alt="" style="width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none">
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font:600 14.5px 'Glacial Indifference',sans-serif;color:#4d2535">{{ e.title }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ e.distLabel }} · {{ e.region }} · {{ e.dateLabel }}</span></div>
-<span style="font:600 13px 'Glacial Indifference',sans-serif;color:#4d2535;white-space:nowrap">{{ e.priceLabel }}</span>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font:600 14.5px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ e.title }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ e.distLabel }} · {{ e.region }} · {{ e.dateLabel }}</span></div>
+<span style="font:600 13px 'Glacial Indifference',sans-serif;color:{{ th.ink }};white-space:nowrap">{{ e.priceLabel }}</span>
 </div>
 </sc-for>
 </div>
 
 <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 20px;margin:40px 0 16px">
-<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font:400 23px/1.15 'TAN Aegean','Gilda Display',serif;color:#4d2535">Parceiros AFORA</h2><span style="font:400 13px 'Glacial Indifference',sans-serif;color:#6b5660">Negócios locais que fazem a cidade acontecer</span></div>
-<button onClick="{{ goBenefits }}" style="border:0;background:none;padding:0;font:600 13px 'Glacial Indifference',sans-serif;color:#8c2f4f;cursor:pointer;white-space:nowrap">Benefícios</button>
+<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font:400 23px/1.15 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Parceiros AFORA</h2><span style="font:400 13px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Negócios locais que fazem a cidade acontecer</span></div>
+<button onClick="{{ goBenefits }}" style="border:0;background:none;padding:0;font:600 13px 'Glacial Indifference',sans-serif;color:{{ th.accent }};cursor:pointer;white-space:nowrap">Benefícios</button>
 </div>
 <div style="display:flex;gap:16px;overflow-x:auto;padding:0 20px 4px;scrollbar-width:none">
 <sc-for list="{{ partnersRow }}" as="p" hint-placeholder-count="5">
 <button onClick="{{ p.open }}" style="flex:none;width:84px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center">
-<span style="width:72px;height:72px;border-radius:50%;background:{{ p.bg }};display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(77,37,53,.15)">
+<span style="width:72px;height:72px;border-radius:50%;background:{{ p.bg }};display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid {{ th.line }}">
 <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ p.img }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if>
 <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><span style="font:400 22px 'TAN Aegean','Gilda Display',serif;color:#eee0d1">{{ p.mono }}</span></sc-if>
 </span>
-<span style="font:600 11.5px/1.25 'Glacial Indifference',sans-serif;color:#4d2535">{{ p.name }}</span>
+<span style="font:600 11.5px/1.25 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ p.name }}</span>
 </button>
 </sc-for>
 </div>
 
-<button onClick="{{ openSub }}" style="margin:40px 20px 0;width:calc(100% - 40px);display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid rgba(77,37,53,.2);border-radius:20px;background:transparent;text-align:left;cursor:pointer;color:#4d2535">
-<span style="display:flex;color:#8c2f4f;padding-top:2px">{{ ic.starFill }}</span>
-<span style="flex:1;display:flex;flex-direction:column;gap:4px"><span style="font:400 18px 'TAN Aegean','Gilda Display',serif">AFORA CLUB · R$ 79,90/mês</span><span style="font:400 13px/1.45 'Glacial Indifference',sans-serif;color:#6b5660">Duas experiências presenciais por mês, brinde físico e benefícios em parceiros. É opcional: ingressos avulsos seguem disponíveis para todos.</span><span style="font:600 13px 'Glacial Indifference',sans-serif;color:#8c2f4f;margin-top:4px">Conhecer a assinatura</span></span>
+<button onClick="{{ openSub }}" style="margin:40px 20px 0;width:calc(100% - 40px);display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid {{ th.line2 }};border-radius:20px;background:transparent;text-align:left;cursor:pointer;color:{{ th.ink }}">
+<span style="display:flex;color:{{ th.accent }};padding-top:2px">{{ ic.starFill }}</span>
+<span style="flex:1;display:flex;flex-direction:column;gap:4px"><span style="font:400 18px 'TAN Aegean','Gilda Display',serif">AFORA CLUB · R$ 79,90/mês</span><span style="font:400 13px/1.45 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Duas experiências presenciais por mês, brinde físico e benefícios em parceiros. É opcional: ingressos avulsos seguem disponíveis para todos.</span><span style="font:600 13px 'Glacial Indifference',sans-serif;color:{{ th.accent }};margin-top:4px">Conhecer a assinatura</span></span>
 </button>
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:44px 32px 8px;text-align:center">
 <img src="assets/mono-vinho.png" alt="" style="height:38px;display:block">
-<p style="margin:0;font:italic 400 17px/1.4 'TAN Aegean','Gilda Display',serif;color:#4d2535">A vida acontece quando<br>você sai do automático.</p>
-<span style="font:400 11px/1.5 'Glacial Indifference',sans-serif;color:#6b5660">Eventos, parceiros, preços e endereços deste protótipo são fictícios e demonstrativos.</span>
+<p style="margin:0;font:italic 400 17px/1.4 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">A vida acontece quando<br>você sai do automático.</p>
+<span style="font:400 11px/1.5 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Eventos, parceiros, preços e endereços deste protótipo são fictícios e demonstrativos.</span>
 </div>
 </div>
 </sc-if>
 
 <sc-if value="{{ show.explore }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;overflow-y:auto;padding:52px 0 112px;scrollbar-width:none">
-<div style="padding:10px 20px 0;display:flex;align-items:baseline;justify-content:space-between"><h1 style="margin:0;font:400 30px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Explorar</h1><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#6b5660">Brasília</span></div>
+<div style="padding:10px 20px 0;display:flex;align-items:baseline;justify-content:space-between"><h1 style="margin:0;font:400 30px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Explorar</h1><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Brasília</span></div>
 <div style="display:flex;gap:8px;padding:14px 20px 0">
-<div style="flex:1;display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;border-radius:999px;background:#f6ede3;border:1px solid rgba(77,37,53,.14);color:#6b5660">
+<div style="flex:1;display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;border-radius:999px;background:{{ th.surf }};border:1px solid {{ th.line }};color:{{ th.ink2 }}">
 <span style="display:flex">{{ ic.search }}</span>
-<input ref="{{ searchRef }}" value="{{ q }}" onChange="{{ onQ }}" placeholder="Eventos, lugares e parceiros" style="flex:1;min-width:0;border:0;background:transparent;outline:none;font:400 15px 'Glacial Indifference',sans-serif;color:#4d2535">
-<sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearQ }}" aria-label="Limpar" style="width:24px;height:24px;border-radius:50%;border:0;background:rgba(77,37,53,.12);color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0">{{ ic.closeSm }}</button></sc-if>
+<input ref="{{ searchRef }}" value="{{ q }}" onChange="{{ onQ }}" placeholder="Eventos, lugares e parceiros" style="flex:1;min-width:0;border:0;background:transparent;outline:none;font:400 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">
+<sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearQ }}" aria-label="Limpar" style="width:24px;height:24px;border-radius:50%;border:0;background:{{ th.tint2 }};color:{{ th.ink }};display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0">{{ ic.closeSm }}</button></sc-if>
 </div>
-<button onClick="{{ openFilters }}" aria-label="Filtros" style="position:relative;width:48px;height:48px;border-radius:50%;border:1px solid rgba(77,37,53,.14);background:#f6ede3;color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.sliders }}<sc-if value="{{ hasFilterCount }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#8c2f4f;color:#eee0d1;font:700 10px/18px 'Glacial Indifference',sans-serif;text-align:center">{{ filterCount }}</span></sc-if></button>
-<button onClick="{{ openMapHome }}" aria-label="Mapa" style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(77,37,53,.14);background:#f6ede3;color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.map }}</button>
+<button onClick="{{ openFilters }}" aria-label="Filtros" style="position:relative;width:48px;height:48px;border-radius:50%;border:1px solid {{ th.line }};background:{{ th.surf }};color:{{ th.ink }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.sliders }}<sc-if value="{{ hasFilterCount }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#c0d58f;color:#2d3a47;font:700 10px/18px 'Glacial Indifference',sans-serif;text-align:center">{{ filterCount }}</span></sc-if></button>
+<button onClick="{{ openMapHome }}" aria-label="Mapa" style="width:48px;height:48px;border-radius:50%;border:1px solid {{ th.line }};background:{{ th.surf }};color:{{ th.ink }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.map }}</button>
 </div>
 <div style="display:flex;gap:8px;overflow-x:auto;padding:14px 20px 2px;scrollbar-width:none">
 <sc-for list="{{ catChips }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.on }}" style="flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font:500 13px 'Glacial Indifference',sans-serif;cursor:pointer;white-space:nowrap">{{ c.label }}</button></sc-for>
@@ -226,7 +247,7 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 <sc-if value="{{ hasActiveFilters }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px 0;align-items:center">
 <sc-for list="{{ activeFilters }}" as="f" hint-placeholder-count="0"><button onClick="{{ f.onRemove }}" style="display:flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 12px;border-radius:999px;border:0;background:#8c2f4f;color:#eee0d1;font:500 12px 'Glacial Indifference',sans-serif;cursor:pointer">{{ f.label }}<span style="display:flex">{{ ic.closeSm }}</span></button></sc-for>
-<button onClick="{{ clearFilters }}" style="border:0;background:none;font:600 12px 'Glacial Indifference',sans-serif;color:#8c2f4f;cursor:pointer;padding:0 6px">Limpar tudo</button>
+<button onClick="{{ clearFilters }}" style="border:0;background:none;font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }};cursor:pointer;padding:0 6px">Limpar tudo</button>
 </div>
 </sc-if>
 <sc-if value="{{ showCatGrid }}" hint-placeholder-val="{{ true }}">
@@ -235,7 +256,7 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:400 18px 'TAN Aegean','Gilda Display',serif">Não sabe o que procura?</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#e0cfc0">Toque e deixe a AFORA sugerir uma experiência.</span></span>
 <span style="display:flex">{{ ic.rightSm }}</span>
 </button>
-<div style="padding:26px 20px 12px"><h2 style="margin:0;font:400 21px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Categorias</h2></div>
+<div style="padding:26px 20px 12px"><h2 style="margin:0;font:400 21px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Categorias</h2></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px">
 <sc-for list="{{ catGrid }}" as="c" hint-placeholder-count="6">
 <button onClick="{{ c.on }}" style="position:relative;height:112px;border:0;border-radius:18px;overflow:hidden;padding:0;cursor:pointer;background:#4d2535;text-align:left">
@@ -246,60 +267,60 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 </sc-for>
 </div>
 </sc-if>
-<div style="padding:26px 20px 12px;display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font:400 21px 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ resultTitle }}</h2><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#6b5660">Por data</span></div>
+<div style="padding:26px 20px 12px;display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font:400 21px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ resultTitle }}</h2><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Por data</span></div>
 <div style="display:flex;flex-direction:column;gap:10px;padding:0 20px">
 <sc-for list="{{ results }}" as="e" hint-placeholder-count="4">
-<div onClick="{{ e.open }}" style="position:relative;display:flex;gap:14px;padding:10px;border-radius:20px;background:#f6ede3;cursor:pointer;animation:afin .35s ease both">
+<div onClick="{{ e.open }}" style="position:relative;display:flex;gap:14px;padding:10px;border-radius:20px;background:{{ th.surf }};cursor:pointer;animation:afin .35s ease both">
 <img src="{{ e.img }}" alt="{{ e.title }}" style="width:96px;height:112px;border-radius:14px;object-fit:cover;flex:none">
 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:3px 30px 3px 0">
-<span style="font:600 10px 'Glacial Indifference',sans-serif;letter-spacing:.1em;color:#8c2f4f">{{ e.catLabelUp }}</span>
-<span style="font:400 17px/1.2 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ e.title }}</span>
-<span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ e.dateTime }}</span>
-<span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ e.region }} · {{ e.partnerName }}</span>
-<span style="margin-top:auto;display:flex;gap:8px;align-items:baseline"><span style="font:600 13.5px 'Glacial Indifference',sans-serif;color:#4d2535">{{ e.priceLabel }}</span><span style="font:500 11.5px 'Glacial Indifference',sans-serif;color:{{ e.vagasColor }}">{{ e.vagasLabel }}</span></span>
+<span style="font:600 10px 'Glacial Indifference',sans-serif;letter-spacing:.1em;color:{{ th.accent }}">{{ e.catLabelUp }}</span>
+<span style="font:400 17px/1.2 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ e.title }}</span>
+<span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ e.dateTime }}</span>
+<span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ e.region }} · {{ e.partnerName }}</span>
+<span style="margin-top:auto;display:flex;gap:8px;align-items:baseline"><span style="font:600 13.5px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ e.priceLabel }}</span><span style="font:500 11.5px 'Glacial Indifference',sans-serif;color:{{ e.vagasColor }}">{{ e.vagasLabel }}</span></span>
 </div>
-<button onClick="{{ e.toggleFav }}" aria-label="Favoritar" style="position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:{{ e.favColor }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ e.favIcon }}</button>
+<button onClick="{{ e.toggleFav }}" aria-label="Favoritar" style="position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:{{ e.favColorT }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ e.favIcon }}</button>
 </div>
 </sc-for>
 </div>
 <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
-<div style="margin:4px 20px 0;padding:32px 24px;border-radius:22px;border:1px dashed rgba(77,37,53,.3);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
-<span style="display:flex;color:#8c2f4f">{{ ic.starLg }}</span>
-<span style="font:400 20px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Nada por aqui com esses filtros</span>
-<span style="font:400 13.5px/1.5 'Glacial Indifference',sans-serif;color:#6b5660">Tente outra data ou região, ou deixe a AFORA escolher por você.</span>
-<div style="display:flex;gap:8px;margin-top:6px"><button onClick="{{ clearFilters }}" style="height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(77,37,53,.35);background:transparent;color:#4d2535;font:600 13px 'Glacial Indifference',sans-serif;cursor:pointer">Limpar filtros</button><button onClick="{{ surprise }}" style="height:44px;padding:0 18px;border-radius:999px;border:0;background:#4d2535;color:#eee0d1;font:600 13px 'Glacial Indifference',sans-serif;cursor:pointer">Surpreenda-me</button></div>
+<div style="margin:4px 20px 0;padding:32px 24px;border-radius:22px;border:1px dashed {{ th.line2 }};display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+<span style="display:flex;color:{{ th.accent }}">{{ ic.starLg }}</span>
+<span style="font:400 20px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Nada por aqui com esses filtros</span>
+<span style="font:400 13.5px/1.5 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Tente outra data ou região, ou deixe a AFORA escolher por você.</span>
+<div style="display:flex;gap:8px;margin-top:6px"><button onClick="{{ clearFilters }}" style="height:44px;padding:0 18px;border-radius:999px;border:1px solid {{ th.line2 }};background:transparent;color:{{ th.ink }};font:600 13px 'Glacial Indifference',sans-serif;cursor:pointer">Limpar filtros</button><button onClick="{{ surprise }}" style="height:44px;padding:0 18px;border-radius:999px;border:0;background:{{ th.btn }};color:{{ th.btnFg }};font:600 13px 'Glacial Indifference',sans-serif;cursor:pointer">Surpreenda-me</button></div>
 </div>
 </sc-if>
 </div>
 <sc-if value="{{ filterSheet }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ closeFilters }}" style="position:absolute;inset:0;background:rgba(45,58,71,.45);z-index:40"></div>
-<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#eee0d1;border-radius:28px 28px 0 0;padding:12px 20px 34px;display:flex;flex-direction:column;gap:18px;max-height:82%;overflow-y:auto">
-<span style="align-self:center;width:40px;height:4px;border-radius:2px;background:rgba(77,37,53,.2)"></span>
-<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font:400 24px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Filtros</h2><button onClick="{{ closeFilters }}" aria-label="Fechar" style="width:40px;height:40px;border-radius:50%;border:0;background:rgba(77,37,53,.08);color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.close }}</button></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:{{ th.bg }};border-radius:28px 28px 0 0;padding:12px 20px 34px;display:flex;flex-direction:column;gap:18px;max-height:82%;overflow-y:auto">
+<span style="align-self:center;width:40px;height:4px;border-radius:2px;background:{{ th.tint2 }}"></span>
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font:400 24px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Filtros</h2><button onClick="{{ closeFilters }}" aria-label="Fechar" style="width:40px;height:40px;border-radius:50%;border:0;background:{{ th.tint }};color:{{ th.ink }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.close }}</button></div>
 <sc-for list="{{ filterGroups }}" as="g" hint-placeholder-count="3">
 <div style="display:flex;flex-direction:column;gap:10px">
-<span style="font:600 11px 'Glacial Indifference',sans-serif;letter-spacing:.16em;color:#8c2f4f">{{ g.title }}</span>
+<span style="font:600 11px 'Glacial Indifference',sans-serif;letter-spacing:.16em;color:{{ th.accent }}">{{ g.title }}</span>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.on }}" style="height:38px;padding:0 14px;border-radius:999px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font:500 13px 'Glacial Indifference',sans-serif;cursor:pointer">{{ o.label }}</button></sc-for></div>
 </div>
 </sc-for>
-<div style="display:flex;gap:10px;margin-top:6px"><button onClick="{{ resetFilters }}" style="height:52px;padding:0 20px;border-radius:999px;border:1px solid rgba(77,37,53,.35);background:transparent;color:#4d2535;font:600 14px 'Glacial Indifference',sans-serif;cursor:pointer">Limpar</button><button onClick="{{ closeFilters }}" style="flex:1;height:52px;border-radius:999px;border:0;background:#4d2535;color:#eee0d1;font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">{{ filterApply }}</button></div>
+<div style="display:flex;gap:10px;margin-top:6px"><button onClick="{{ resetFilters }}" style="height:52px;padding:0 20px;border-radius:999px;border:1px solid {{ th.line2 }};background:transparent;color:{{ th.ink }};font:600 14px 'Glacial Indifference',sans-serif;cursor:pointer">Limpar</button><button onClick="{{ closeFilters }}" style="flex:1;height:52px;border-radius:999px;border:0;background:{{ th.btn }};color:{{ th.btnFg }};font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">{{ filterApply }}</button></div>
 </div>
 </sc-if>
 </sc-if>
 
 <sc-if value="{{ show.tickets }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;overflow-y:auto;padding:52px 0 112px;scrollbar-width:none">
-<div style="padding:10px 20px 0"><h1 style="margin:0;font:400 30px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Ingressos</h1></div>
+<div style="padding:10px 20px 0"><h1 style="margin:0;font:400 30px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Ingressos</h1></div>
 <sc-if value="{{ ticketsNeedLogin }}" hint-placeholder-val="{{ false }}">
-<div style="margin:40px 20px 0;padding:40px 24px;border-radius:24px;background:#f6ede3;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
-<span style="display:flex;color:#8c2f4f">{{ ic.ticketLg }}</span>
-<span style="font:400 22px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Seus ingressos aparecem aqui</span>
-<span style="font:400 14px/1.5 'Glacial Indifference',sans-serif;color:#6b5660">Entre na sua conta para ver os ingressos comprados. Você pode explorar as experiências sem cadastro.</span>
-<div style="display:flex;flex-direction:column;gap:8px;width:100%;margin-top:8px"><button onClick="{{ login }}" style="height:52px;border:0;border-radius:999px;background:#4d2535;color:#eee0d1;font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">Entrar</button><button onClick="{{ goExploreTab }}" style="height:52px;border:1px solid rgba(77,37,53,.35);border-radius:999px;background:transparent;color:#4d2535;font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">Explorar experiências</button></div>
+<div style="margin:40px 20px 0;padding:40px 24px;border-radius:24px;background:{{ th.surf }};display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+<span style="display:flex;color:{{ th.accent }}">{{ ic.ticketLg }}</span>
+<span style="font:400 22px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Seus ingressos aparecem aqui</span>
+<span style="font:400 14px/1.5 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Entre na sua conta para ver os ingressos comprados. Você pode explorar as experiências sem cadastro.</span>
+<div style="display:flex;flex-direction:column;gap:8px;width:100%;margin-top:8px"><button onClick="{{ login }}" style="height:52px;border:0;border-radius:999px;background:{{ th.btn }};color:{{ th.btnFg }};font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">Entrar</button><button onClick="{{ goExploreTab }}" style="height:52px;border:1px solid {{ th.line2 }};border-radius:999px;background:transparent;color:{{ th.ink }};font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">Explorar experiências</button></div>
 </div>
 </sc-if>
 <sc-if value="{{ logged }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;margin:16px 20px 0;padding:4px;border-radius:999px;background:#f6ede3;border:1px solid rgba(77,37,53,.1)">
+<div style="display:flex;margin:16px 20px 0;padding:4px;border-radius:999px;background:{{ th.surf }};border:1px solid {{ th.line }}">
 <sc-for list="{{ tSegs }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.on }}" style="flex:1;height:40px;border:0;border-radius:999px;background:{{ t.bg }};color:{{ t.fg }};font:600 13.5px 'Glacial Indifference',sans-serif;cursor:pointer">{{ t.label }}</button></sc-for>
 </div>
 </sc-if>
@@ -318,10 +339,10 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 <span style="display:flex;align-items:center;gap:6px;font:400 13px 'Glacial Indifference',sans-serif;color:#e0cfc0"><span style="display:flex">{{ ic.pinSm }}</span>{{ t.region }} · {{ t.partner }}</span>
 <span style="font:600 12.5px 'Glacial Indifference',sans-serif;color:#eee0d1">{{ t.qtyLabel }}</span>
 </div>
-<div style="position:relative;height:1px;margin:0 14px;border-top:1.5px dashed rgba(238,224,209,.3)"><span style="position:absolute;left:-26px;top:-11px;width:22px;height:22px;border-radius:50%;background:#eee0d1"></span><span style="position:absolute;right:-26px;top:-11px;width:22px;height:22px;border-radius:50%;background:#eee0d1"></span></div>
+<div style="position:relative;height:1px;margin:0 14px;border-top:1.5px dashed rgba(238,224,209,.3)"><span style="position:absolute;left:-26px;top:-11px;width:22px;height:22px;border-radius:50%;background:{{ th.bg }}"></span><span style="position:absolute;right:-26px;top:-11px;width:22px;height:22px;border-radius:50%;background:{{ th.bg }}"></span></div>
 <sc-if value="{{ t.confirmed }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;align-items:center;gap:14px;padding:16px 18px">
-<button onClick="{{ t.open }}" aria-label="Ver QR Code" style="width:72px;height:72px;border-radius:12px;background:#eee0d1;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0">{{ t.qrSm }}</button>
+<button onClick="{{ t.open }}" aria-label="Ver QR Code" style="width:72px;height:72px;border-radius:12px;background:{{ th.bg }};border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0">{{ t.qrSm }}</button>
 <div style="flex:1;display:flex;flex-direction:column;gap:8px">
 <span style="font:500 11px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:#e0cfc0">{{ t.code }}</span>
 <div style="display:flex;gap:8px"><button onClick="{{ t.open }}" style="height:38px;padding:0 14px;border-radius:999px;border:0;background:#eee0d1;color:#4d2535;font:600 12.5px 'Glacial Indifference',sans-serif;cursor:pointer">Ver ingresso</button><button onClick="{{ t.addAgenda }}" style="height:38px;padding:0 12px;border-radius:999px;border:1px solid rgba(238,224,209,.4);background:transparent;color:#eee0d1;font:600 12.5px 'Glacial Indifference',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px"><span style="display:flex">{{ ic.calSm }}</span>{{ t.agendaLabel }}</button></div>
@@ -339,15 +360,15 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 </div>
 </sc-if>
 <sc-if value="{{ noUpcoming }}" hint-placeholder-val="{{ false }}">
-<div style="margin:24px 20px 0;padding:32px 24px;border-radius:22px;border:1px dashed rgba(77,37,53,.3);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span style="font:400 20px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Nenhum ingresso por enquanto</span><span style="font:400 13.5px 'Glacial Indifference',sans-serif;color:#6b5660">Que tal escolher a próxima experiência?</span><button onClick="{{ goExploreTab }}" style="height:44px;padding:0 18px;border-radius:999px;border:0;background:#4d2535;color:#eee0d1;font:600 13px 'Glacial Indifference',sans-serif;cursor:pointer;margin-top:6px">Explorar</button></div>
+<div style="margin:24px 20px 0;padding:32px 24px;border-radius:22px;border:1px dashed {{ th.line2 }};display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span style="font:400 20px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Nenhum ingresso por enquanto</span><span style="font:400 13.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Que tal escolher a próxima experiência?</span><button onClick="{{ goExploreTab }}" style="height:44px;padding:0 18px;border-radius:999px;border:0;background:{{ th.btn }};color:{{ th.btnFg }};font:600 13px 'Glacial Indifference',sans-serif;cursor:pointer;margin-top:6px">Explorar</button></div>
 </sc-if>
 <sc-if value="{{ showPast }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:10px;padding:18px 20px 0">
 <sc-for list="{{ past }}" as="t" hint-placeholder-count="2">
-<div onClick="{{ t.open }}" style="display:flex;gap:14px;align-items:center;padding:10px;border-radius:18px;background:#f6ede3;cursor:pointer">
+<div onClick="{{ t.open }}" style="display:flex;gap:14px;align-items:center;padding:10px;border-radius:18px;background:{{ th.surf }};cursor:pointer">
 <img src="{{ t.img }}" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover;filter:grayscale(.7);opacity:.85">
-<div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:400 16px 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ t.title }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ t.date }} · {{ t.time }} · {{ t.region }}</span><span style="align-self:flex-start;padding:3px 8px;border-radius:999px;background:{{ t.statusBg }};color:{{ t.statusFg }};font:700 10px 'Glacial Indifference',sans-serif;margin-top:2px">{{ t.statusLabel }}</span></div>
-<span style="display:flex;color:#6b5660">{{ ic.rightSm }}</span>
+<div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:400 16px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ t.title }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ t.date }} · {{ t.time }} · {{ t.region }}</span><span style="align-self:flex-start;padding:3px 8px;border-radius:999px;background:{{ t.statusBg }};color:{{ t.statusFg }};font:700 10px 'Glacial Indifference',sans-serif;margin-top:2px">{{ t.statusLabel }}</span></div>
+<span style="display:flex;color:{{ th.ink2 }}">{{ ic.rightSm }}</span>
 </div>
 </sc-for>
 </div>
@@ -357,14 +378,14 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 
 <sc-if value="{{ show.benefits }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;overflow-y:auto;padding:52px 0 112px;scrollbar-width:none">
-<div style="padding:10px 20px 0;display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font:400 30px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Benefícios</h1><p style="margin:0;font:400 14px/1.5 'Glacial Indifference',sans-serif;color:#6b5660">Vantagens em parceiros de Brasília. Algumas são para todos; outras, exclusivas para assinantes.</p></div>
+<div style="padding:10px 20px 0;display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font:400 30px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Benefícios</h1><p style="margin:0;font:400 14px/1.5 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Vantagens em parceiros de Brasília. Algumas são para todos; outras, exclusivas para assinantes.</p></div>
 <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
 <button onClick="{{ openSub }}" style="margin:16px 20px 0;width:calc(100% - 40px);display:flex;align-items:center;gap:14px;padding:16px 18px;border:0;border-radius:20px;background:#2d3a47;color:#eee0d1;text-align:left;cursor:pointer"><span style="display:flex;color:#c0d58f">{{ ic.starFill }}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:400 17px 'TAN Aegean','Gilda Display',serif">Desbloqueie os exclusivos</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#c9d2dc">Brindes, convites e descontos extras para assinantes.</span></span><span style="display:flex">{{ ic.rightSm }}</span></button>
 </sc-if>
 <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
-<div style="margin:16px 20px 0;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:20px;background:rgba(192,213,143,.35);color:#2d3a47"><span style="display:flex">{{ ic.starFill }}</span><span style="font:500 13.5px 'Glacial Indifference',sans-serif">Assinatura ativa: todos os benefícios estão liberados para você.</span></div>
+<div style="margin:16px 20px 0;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:20px;background:{{ th.green }};color:{{ th.greenFg }}"><span style="display:flex">{{ ic.starFill }}</span><span style="font:500 13.5px 'Glacial Indifference',sans-serif">Assinatura ativa: todos os benefícios estão liberados para você.</span></div>
 </sc-if>
-<div style="display:flex;margin:18px 20px 0;padding:4px;border-radius:999px;background:#f6ede3;border:1px solid rgba(77,37,53,.1)">
+<div style="display:flex;margin:18px 20px 0;padding:4px;border-radius:999px;background:{{ th.surf }};border:1px solid {{ th.line }}">
 <sc-for list="{{ bWhoSegs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.on }}" style="flex:1;height:38px;border:0;border-radius:999px;background:{{ t.bg }};color:{{ t.fg }};font:600 13px 'Glacial Indifference',sans-serif;cursor:pointer">{{ t.label }}</button></sc-for>
 </div>
 <div style="display:flex;gap:8px;overflow-x:auto;padding:12px 20px 2px;scrollbar-width:none">
@@ -372,65 +393,65 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 </div>
 <div style="display:flex;flex-direction:column;gap:12px;padding:16px 20px 0">
 <sc-for list="{{ blist }}" as="b" hint-placeholder-count="3">
-<div style="border-radius:22px;background:#f6ede3;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="border-radius:22px;background:{{ th.surf }};padding:16px;display:flex;flex-direction:column;gap:12px">
 <div style="display:flex;align-items:center;gap:12px">
 <span style="width:46px;height:46px;border-radius:50%;background:{{ b.monoBg }};display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none"><sc-if value="{{ b.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ b.pimg }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if><sc-if value="{{ b.noImg }}" hint-placeholder-val="{{ true }}"><span style="font:400 16px 'TAN Aegean','Gilda Display',serif;color:#eee0d1">{{ b.mono }}</span></sc-if></span>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font:600 13.5px 'Glacial Indifference',sans-serif;color:#4d2535">{{ b.partnerName }}</span><span style="font:400 12px 'Glacial Indifference',sans-serif;color:#6b5660">{{ b.partnerMeta }}</span></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font:600 13.5px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ b.partnerName }}</span><span style="font:400 12px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ b.partnerMeta }}</span></div>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:6px"><span style="padding:4px 9px;border-radius:999px;background:{{ b.whoBg }};color:{{ b.whoFg }};font:700 10.5px 'Glacial Indifference',sans-serif">{{ b.whoLabel }}</span><span style="padding:4px 9px;border-radius:999px;border:1px solid rgba(77,37,53,.2);color:#4d2535;font:600 10.5px 'Glacial Indifference',sans-serif">{{ b.typeLabel }}</span></div>
-<div style="display:flex;flex-direction:column;gap:4px"><span style="font:400 20px/1.2 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ b.title }}</span><span style="font:400 13.5px/1.5 'Glacial Indifference',sans-serif;color:#6b5660">{{ b.desc }}</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span style="padding:4px 9px;border-radius:999px;background:{{ b.whoBg }};color:{{ b.whoFg }};font:700 10.5px 'Glacial Indifference',sans-serif">{{ b.whoLabel }}</span><span style="padding:4px 9px;border-radius:999px;border:1px solid {{ th.line2 }};color:{{ th.ink }};font:600 10.5px 'Glacial Indifference',sans-serif">{{ b.typeLabel }}</span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font:400 20px/1.2 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ b.title }}</span><span style="font:400 13.5px/1.5 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ b.desc }}</span></div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-<span style="display:flex;align-items:center;gap:6px;font:500 12px 'Glacial Indifference',sans-serif;color:#6b5660"><span style="display:flex">{{ ic.clockSm }}</span>{{ b.validLabel }}</span>
-<button onClick="{{ b.toggleCond }}" style="display:flex;align-items:center;gap:4px;border:0;background:none;padding:6px 0;font:600 12px 'Glacial Indifference',sans-serif;color:#8c2f4f;cursor:pointer">Condições de uso<span style="display:flex;transform:{{ b.condRot }};transition:transform .2s">{{ ic.downSm }}</span></button>
+<span style="display:flex;align-items:center;gap:6px;font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}"><span style="display:flex">{{ ic.clockSm }}</span>{{ b.validLabel }}</span>
+<button onClick="{{ b.toggleCond }}" style="display:flex;align-items:center;gap:4px;border:0;background:none;padding:6px 0;font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }};cursor:pointer">Condições de uso<span style="display:flex;transform:{{ b.condRot }};transition:transform .2s">{{ ic.downSm }}</span></button>
 </div>
-<sc-if value="{{ b.condOpen }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:#eee0d1"><sc-for list="{{ b.condList }}" as="c" hint-placeholder-count="2"><span style="font:400 12.5px/1.4 'Glacial Indifference',sans-serif;color:#4d2535">· {{ c.t }}</span></sc-for></div></sc-if>
+<sc-if value="{{ b.condOpen }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:{{ th.bg }}"><sc-for list="{{ b.condList }}" as="c" hint-placeholder-count="2"><span style="font:400 12.5px/1.4 'Glacial Indifference',sans-serif;color:{{ th.ink }}">· {{ c.t }}</span></sc-for></div></sc-if>
 <sc-if value="{{ b.notRedeemed }}" hint-placeholder-val="{{ true }}"><button onClick="{{ b.onRedeem }}" style="height:46px;border-radius:999px;border:1px solid {{ b.btnBd }};background:{{ b.btnBg }};color:{{ b.btnFg }};font:600 13.5px 'Glacial Indifference',sans-serif;cursor:pointer">{{ b.btnLabel }}</button></sc-if>
-<sc-if value="{{ b.redeemed }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:14px;border:1.5px dashed #8c2f4f"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 10px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:#8c2f4f">CÓDIGO RESGATADO</span><span style="font:700 15px 'Glacial Indifference',sans-serif;letter-spacing:.08em;color:#4d2535">{{ b.code }}</span></span><button onClick="{{ b.copy }}" style="height:36px;padding:0 12px;border-radius:999px;border:0;background:#4d2535;color:#eee0d1;font:600 12px 'Glacial Indifference',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px"><span style="display:flex">{{ ic.copy }}</span>Copiar</button></div></sc-if>
+<sc-if value="{{ b.redeemed }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:14px;border:1.5px dashed {{ th.accent }}"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 10px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:{{ th.accent }}">CÓDIGO RESGATADO</span><span style="font:700 15px 'Glacial Indifference',sans-serif;letter-spacing:.08em;color:{{ th.ink }}">{{ b.code }}</span></span><button onClick="{{ b.copy }}" style="height:36px;padding:0 12px;border-radius:999px;border:0;background:{{ th.btn }};color:{{ th.btnFg }};font:600 12px 'Glacial Indifference',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px"><span style="display:flex">{{ ic.copy }}</span>Copiar</button></div></sc-if>
 </div>
 </sc-for>
 </div>
-<div style="padding:34px 20px 12px"><h2 style="margin:0;font:400 23px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Parceiros AFORA</h2></div>
+<div style="padding:34px 20px 12px"><h2 style="margin:0;font:400 23px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Parceiros AFORA</h2></div>
 <div style="display:flex;flex-direction:column;padding:0 20px">
 <sc-for list="{{ partnersRow }}" as="p" hint-placeholder-count="4">
-<button onClick="{{ p.open }}" style="display:flex;align-items:center;gap:14px;padding:12px 0;border:0;border-bottom:1px solid rgba(77,37,53,.1);background:none;text-align:left;cursor:pointer;color:#4d2535">
+<button onClick="{{ p.open }}" style="display:flex;align-items:center;gap:14px;padding:12px 0;border:0;border-bottom:1px solid {{ th.line }};background:none;text-align:left;cursor:pointer;color:{{ th.ink }}">
 <span style="width:48px;height:48px;border-radius:50%;background:{{ p.bg }};display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none"><sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ p.img }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if><sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><span style="font:400 16px 'TAN Aegean','Gilda Display',serif;color:#eee0d1">{{ p.mono }}</span></sc-if></span>
-<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 14.5px 'Glacial Indifference',sans-serif">{{ p.name }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ p.type }} · {{ p.region }}</span></span>
-<span style="display:flex;color:#6b5660">{{ ic.rightSm }}</span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 14.5px 'Glacial Indifference',sans-serif">{{ p.name }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ p.type }} · {{ p.region }}</span></span>
+<span style="display:flex;color:{{ th.ink2 }}">{{ ic.rightSm }}</span>
 </button>
 </sc-for>
 </div>
-<p style="margin:16px 20px 0;font:400 11px/1.5 'Glacial Indifference',sans-serif;color:#6b5660">Parceiros e benefícios fictícios, apenas para demonstração.</p>
+<p style="margin:16px 20px 0;font:400 11px/1.5 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Parceiros e benefícios fictícios, apenas para demonstração.</p>
 </div>
 </sc-if>
 
 <sc-if value="{{ show.profile }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;overflow-y:auto;padding:52px 0 112px;scrollbar-width:none">
-<div style="padding:10px 20px 0"><h1 style="margin:0;font:400 30px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Perfil</h1></div>
+<div style="padding:10px 20px 0"><h1 style="margin:0;font:400 30px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Perfil</h1></div>
 <sc-if value="{{ logged }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;align-items:center;gap:16px;padding:18px 20px 0">
-<img src="assets/avatar.jpg" alt="Foto de perfil" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #f6ede3;box-shadow:0 0 0 1px rgba(77,37,53,.2)">
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font:400 24px/1.15 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ user.name }}</span><span style="font:400 13px 'Glacial Indifference',sans-serif;color:#6b5660">{{ user.email }}</span><button onClick="{{ openEdit }}" style="align-self:flex-start;margin-top:6px;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(77,37,53,.3);background:transparent;color:#4d2535;font:600 12px 'Glacial Indifference',sans-serif;cursor:pointer"><span style="display:flex">{{ ic.edit }}</span>Editar perfil</button></div>
+<img src="assets/avatar-perfil.jpg" alt="Foto de perfil" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid {{ th.bg }};box-shadow:0 0 0 2px {{ th.ring }}">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font:400 24px/1.15 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ user.name }}</span><span style="font:400 13px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ user.email }}</span><button onClick="{{ openEdit }}" style="align-self:flex-start;margin-top:6px;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid {{ th.line2 }};background:transparent;color:{{ th.ink }};font:600 12px 'Glacial Indifference',sans-serif;cursor:pointer"><span style="display:flex">{{ ic.edit }}</span>Editar perfil</button></div>
 </div>
 <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ openSub }}" style="margin:20px 20px 0;width:calc(100% - 40px);display:flex;align-items:center;gap:14px;padding:16px 18px;border:0;border-radius:20px;background:#4d2535;color:#eee0d1;text-align:left;cursor:pointer"><span style="display:flex;color:#c0d58f">{{ ic.starFill }}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:400 17px 'TAN Aegean','Gilda Display',serif">AFORA CLUB ativo</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#e0cfc0">AFORA CLUB · renova em 30 dez (demonstrativo)</span></span><span style="padding:4px 9px;border-radius:999px;background:#c0d58f;color:#2d3a47;font:700 10.5px 'Glacial Indifference',sans-serif">Ativa</span></button>
+<button onClick="{{ openSub }}" style="margin:20px 20px 0;width:calc(100% - 40px);display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid rgba(192,213,143,.45);border-radius:20px;background:#4d2535;color:#eee0d1;text-align:left;cursor:pointer"><span style="display:flex;color:#c0d58f">{{ ic.starFill }}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:400 17px 'TAN Aegean','Gilda Display',serif">AFORA CLUB ativo</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#e0cfc0">AFORA CLUB · renova em 30 dez (demonstrativo)</span></span><span style="padding:4px 9px;border-radius:999px;background:#c0d58f;color:#2d3a47;font:700 10.5px 'Glacial Indifference',sans-serif">Ativa</span></button>
 </sc-if>
 <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
-<button onClick="{{ openSub }}" style="margin:20px 20px 0;width:calc(100% - 40px);display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid rgba(77,37,53,.2);border-radius:20px;background:transparent;color:#4d2535;text-align:left;cursor:pointer"><span style="display:flex;color:#8c2f4f">{{ ic.star }}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 14px 'Glacial Indifference',sans-serif">Você não possui assinatura</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">Ingressos avulsos funcionam normalmente. Conhecer o plano</span></span><span style="padding:4px 9px;border-radius:999px;background:#a9b7c6;color:#2d3a47;font:700 10.5px 'Glacial Indifference',sans-serif">Inativa</span></button>
+<button onClick="{{ openSub }}" style="margin:20px 20px 0;width:calc(100% - 40px);display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid {{ th.line2 }};border-radius:20px;background:transparent;color:{{ th.ink }};text-align:left;cursor:pointer"><span style="display:flex;color:{{ th.accent }}">{{ ic.star }}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 14px 'Glacial Indifference',sans-serif">Você não possui assinatura</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Ingressos avulsos funcionam normalmente. Conhecer o plano</span></span><span style="padding:4px 9px;border-radius:999px;background:#a9b7c6;color:#2d3a47;font:700 10.5px 'Glacial Indifference',sans-serif">Inativa</span></button>
 </sc-if>
 </sc-if>
 <sc-if value="{{ notLogged }}" hint-placeholder-val="{{ true }}">
-<div style="margin:18px 20px 0;padding:24px;border-radius:24px;background:#f6ede3;display:flex;flex-direction:column;gap:12px">
-<span style="font:400 22px/1.2 'TAN Aegean','Gilda Display',serif;color:#4d2535">Entre para acompanhar ingressos, favoritos e benefícios.</span>
-<div style="display:flex;gap:8px"><button onClick="{{ login }}" style="flex:1;height:48px;border:0;border-radius:999px;background:#4d2535;color:#eee0d1;font:600 14px 'Glacial Indifference',sans-serif;cursor:pointer">Entrar</button><button onClick="{{ signup }}" style="flex:1;height:48px;border:1px solid rgba(77,37,53,.35);border-radius:999px;background:transparent;color:#4d2535;font:600 14px 'Glacial Indifference',sans-serif;cursor:pointer">Criar conta</button></div>
+<div style="margin:18px 20px 0;padding:24px;border-radius:24px;background:{{ th.surf }};display:flex;flex-direction:column;gap:12px">
+<span style="font:400 22px/1.2 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Entre para acompanhar ingressos, favoritos e benefícios.</span>
+<div style="display:flex;gap:8px"><button onClick="{{ login }}" style="flex:1;height:48px;border:0;border-radius:999px;background:{{ th.btn }};color:{{ th.btnFg }};font:600 14px 'Glacial Indifference',sans-serif;cursor:pointer">Entrar</button><button onClick="{{ signup }}" style="flex:1;height:48px;border:1px solid {{ th.line2 }};border-radius:999px;background:transparent;color:{{ th.ink }};font:600 14px 'Glacial Indifference',sans-serif;cursor:pointer">Criar conta</button></div>
 </div>
 </sc-if>
 <div style="display:flex;flex-direction:column;padding:14px 20px 0">
 <sc-for list="{{ menu }}" as="m" hint-placeholder-count="7">
-<button onClick="{{ m.onClick }}" style="display:flex;align-items:center;gap:14px;min-height:56px;border:0;border-bottom:1px solid rgba(77,37,53,.1);background:none;padding:0;text-align:left;cursor:pointer;color:#4d2535">
-<span style="display:flex">{{ m.icon }}</span><span style="flex:1;font:500 15px 'Glacial Indifference',sans-serif">{{ m.label }}</span><sc-if value="{{ m.hasMeta }}" hint-placeholder-val="{{ false }}"><span style="font:500 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ m.meta }}</span></sc-if><span style="display:flex;color:#6b5660">{{ ic.rightSm }}</span>
+<button onClick="{{ m.onClick }}" style="display:flex;align-items:center;gap:14px;min-height:56px;border:0;border-bottom:1px solid {{ th.line }};background:none;padding:0;text-align:left;cursor:pointer;color:{{ th.ink }}">
+<span style="display:flex">{{ m.icon }}</span><span style="flex:1;font:500 15px 'Glacial Indifference',sans-serif">{{ m.label }}</span><sc-if value="{{ m.hasMeta }}" hint-placeholder-val="{{ false }}"><span style="font:500 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ m.meta }}</span></sc-if><span style="display:flex;color:{{ th.ink2 }}">{{ ic.rightSm }}</span>
 </button>
 </sc-for>
-<sc-if value="{{ logged }}" hint-placeholder-val="{{ false }}"><button onClick="{{ logout }}" style="display:flex;align-items:center;gap:14px;min-height:56px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:#8c2f4f"><span style="display:flex">{{ ic.logout }}</span><span style="font:600 15px 'Glacial Indifference',sans-serif">Sair da conta</span></button></sc-if>
+<sc-if value="{{ logged }}" hint-placeholder-val="{{ false }}"><button onClick="{{ logout }}" style="display:flex;align-items:center;gap:14px;min-height:56px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:{{ th.accent }}"><span style="display:flex">{{ ic.logout }}</span><span style="font:600 15px 'Glacial Indifference',sans-serif">Sair da conta</span></button></sc-if>
 </div>
 <div style="position:relative;margin:24px 20px 0;height:120px;border-radius:20px;overflow:hidden">
 <img src="assets/skyline.jpg" alt="Brasília" style="width:100%;height:100%;object-fit:cover">
@@ -441,11 +462,10 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 </sc-if>
 
 <sc-if value="{{ show.tabbar }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;left:0;right:0;bottom:0;height:88px;padding:8px 6px 28px;display:flex;background:rgba(238,224,209,.95);backdrop-filter:blur(14px);border-top:1px solid rgba(77,37,53,.1);z-index:30">
+<div style="position:absolute;left:0;right:0;bottom:0;height:88px;padding:8px 6px 28px;display:flex;background:{{ th.bar }};backdrop-filter:blur(14px);border-top:1px solid {{ th.line }};z-index:30">
 <sc-for list="{{ tabItems }}" as="t" hint-placeholder-count="5">
 <button onClick="{{ t.onClick }}" style="flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ t.color }};cursor:pointer;position:relative;padding:0">
-<span style="position:absolute;top:-6px;width:4px;height:4px;border-radius:50%;background:#8c2f4f;opacity:{{ t.dot }}"></span>
-<span style="display:flex">{{ t.icon }}</span>
+<span style="display:flex;padding:4px 16px;border-radius:999px;background:{{ t.pill }};transition:background .2s">{{ t.icon }}</span>
 <span style="font-family:'Glacial Indifference',sans-serif;font-size:10.5px;font-weight:{{ t.weight }}">{{ t.label }}</span>
 </button>
 </sc-for>
@@ -454,70 +474,70 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 
 <sc-if value="{{ hasRs }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ rs.close }}" style="position:absolute;inset:0;background:rgba(45,58,71,.5);z-index:40"></div>
-<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:#eee0d1;border-radius:28px 28px 0 0;padding:12px 22px 36px;display:flex;flex-direction:column;gap:16px">
-<span style="align-self:center;width:40px;height:4px;border-radius:2px;background:rgba(77,37,53,.2)"></span>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:41;background:{{ th.bg }};border-radius:28px 28px 0 0;padding:12px 22px 36px;display:flex;flex-direction:column;gap:16px">
+<span style="align-self:center;width:40px;height:4px;border-radius:2px;background:{{ th.tint2 }}"></span>
 <sc-if value="{{ rs.isConfirm }}" hint-placeholder-val="{{ false }}">
-<span style="font:600 11px 'Glacial Indifference',sans-serif;letter-spacing:.16em;color:#8c2f4f">{{ rs.partnerName }}</span>
-<span style="font:400 26px/1.15 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ rs.title }}</span>
-<span style="font:400 14px/1.5 'Glacial Indifference',sans-serif;color:#6b5660">Ao resgatar, geramos um código individual. Apresente-o no estabelecimento até {{ rs.valid }}.</span>
-<div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:#f6ede3"><sc-for list="{{ rs.condList }}" as="c" hint-placeholder-count="2"><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#4d2535">· {{ c.t }}</span></sc-for></div>
-<button onClick="{{ rs.confirm }}" style="height:54px;border:0;border-radius:999px;background:#4d2535;color:#eee0d1;font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">Resgatar agora</button>
+<span style="font:600 11px 'Glacial Indifference',sans-serif;letter-spacing:.16em;color:{{ th.accent }}">{{ rs.partnerName }}</span>
+<span style="font:400 26px/1.15 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ rs.title }}</span>
+<span style="font:400 14px/1.5 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Ao resgatar, geramos um código individual. Apresente-o no estabelecimento até {{ rs.valid }}.</span>
+<div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:{{ th.surf }}"><sc-for list="{{ rs.condList }}" as="c" hint-placeholder-count="2"><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">· {{ c.t }}</span></sc-for></div>
+<button onClick="{{ rs.confirm }}" style="height:54px;border:0;border-radius:999px;background:{{ th.btn }};color:{{ th.btnFg }};font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">Resgatar agora</button>
 </sc-if>
-<sc-if value="{{ rs.isLoading }}" hint-placeholder-val="{{ false }}"><div style="height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#4d2535">{{ ic.spinner }}<span style="font:500 14px 'Glacial Indifference',sans-serif">Gerando seu código…</span></div></sc-if>
+<sc-if value="{{ rs.isLoading }}" hint-placeholder-val="{{ false }}"><div style="height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:{{ th.ink }}">{{ ic.spinner }}<span style="font:500 14px 'Glacial Indifference',sans-serif">Gerando seu código…</span></div></sc-if>
 <sc-if value="{{ rs.isDone }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding-top:6px">
 <span style="width:56px;height:56px;border-radius:50%;background:#c0d58f;color:#2d3a47;display:flex;align-items:center;justify-content:center">{{ ic.check }}</span>
-<span style="font:400 24px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Benefício resgatado</span>
-<span style="font:400 13.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ rs.partnerName }} · {{ rs.title }}</span>
-<div style="width:100%;margin-top:8px;padding:18px;border-radius:16px;border:1.5px dashed #8c2f4f;display:flex;flex-direction:column;gap:4px"><span style="font:600 10px 'Glacial Indifference',sans-serif;letter-spacing:.14em;color:#8c2f4f">SEU CÓDIGO</span><span style="font:700 24px 'Glacial Indifference',sans-serif;letter-spacing:.1em;color:#4d2535">{{ rs.code }}</span><span style="font:400 12px 'Glacial Indifference',sans-serif;color:#6b5660">{{ rs.validLabel }} · código demonstrativo</span></div>
-<div style="display:flex;gap:8px;width:100%;margin-top:6px"><button onClick="{{ rs.copy }}" style="flex:1;height:50px;border:1px solid rgba(77,37,53,.35);border-radius:999px;background:transparent;color:#4d2535;font:600 14px 'Glacial Indifference',sans-serif;cursor:pointer">Copiar código</button><button onClick="{{ rs.close }}" style="flex:1;height:50px;border:0;border-radius:999px;background:#4d2535;color:#eee0d1;font:600 14px 'Glacial Indifference',sans-serif;cursor:pointer">Concluir</button></div>
+<span style="font:400 24px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Benefício resgatado</span>
+<span style="font:400 13.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ rs.partnerName }} · {{ rs.title }}</span>
+<div style="width:100%;margin-top:8px;padding:18px;border-radius:16px;border:1.5px dashed {{ th.accent }};display:flex;flex-direction:column;gap:4px"><span style="font:600 10px 'Glacial Indifference',sans-serif;letter-spacing:.14em;color:{{ th.accent }}">SEU CÓDIGO</span><span style="font:700 24px 'Glacial Indifference',sans-serif;letter-spacing:.1em;color:{{ th.ink }}">{{ rs.code }}</span><span style="font:400 12px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ rs.validLabel }} · código demonstrativo</span></div>
+<div style="display:flex;gap:8px;width:100%;margin-top:6px"><button onClick="{{ rs.copy }}" style="flex:1;height:50px;border:1px solid {{ th.line2 }};border-radius:999px;background:transparent;color:{{ th.ink }};font:600 14px 'Glacial Indifference',sans-serif;cursor:pointer">Copiar código</button><button onClick="{{ rs.close }}" style="flex:1;height:50px;border:0;border-radius:999px;background:{{ th.btn }};color:{{ th.btnFg }};font:600 14px 'Glacial Indifference',sans-serif;cursor:pointer">Concluir</button></div>
 </div>
 </sc-if>
 </div>
 </sc-if>
 
 <sc-if value="{{ show.event }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;inset:0;background:#eee0d1">
+<div style="position:absolute;inset:0;background:{{ th.screen }}">
 <div style="position:absolute;inset:0;overflow-y:auto;padding-bottom:120px;scrollbar-width:none">
 <div style="position:relative;height:380px;background:#4d2535">
 <img src="{{ ev.img }}" alt="{{ ev.title }}" style="width:100%;height:100%;object-fit:cover;display:block">
 <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(45,26,34,.55),rgba(45,26,34,0) 35%,rgba(45,26,34,0) 70%,rgba(45,26,34,.35))"></span>
 <span style="position:absolute;left:16px;bottom:44px;padding:5px 10px;border-radius:999px;background:rgba(45,58,71,.8);color:#eee0d1;font:600 10.5px 'Glacial Indifference',sans-serif">Evento fictício · demonstração</span>
 </div>
-<div style="position:relative;margin-top:-28px;border-radius:28px 28px 0 0;background:#eee0d1;padding:24px 20px 0;display:flex;flex-direction:column;gap:18px">
+<div style="position:relative;margin-top:-28px;border-radius:28px 28px 0 0;background:{{ th.bg }};padding:24px 20px 0;display:flex;flex-direction:column;gap:18px">
 <div style="display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ ev.catLabels }}" as="c" hint-placeholder-count="1"><span style="padding:5px 10px;border-radius:999px;border:1px solid rgba(77,37,53,.25);font:600 11px 'Glacial Indifference',sans-serif;color:#4d2535">{{ c.label }}</span></sc-for></div>
-<h1 style="margin:0;font:400 33px/1.08 'TAN Aegean','Gilda Display',serif;color:#4d2535;text-wrap:pretty">{{ ev.title }}</h1>
-<button onClick="{{ ev.partner.open }}" style="align-self:flex-start;border:0;background:none;padding:0;font:500 13.5px 'Glacial Indifference',sans-serif;color:#8c2f4f;cursor:pointer">por {{ ev.partner.name }}</button>
-<p style="margin:0;font:italic 400 17px/1.45 'TAN Aegean','Gilda Display',serif;color:#4d2535;text-wrap:pretty">{{ ev.short }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ ev.catLabels }}" as="c" hint-placeholder-count="1"><span style="padding:5px 10px;border-radius:999px;border:1px solid {{ th.line2 }};font:600 11px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ c.label }}</span></sc-for></div>
+<h1 style="margin:0;font:400 33px/1.08 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }};text-wrap:pretty">{{ ev.title }}</h1>
+<button onClick="{{ ev.partner.open }}" style="align-self:flex-start;border:0;background:none;padding:0;font:500 13.5px 'Glacial Indifference',sans-serif;color:{{ th.accent }};cursor:pointer">por {{ ev.partner.name }}</button>
+<p style="margin:0;font:italic 400 17px/1.45 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }};text-wrap:pretty">{{ ev.short }}</p>
 </div>
-<div style="display:flex;flex-direction:column;border-top:1px solid rgba(77,37,53,.1)">
-<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(77,37,53,.1)"><span style="display:flex;color:#8c2f4f">{{ ic.cal }}</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 14.5px 'Glacial Indifference',sans-serif;color:#4d2535">{{ ev.dateFull }}</span><span style="font:400 13px 'Glacial Indifference',sans-serif;color:#6b5660">{{ ev.timeRange }} · data demonstrativa</span></span></div>
-<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(77,37,53,.1)"><span style="display:flex;color:#8c2f4f">{{ ic.pin }}</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 14.5px 'Glacial Indifference',sans-serif;color:#4d2535">{{ ev.region }}, Brasília</span><span style="font:400 13px 'Glacial Indifference',sans-serif;color:#6b5660">{{ ev.partner.name }} · endereço fictício</span></span></div>
-<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(77,37,53,.1)"><span style="display:flex;color:#8c2f4f">{{ ic.ticket }}</span><span style="flex:1;display:flex;flex-direction:column;gap:8px"><span style="display:flex;justify-content:space-between;gap:8px"><span style="font:600 14.5px 'Glacial Indifference',sans-serif;color:#4d2535">{{ ev.vagasLabel }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ ev.cap }} no total</span></span><span style="height:6px;border-radius:3px;background:rgba(77,37,53,.12);overflow:hidden;display:block"><span style="display:block;height:100%;width:{{ ev.vagasPct }};background:#8c2f4f;border-radius:3px"></span></span></span></div>
+<div style="display:flex;flex-direction:column;border-top:1px solid {{ th.line }}">
+<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid {{ th.line }}"><span style="display:flex;color:{{ th.accent }}">{{ ic.cal }}</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 14.5px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ ev.dateFull }}</span><span style="font:400 13px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ ev.timeRange }} · data demonstrativa</span></span></div>
+<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid {{ th.line }}"><span style="display:flex;color:{{ th.accent }}">{{ ic.pin }}</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 14.5px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ ev.region }}, Brasília</span><span style="font:400 13px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ ev.partner.name }} · endereço fictício</span></span></div>
+<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid {{ th.line }}"><span style="display:flex;color:{{ th.accent }}">{{ ic.ticket }}</span><span style="flex:1;display:flex;flex-direction:column;gap:8px"><span style="display:flex;justify-content:space-between;gap:8px"><span style="font:600 14.5px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ ev.vagasLabel }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ ev.cap }} no total</span></span><span style="height:6px;border-radius:3px;background:{{ th.tint2 }};overflow:hidden;display:block"><span style="display:block;height:100%;width:{{ ev.vagasPct }};background:#8c2f4f;border-radius:3px"></span></span></span></div>
 </div>
 <sc-if value="{{ ev.hasPerk }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;gap:12px;padding:16px;border-radius:18px;background:rgba(192,213,143,.32);color:#2d3a47">
+<div style="display:flex;gap:12px;padding:16px;border-radius:18px;background:{{ th.green }};color:{{ th.greenFg }}">
 <span style="display:flex;padding-top:2px">{{ ic.starFill }}</span>
 <div style="flex:1;display:flex;flex-direction:column;gap:4px"><span style="font:700 12.5px 'Glacial Indifference',sans-serif">{{ ev.perkTitle }}</span><span style="font:500 14px/1.4 'Glacial Indifference',sans-serif">{{ ev.perk }}</span><span style="font:400 12.5px/1.4 'Glacial Indifference',sans-serif">{{ ev.perkNote }}</span><sc-if value="{{ ev.showSubLink }}" hint-placeholder-val="{{ true }}"><button onClick="{{ openSub }}" style="align-self:flex-start;border:0;background:none;padding:4px 0 0;font:700 12.5px 'Glacial Indifference',sans-serif;color:#2d3a47;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Conhecer a assinatura</button></sc-if></div>
 </div>
 </sc-if>
-<div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font:400 21px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Sobre a experiência</h2><p style="margin:0;font:400 14.5px/1.6 'Glacial Indifference',sans-serif;color:#4d2535;text-wrap:pretty">{{ ev.desc }}</p></div>
-<div style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font:400 21px 'TAN Aegean','Gilda Display',serif;color:#4d2535">O que está incluso</h2><sc-for list="{{ ev.incl }}" as="i" hint-placeholder-count="3"><div style="display:flex;gap:10px;align-items:flex-start"><span style="width:20px;height:20px;border-radius:50%;background:#c0d58f;color:#2d3a47;display:flex;align-items:center;justify-content:center;flex:none">{{ ic.checkSm }}</span><span style="font:400 14px/1.45 'Glacial Indifference',sans-serif;color:#4d2535">{{ i.t }}</span></div></sc-for></div>
-<div style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:#f6ede3"><h2 style="margin:0;font:400 19px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Condições de participação</h2><sc-for list="{{ ev.cond }}" as="i" hint-placeholder-count="3"><span style="font:400 13.5px/1.45 'Glacial Indifference',sans-serif;color:#4d2535">· {{ i.t }}</span></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font:400 21px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Sobre a experiência</h2><p style="margin:0;font:400 14.5px/1.6 'Glacial Indifference',sans-serif;color:{{ th.ink }};text-wrap:pretty">{{ ev.desc }}</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font:400 21px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">O que está incluso</h2><sc-for list="{{ ev.incl }}" as="i" hint-placeholder-count="3"><div style="display:flex;gap:10px;align-items:flex-start"><span style="width:20px;height:20px;border-radius:50%;background:#c0d58f;color:#2d3a47;display:flex;align-items:center;justify-content:center;flex:none">{{ ic.checkSm }}</span><span style="font:400 14px/1.45 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ i.t }}</span></div></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:{{ th.surf }}"><h2 style="margin:0;font:400 19px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Condições de participação</h2><sc-for list="{{ ev.cond }}" as="i" hint-placeholder-count="3"><span style="font:400 13.5px/1.45 'Glacial Indifference',sans-serif;color:{{ th.ink }}">· {{ i.t }}</span></sc-for></div>
 <div style="display:flex;flex-direction:column;gap:10px">
-<h2 style="margin:0;font:400 21px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Localização</h2>
+<h2 style="margin:0;font:400 21px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Localização</h2>
 <div onClick="{{ ev.openMap }}" style="position:relative;height:170px;border-radius:18px;overflow:hidden;cursor:pointer;background:#e6d8c6">
 <div style="position:absolute;width:390px;height:720px;left:{{ ev.mapLeft }};top:{{ ev.mapTop }}">{{ mapBase }}</div>
 <span style="position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-34px 0 0 -17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#4d2535;border:2px solid #eee0d1"></span>
 <span style="position:absolute;right:10px;bottom:10px;padding:6px 12px;border-radius:999px;background:#eee0d1;color:#4d2535;font:600 12px 'Glacial Indifference',sans-serif">Ver no mapa</span>
 </div>
-<span style="font:400 12.5px/1.5 'Glacial Indifference',sans-serif;color:#6b5660">Endereço completo enviado após a compra. Localização ilustrativa, parceiro fictício.</span>
+<span style="font:400 12.5px/1.5 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Endereço completo enviado após a compra. Localização ilustrativa, parceiro fictício.</span>
 </div>
-<button onClick="{{ ev.partner.open }}" style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;border:1px solid rgba(77,37,53,.15);background:transparent;text-align:left;cursor:pointer;color:#4d2535">
+<button onClick="{{ ev.partner.open }}" style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;border:1px solid {{ th.line }};background:transparent;text-align:left;cursor:pointer;color:{{ th.ink }}">
 <span style="width:52px;height:52px;border-radius:50%;background:{{ ev.partner.bg }};display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none"><sc-if value="{{ ev.partner.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ ev.partner.img }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if><sc-if value="{{ ev.partner.noImg }}" hint-placeholder-val="{{ true }}"><span style="font:400 17px 'TAN Aegean','Gilda Display',serif;color:#eee0d1">{{ ev.partner.mono }}</span></sc-if></span>
-<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 10.5px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:#8c2f4f">PARCEIRO</span><span style="font:600 15px 'Glacial Indifference',sans-serif">{{ ev.partner.name }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ ev.partner.type }} · {{ ev.partner.region }}</span></span>
-<span style="display:flex;color:#6b5660">{{ ic.rightSm }}</span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 10.5px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:{{ th.accent }}">PARCEIRO</span><span style="font:600 15px 'Glacial Indifference',sans-serif">{{ ev.partner.name }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ ev.partner.type }} · {{ ev.partner.region }}</span></span>
+<span style="display:flex;color:{{ th.ink2 }}">{{ ic.rightSm }}</span>
 </button>
 </div>
 </div>
@@ -525,126 +545,127 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 <button onClick="{{ back }}" aria-label="Voltar" style="width:42px;height:42px;border-radius:50%;border:0;background:rgba(238,224,209,.92);color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button>
 <div style="display:flex;gap:8px"><button onClick="{{ ev.share }}" aria-label="Compartilhar" style="width:42px;height:42px;border-radius:50%;border:0;background:rgba(238,224,209,.92);color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.share }}</button><button onClick="{{ ev.toggleFav }}" aria-label="Favoritar" style="width:42px;height:42px;border-radius:50%;border:0;background:rgba(238,224,209,.92);color:{{ ev.favColor }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ev.favIcon }}</button></div>
 </div>
-<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 20px 32px;background:#eee0d1;border-top:1px solid rgba(77,37,53,.12);display:flex;align-items:center;gap:14px;z-index:5">
-<div style="display:flex;flex-direction:column;gap:1px"><span style="font:700 20px 'Glacial Indifference',sans-serif;color:#4d2535">{{ ev.priceLabel }}</span><span style="font:400 11px 'Glacial Indifference',sans-serif;color:#6b5660">por pessoa · valor ilustrativo</span></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 20px 32px;background:{{ th.bg }};border-top:1px solid {{ th.line }};display:flex;align-items:center;gap:14px;z-index:5">
+<div style="display:flex;flex-direction:column;gap:1px"><span style="font:700 20px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ ev.priceLabel }}</span><span style="font:400 11px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">por pessoa · valor ilustrativo</span></div>
 <button onClick="{{ ev.cta }}" style="flex:1;height:54px;border:0;border-radius:999px;background:{{ ev.ctaBg }};color:{{ ev.ctaFg }};font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">{{ ev.ctaLabel }}</button>
 </div>
 </div>
 </sc-if>
 
 <sc-if value="{{ show.checkout }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;inset:0;background:#eee0d1;display:flex;flex-direction:column">
+<div style="position:absolute;inset:0;background:{{ th.screen }};display:flex;flex-direction:column">
 <sc-if value="{{ co.notDone }}" hint-placeholder-val="{{ true }}">
 <div style="padding:54px 16px 10px;display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;align-items:center;gap:8px"><button onClick="{{ co.back }}" aria-label="Voltar" style="width:42px;height:42px;border-radius:50%;border:0;background:rgba(77,37,53,.07);color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button><span style="flex:1;text-align:center;font:600 15px 'Glacial Indifference',sans-serif;color:#4d2535">Garantir ingresso</span><button onClick="{{ co.close }}" aria-label="Fechar" style="width:42px;height:42px;border-radius:50%;border:0;background:rgba(77,37,53,.07);color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.close }}</button></div>
+<div style="display:flex;align-items:center;gap:8px"><button onClick="{{ co.back }}" aria-label="Voltar" style="width:42px;height:42px;border-radius:50%;border:0;background:{{ th.tint }};color:{{ th.ink }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button><span style="flex:1;text-align:center;font:600 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">Garantir ingresso</span><button onClick="{{ co.close }}" aria-label="Fechar" style="width:42px;height:42px;border-radius:50%;border:0;background:{{ th.tint }};color:{{ th.ink }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.close }}</button></div>
 <div style="display:flex;gap:4px;padding:0 4px"><sc-for list="{{ co.steps }}" as="s" hint-placeholder-count="4"><span style="flex:1;height:3px;border-radius:2px;background:{{ s.bg }};transition:background .3s"></span></sc-for></div>
-<span style="padding:0 4px;font:600 11px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:#8c2f4f">{{ co.stepLabel }}</span>
+<span style="padding:0 4px;font:600 11px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:{{ th.accent }}">{{ co.stepLabel }}</span>
 </div>
 </sc-if>
 <sc-if value="{{ co.isForm }}" hint-placeholder-val="{{ true }}">
 <div style="flex:1;overflow-y:auto;padding:6px 20px 20px;display:flex;flex-direction:column;gap:18px;scrollbar-width:none">
-<div style="display:flex;gap:12px;align-items:center;padding:10px;border-radius:18px;background:#f6ede3"><img src="{{ co.ev.img }}" alt="" style="width:60px;height:60px;border-radius:12px;object-fit:cover"><div style="display:flex;flex-direction:column;gap:2px"><span style="font:400 17px 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ co.ev.title }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ co.ev.dateTime }} · {{ co.ev.region }}</span></div></div>
+<div style="display:flex;gap:12px;align-items:center;padding:10px;border-radius:18px;background:{{ th.surf }}"><img src="{{ co.ev.img }}" alt="" style="width:60px;height:60px;border-radius:12px;object-fit:cover"><div style="display:flex;flex-direction:column;gap:2px"><span style="font:400 17px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ co.ev.title }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ co.ev.dateTime }} · {{ co.ev.region }}</span></div></div>
 
 <sc-if value="{{ co.is1 }}" hint-placeholder-val="{{ false }}">
-<h2 style="margin:0;font:400 25px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Quantos ingressos?</h2>
-<div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:18px;border:1px solid rgba(77,37,53,.15)">
-<div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 15px 'Glacial Indifference',sans-serif;color:#4d2535">Ingresso individual</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ co.unitLabel }}</span></div>
-<button onClick="{{ co.dec }}" aria-label="Diminuir" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(77,37,53,.3);background:transparent;color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ co.decOp }}">{{ ic.minus }}</button>
-<span style="min-width:28px;text-align:center;font:400 26px 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ co.qty }}</span>
-<button onClick="{{ co.inc }}" aria-label="Aumentar" style="width:44px;height:44px;border-radius:50%;border:0;background:#4d2535;color:#eee0d1;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ co.incOp }}">{{ ic.plus }}</button>
+<h2 style="margin:0;font:400 25px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Quantos ingressos?</h2>
+<div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:18px;border:1px solid {{ th.line }}">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">Ingresso individual</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ co.unitLabel }}</span></div>
+<button onClick="{{ co.dec }}" aria-label="Diminuir" style="width:44px;height:44px;border-radius:50%;border:1px solid {{ th.line2 }};background:transparent;color:{{ th.ink }};display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ co.decOp }}">{{ ic.minus }}</button>
+<span style="min-width:28px;text-align:center;font:400 26px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ co.qty }}</span>
+<button onClick="{{ co.inc }}" aria-label="Aumentar" style="width:44px;height:44px;border-radius:50%;border:0;background:{{ th.btn }};color:{{ th.btnFg }};display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ co.incOp }}">{{ ic.plus }}</button>
 </div>
-<span style="margin-top:-8px;font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ co.vagasNote }}</span>
-<div style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:#f6ede3">
-<span style="font:600 11px 'Glacial Indifference',sans-serif;letter-spacing:.14em;color:#8c2f4f">RESUMO DO PEDIDO</span>
-<div style="display:flex;justify-content:space-between;font:400 14px 'Glacial Indifference',sans-serif;color:#4d2535"><span>{{ co.lineLabel }}</span><span>{{ co.subtotalLabel }}</span></div>
-<sc-if value="{{ co.hasDiscount }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;font:500 14px 'Glacial Indifference',sans-serif;color:#4a6420"><span>Desconto assinante (15%)</span><span>{{ co.discountLabel }}</span></div></sc-if>
-<div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(77,37,53,.12);font:700 16px 'Glacial Indifference',sans-serif;color:#4d2535"><span>Total</span><span>{{ co.totalLabel }}</span></div>
+<span style="margin-top:-8px;font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ co.vagasNote }}</span>
+<div style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:{{ th.surf }}">
+<span style="font:600 11px 'Glacial Indifference',sans-serif;letter-spacing:.14em;color:{{ th.accent }}">RESUMO DO PEDIDO</span>
+<div style="display:flex;justify-content:space-between;font:400 14px 'Glacial Indifference',sans-serif;color:{{ th.ink }}"><span>{{ co.lineLabel }}</span><span>{{ co.subtotalLabel }}</span></div>
+<sc-if value="{{ co.hasDiscount }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;font:500 14px 'Glacial Indifference',sans-serif;color:{{ th.discount }}"><span>Desconto assinante (15%)</span><span>{{ co.discountLabel }}</span></div></sc-if>
+<div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid {{ th.line }};font:700 16px 'Glacial Indifference',sans-serif;color:{{ th.ink }}"><span>Total</span><span>{{ co.totalLabel }}</span></div>
 </div>
-<span style="display:flex;gap:8px;font:400 12.5px/1.45 'Glacial Indifference',sans-serif;color:#6b5660"><span style="display:flex;flex:none">{{ ic.info }}</span>Você não precisa ser assinante para comprar. Valores ilustrativos.</span>
+<span style="display:flex;gap:8px;font:400 12.5px/1.45 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}"><span style="display:flex;flex:none">{{ ic.info }}</span>Você não precisa ser assinante para comprar. Valores ilustrativos.</span>
 </sc-if>
 
 <sc-if value="{{ co.is2 }}" hint-placeholder-val="{{ false }}">
-<h2 style="margin:0;font:400 25px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Identificação</h2>
+<h2 style="margin:0;font:400 25px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Identificação</h2>
 <sc-if value="{{ co.logged }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;border:1px solid rgba(77,37,53,.15)"><img src="assets/avatar.jpg" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover"><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 11px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:#8c2f4f">COMPRANDO COMO</span><span style="font:600 15px 'Glacial Indifference',sans-serif;color:#4d2535">{{ co.userName }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ co.userEmail }}</span></div></div>
-<button onClick="{{ co.switchUser }}" style="align-self:flex-start;border:0;background:none;padding:0;font:600 13px 'Glacial Indifference',sans-serif;color:#8c2f4f;cursor:pointer">Não é você? Trocar conta</button>
+<div style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;border:1px solid {{ th.line }}"><img src="assets/avatar-perfil.jpg" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover"><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 11px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:{{ th.accent }}">COMPRANDO COMO</span><span style="font:600 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ co.userName }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ co.userEmail }}</span></div></div>
+<button onClick="{{ co.switchUser }}" style="align-self:flex-start;border:0;background:none;padding:0;font:600 13px 'Glacial Indifference',sans-serif;color:{{ th.accent }};cursor:pointer">Não é você? Trocar conta</button>
 </sc-if>
 <sc-if value="{{ co.notLogged }}" hint-placeholder-val="{{ false }}">
-<span style="margin-top:-8px;font:400 14px/1.5 'Glacial Indifference',sans-serif;color:#6b5660">Entre ou crie uma conta para receber seus ingressos. Não é preciso assinar nada.</span>
-<div style="display:flex;padding:4px;border-radius:999px;background:#f6ede3;border:1px solid rgba(77,37,53,.1)"><button onClick="{{ co.amLogin.on }}" style="flex:1;height:40px;border:0;border-radius:999px;background:{{ co.amLogin.bg }};color:{{ co.amLogin.fg }};font:600 13.5px 'Glacial Indifference',sans-serif;cursor:pointer">Entrar</button><button onClick="{{ co.amSignup.on }}" style="flex:1;height:40px;border:0;border-radius:999px;background:{{ co.amSignup.bg }};color:{{ co.amSignup.fg }};font:600 13.5px 'Glacial Indifference',sans-serif;cursor:pointer">Criar conta</button></div>
-<sc-if value="{{ co.isSignup }}" hint-placeholder-val="{{ false }}"><label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">Nome</span><input value="{{ cf.aname.value }}" onChange="{{ cf.aname.onChange }}" placeholder="Como devemos te chamar?" style="height:50px;border-radius:12px;border:1px solid {{ cf.aname.bd }};background:#f7efe5;padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:#4d2535;outline:none"><sc-if value="{{ cf.aname.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#8c2f4f">{{ cf.aname.err }}</span></sc-if></label></sc-if>
-<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">E-mail</span><input value="{{ cf.aemail.value }}" onChange="{{ cf.aemail.onChange }}" type="email" placeholder="voce@email.com" style="height:50px;border-radius:12px;border:1px solid {{ cf.aemail.bd }};background:#f7efe5;padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:#4d2535;outline:none"><sc-if value="{{ cf.aemail.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#8c2f4f">{{ cf.aemail.err }}</span></sc-if></label>
-<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">Senha</span><input value="{{ cf.apass.value }}" onChange="{{ cf.apass.onChange }}" type="password" placeholder="Mínimo de 6 caracteres" style="height:50px;border-radius:12px;border:1px solid {{ cf.apass.bd }};background:#f7efe5;padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:#4d2535;outline:none"><sc-if value="{{ cf.apass.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#8c2f4f">{{ cf.apass.err }}</span></sc-if></label>
-<span style="font:400 12px 'Glacial Indifference',sans-serif;color:#6b5660">Autenticação demonstrativa: nenhum dado é enviado.</span>
+<span style="margin-top:-8px;font:400 14px/1.5 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Entre ou crie uma conta para receber seus ingressos. Não é preciso assinar nada.</span>
+<div style="display:flex;padding:4px;border-radius:999px;background:{{ th.surf }};border:1px solid {{ th.line }}"><button onClick="{{ co.amLogin.on }}" style="flex:1;height:40px;border:0;border-radius:999px;background:{{ co.amLogin.bg }};color:{{ co.amLogin.fg }};font:600 13.5px 'Glacial Indifference',sans-serif;cursor:pointer">Entrar</button><button onClick="{{ co.amSignup.on }}" style="flex:1;height:40px;border:0;border-radius:999px;background:{{ co.amSignup.bg }};color:{{ co.amSignup.fg }};font:600 13.5px 'Glacial Indifference',sans-serif;cursor:pointer">Criar conta</button></div>
+<sc-if value="{{ co.isSignup }}" hint-placeholder-val="{{ false }}"><label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">Nome</span><input value="{{ cf.aname.value }}" onChange="{{ cf.aname.onChange }}" placeholder="Como devemos te chamar?" style="height:50px;border-radius:12px;border:1px solid {{ cf.aname.bd }};background:{{ th.inp }};padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }};outline:none"><sc-if value="{{ cf.aname.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }}">{{ cf.aname.err }}</span></sc-if></label></sc-if>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">E-mail</span><input value="{{ cf.aemail.value }}" onChange="{{ cf.aemail.onChange }}" type="email" placeholder="voce@email.com" style="height:50px;border-radius:12px;border:1px solid {{ cf.aemail.bd }};background:{{ th.inp }};padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }};outline:none"><sc-if value="{{ cf.aemail.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }}">{{ cf.aemail.err }}</span></sc-if></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">Senha</span><input value="{{ cf.apass.value }}" onChange="{{ cf.apass.onChange }}" type="password" placeholder="Mínimo de 6 caracteres" style="height:50px;border-radius:12px;border:1px solid {{ cf.apass.bd }};background:{{ th.inp }};padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }};outline:none"><sc-if value="{{ cf.apass.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }}">{{ cf.apass.err }}</span></sc-if></label>
+<span style="font:400 12px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Autenticação demonstrativa: nenhum dado é enviado.</span>
 </sc-if>
 </sc-if>
 
 <sc-if value="{{ co.is3 }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font:400 25px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Seus dados</h2><button onClick="{{ co.fillData }}" style="border:0;background:none;padding:0;font:600 12.5px 'Glacial Indifference',sans-serif;color:#8c2f4f;cursor:pointer">Preencher teste</button></div>
-<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">Nome completo</span><input value="{{ cf.fullName.value }}" onChange="{{ cf.fullName.onChange }}" placeholder="Nome e sobrenome" style="height:50px;border-radius:12px;border:1px solid {{ cf.fullName.bd }};background:#f7efe5;padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:#4d2535;outline:none"><sc-if value="{{ cf.fullName.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#8c2f4f">{{ cf.fullName.err }}</span></sc-if></label>
-<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">CPF</span><input value="{{ cf.cpf.value }}" onChange="{{ cf.cpf.onChange }}" inputmode="numeric" placeholder="000.000.000-00" style="height:50px;border-radius:12px;border:1px solid {{ cf.cpf.bd }};background:#f7efe5;padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:#4d2535;outline:none"><sc-if value="{{ cf.cpf.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#8c2f4f">{{ cf.cpf.err }}</span></sc-if></label>
-<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">Celular</span><input value="{{ cf.phone.value }}" onChange="{{ cf.phone.onChange }}" inputmode="tel" placeholder="(61) 90000-0000" style="height:50px;border-radius:12px;border:1px solid {{ cf.phone.bd }};background:#f7efe5;padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:#4d2535;outline:none"><sc-if value="{{ cf.phone.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#8c2f4f">{{ cf.phone.err }}</span></sc-if></label>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font:400 25px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Seus dados</h2><button onClick="{{ co.fillData }}" style="border:0;background:none;padding:0;font:600 12.5px 'Glacial Indifference',sans-serif;color:{{ th.accent }};cursor:pointer">Preencher teste</button></div>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">Nome completo</span><input value="{{ cf.fullName.value }}" onChange="{{ cf.fullName.onChange }}" placeholder="Nome e sobrenome" style="height:50px;border-radius:12px;border:1px solid {{ cf.fullName.bd }};background:{{ th.inp }};padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }};outline:none"><sc-if value="{{ cf.fullName.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }}">{{ cf.fullName.err }}</span></sc-if></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">CPF</span><input value="{{ cf.cpf.value }}" onChange="{{ cf.cpf.onChange }}" inputmode="numeric" placeholder="000.000.000-00" style="height:50px;border-radius:12px;border:1px solid {{ cf.cpf.bd }};background:{{ th.inp }};padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }};outline:none"><sc-if value="{{ cf.cpf.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }}">{{ cf.cpf.err }}</span></sc-if></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">Celular</span><input value="{{ cf.phone.value }}" onChange="{{ cf.phone.onChange }}" inputmode="tel" placeholder="(61) 90000-0000" style="height:50px;border-radius:12px;border:1px solid {{ cf.phone.bd }};background:{{ th.inp }};padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }};outline:none"><sc-if value="{{ cf.phone.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }}">{{ cf.phone.err }}</span></sc-if></label>
 <sc-if value="{{ co.hasParticipants }}" hint-placeholder-val="{{ false }}">
-<span style="font:600 11px 'Glacial Indifference',sans-serif;letter-spacing:.14em;color:#8c2f4f;margin-top:4px">INGRESSOS NOMINAIS</span>
-<sc-for list="{{ co.participants }}" as="p" hint-placeholder-count="0"><label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">{{ p.label }}</span><input value="{{ p.value }}" onChange="{{ p.onChange }}" placeholder="Nome completo" style="height:50px;border-radius:12px;border:1px solid {{ p.bd }};background:#f7efe5;padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:#4d2535;outline:none"><sc-if value="{{ p.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#8c2f4f">{{ p.err }}</span></sc-if></label></sc-for>
+<span style="font:600 11px 'Glacial Indifference',sans-serif;letter-spacing:.14em;color:{{ th.accent }};margin-top:4px">INGRESSOS NOMINAIS</span>
+<sc-for list="{{ co.participants }}" as="p" hint-placeholder-count="0"><label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ p.label }}</span><input value="{{ p.value }}" onChange="{{ p.onChange }}" placeholder="Nome completo" style="height:50px;border-radius:12px;border:1px solid {{ p.bd }};background:{{ th.inp }};padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }};outline:none"><sc-if value="{{ p.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }}">{{ p.err }}</span></sc-if></label></sc-for>
 </sc-if>
-<span style="font:400 12px/1.45 'Glacial Indifference',sans-serif;color:#6b5660">Cada ingresso é individual e terá seu próprio QR Code.</span>
+<span style="font:400 12px/1.45 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Cada ingresso é individual e terá seu próprio QR Code.</span>
 </sc-if>
 
 <sc-if value="{{ co.is4 }}" hint-placeholder-val="{{ false }}">
-<h2 style="margin:0;font:400 25px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Pagamento</h2>
+<h2 style="margin:0;font:400 25px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Pagamento</h2>
 <div style="display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ co.payOpts }}" as="o" hint-placeholder-count="2">
-<button onClick="{{ o.on }}" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;border:1.5px solid {{ o.bd }};background:transparent;text-align:left;cursor:pointer;color:#4d2535">
-<span style="display:flex">{{ o.icon }}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 15px 'Glacial Indifference',sans-serif">{{ o.label }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ o.sub }}</span></span>
-<span style="width:22px;height:22px;border-radius:50%;border:1.5px solid #4d2535;display:flex;align-items:center;justify-content:center"><span style="width:12px;height:12px;border-radius:50%;background:{{ o.dot }}"></span></span>
+<button onClick="{{ o.on }}" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;border:1.5px solid {{ o.bd }};background:transparent;text-align:left;cursor:pointer;color:{{ th.ink }}">
+<span style="display:flex">{{ o.icon }}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:600 15px 'Glacial Indifference',sans-serif">{{ o.label }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ o.sub }}</span></span>
+<span style="width:22px;height:22px;border-radius:50%;border:1.5px solid {{ th.ink }};display:flex;align-items:center;justify-content:center"><span style="width:12px;height:12px;border-radius:50%;background:{{ o.dot }}"></span></span>
 </button>
 </sc-for>
 </div>
 <sc-if value="{{ co.isCard }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;justify-content:flex-end;margin-top:-6px"><button onClick="{{ co.fillTest }}" style="border:0;background:none;padding:0;font:600 12.5px 'Glacial Indifference',sans-serif;color:#8c2f4f;cursor:pointer">Usar cartão de teste</button></div>
-<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">Número do cartão</span><input value="{{ cf.cardNum.value }}" onChange="{{ cf.cardNum.onChange }}" inputmode="numeric" placeholder="0000 0000 0000 0000" style="height:50px;border-radius:12px;border:1px solid {{ cf.cardNum.bd }};background:#f7efe5;padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:#4d2535;outline:none"><sc-if value="{{ cf.cardNum.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#8c2f4f">{{ cf.cardNum.err }}</span></sc-if></label>
+<div style="display:flex;justify-content:flex-end;margin-top:-6px"><button onClick="{{ co.fillTest }}" style="border:0;background:none;padding:0;font:600 12.5px 'Glacial Indifference',sans-serif;color:{{ th.accent }};cursor:pointer">Usar cartão de teste</button></div>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">Número do cartão</span><input value="{{ cf.cardNum.value }}" onChange="{{ cf.cardNum.onChange }}" inputmode="numeric" placeholder="0000 0000 0000 0000" style="height:50px;border-radius:12px;border:1px solid {{ cf.cardNum.bd }};background:{{ th.inp }};padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }};outline:none"><sc-if value="{{ cf.cardNum.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }}">{{ cf.cardNum.err }}</span></sc-if></label>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">Validade</span><input value="{{ cf.cardExp.value }}" onChange="{{ cf.cardExp.onChange }}" inputmode="numeric" placeholder="MM/AA" style="height:50px;border-radius:12px;border:1px solid {{ cf.cardExp.bd }};background:#f7efe5;padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:#4d2535;outline:none;min-width:0"><sc-if value="{{ cf.cardExp.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#8c2f4f">{{ cf.cardExp.err }}</span></sc-if></label>
-<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">CVV</span><input value="{{ cf.cardCvv.value }}" onChange="{{ cf.cardCvv.onChange }}" inputmode="numeric" placeholder="000" style="height:50px;border-radius:12px;border:1px solid {{ cf.cardCvv.bd }};background:#f7efe5;padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:#4d2535;outline:none;min-width:0"><sc-if value="{{ cf.cardCvv.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#8c2f4f">{{ cf.cardCvv.err }}</span></sc-if></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">Validade</span><input value="{{ cf.cardExp.value }}" onChange="{{ cf.cardExp.onChange }}" inputmode="numeric" placeholder="MM/AA" style="height:50px;border-radius:12px;border:1px solid {{ cf.cardExp.bd }};background:{{ th.inp }};padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }};outline:none;min-width:0"><sc-if value="{{ cf.cardExp.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }}">{{ cf.cardExp.err }}</span></sc-if></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">CVV</span><input value="{{ cf.cardCvv.value }}" onChange="{{ cf.cardCvv.onChange }}" inputmode="numeric" placeholder="000" style="height:50px;border-radius:12px;border:1px solid {{ cf.cardCvv.bd }};background:{{ th.inp }};padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }};outline:none;min-width:0"><sc-if value="{{ cf.cardCvv.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }}">{{ cf.cardCvv.err }}</span></sc-if></label>
 </div>
-<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">Nome no cartão</span><input value="{{ cf.cardName.value }}" onChange="{{ cf.cardName.onChange }}" placeholder="Como impresso no cartão" style="height:50px;border-radius:12px;border:1px solid {{ cf.cardName.bd }};background:#f7efe5;padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:#4d2535;outline:none"><sc-if value="{{ cf.cardName.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#8c2f4f">{{ cf.cardName.err }}</span></sc-if></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">Nome no cartão</span><input value="{{ cf.cardName.value }}" onChange="{{ cf.cardName.onChange }}" placeholder="Como impresso no cartão" style="height:50px;border-radius:12px;border:1px solid {{ cf.cardName.bd }};background:{{ th.inp }};padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }};outline:none"><sc-if value="{{ cf.cardName.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }}">{{ cf.cardName.err }}</span></sc-if></label>
 </sc-if>
-<sc-if value="{{ co.isPix }}" hint-placeholder-val="{{ true }}"><span style="font:400 13px/1.5 'Glacial Indifference',sans-serif;color:#6b5660">Ao confirmar, simulamos a geração e a aprovação de um Pix. O QR Code do ingresso só é liberado depois da confirmação.</span></sc-if>
-<div style="display:flex;justify-content:space-between;padding:14px 16px;border-radius:16px;background:#f6ede3;font:700 15px 'Glacial Indifference',sans-serif;color:#4d2535"><span>Total · {{ co.qtyLabel }}</span><span>{{ co.totalLabel }}</span></div>
-<div style="display:flex;gap:10px;padding:14px 16px;border-radius:16px;background:rgba(169,183,198,.35);color:#2d3a47"><span style="display:flex;flex:none">{{ ic.info }}</span><span style="font:500 12.5px/1.45 'Glacial Indifference',sans-serif">Pagamento demonstrativo: nenhuma cobrança real é feita e não há integração financeira.</span></div>
-<button onClick="{{ co.toggleFail }}" style="display:flex;align-items:center;gap:10px;border:0;background:none;padding:4px 0;cursor:pointer;color:#4d2535;text-align:left"><span style="width:22px;height:22px;border-radius:6px;border:1.5px solid {{ co.failBd }};background:{{ co.failBg }};color:#eee0d1;display:flex;align-items:center;justify-content:center;flex:none"><sc-if value="{{ co.failOn }}" hint-placeholder-val="{{ false }}">{{ ic.checkSm }}</sc-if></span><span style="font:500 13px 'Glacial Indifference',sans-serif">Simular falha no pagamento (para testar o erro)</span></button>
+<sc-if value="{{ co.isPix }}" hint-placeholder-val="{{ true }}"><span style="font:400 13px/1.5 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Ao confirmar, simulamos a geração e a aprovação de um Pix. O QR Code do ingresso só é liberado depois da confirmação.</span></sc-if>
+<div style="display:flex;justify-content:space-between;padding:14px 16px;border-radius:16px;background:{{ th.surf }};font:700 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }}"><span>Total · {{ co.qtyLabel }}</span><span>{{ co.totalLabel }}</span></div>
+<div style="display:flex;gap:10px;padding:14px 16px;border-radius:16px;background:{{ th.info }};color:{{ th.infoFg }}"><span style="display:flex;flex:none">{{ ic.info }}</span><span style="font:500 12.5px/1.45 'Glacial Indifference',sans-serif">Pagamento demonstrativo: nenhuma cobrança real é feita e não há integração financeira.</span></div>
+<button onClick="{{ co.toggleFail }}" style="display:flex;align-items:center;gap:10px;border:0;background:none;padding:4px 0;cursor:pointer;color:{{ th.ink }};text-align:left"><span style="width:22px;height:22px;border-radius:6px;border:1.5px solid {{ co.failBd }};background:{{ co.failBg }};color:#eee0d1;display:flex;align-items:center;justify-content:center;flex:none"><sc-if value="{{ co.failOn }}" hint-placeholder-val="{{ false }}">{{ ic.checkSm }}</sc-if></span><span style="font:500 13px 'Glacial Indifference',sans-serif">Simular falha no pagamento (para testar o erro)</span></button>
 </sc-if>
 </div>
-<div style="padding:12px 20px 32px;border-top:1px solid rgba(77,37,53,.12);display:flex;align-items:center;gap:14px">
-<div style="display:flex;flex-direction:column;gap:1px"><span style="font:400 11px 'Glacial Indifference',sans-serif;color:#6b5660">Total</span><span style="font:700 18px 'Glacial Indifference',sans-serif;color:#4d2535">{{ co.totalLabel }}</span></div>
-<button onClick="{{ co.next }}" style="flex:1;height:54px;border:0;border-radius:999px;background:#4d2535;color:#eee0d1;font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">{{ co.nextLabel }}</button>
+<div style="padding:12px 20px 32px;border-top:1px solid {{ th.line }};display:flex;align-items:center;gap:14px">
+<div style="display:flex;flex-direction:column;gap:1px"><span style="font:400 11px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Total</span><span style="font:700 18px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ co.totalLabel }}</span></div>
+<button onClick="{{ co.next }}" style="flex:1;height:54px;border:0;border-radius:999px;background:{{ th.btn }};color:{{ th.btnFg }};font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">{{ co.nextLabel }}</button>
 </div>
 </sc-if>
 <sc-if value="{{ co.isLoading }}" hint-placeholder-val="{{ false }}">
-<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 40px 80px;text-align:center;color:#4d2535">{{ ic.spinner }}<span style="font:400 24px 'TAN Aegean','Gilda Display',serif">{{ co.loadingTitle }}</span><span style="font:400 13.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ co.loadingSub }}</span></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 40px 80px;text-align:center;color:{{ th.ink }}">{{ ic.spinner }}<span style="font:400 24px 'TAN Aegean','Gilda Display',serif">{{ co.loadingTitle }}</span><span style="font:400 13.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ co.loadingSub }}</span></div>
 </sc-if>
 <sc-if value="{{ co.isError }}" hint-placeholder-val="{{ false }}">
 <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 32px 60px;text-align:center">
 <span style="width:64px;height:64px;border-radius:50%;background:#8c2f4f;color:#eee0d1;display:flex;align-items:center;justify-content:center;font:700 28px 'Glacial Indifference',sans-serif">!</span>
-<span style="font:400 26px/1.15 'TAN Aegean','Gilda Display',serif;color:#4d2535">Pagamento não aprovado</span>
-<span style="font:400 14px/1.5 'Glacial Indifference',sans-serif;color:#6b5660">A operação demonstrativa foi recusada. Nenhum valor foi cobrado e suas vagas continuam reservadas por 10 minutos.</span>
-<div style="display:flex;flex-direction:column;gap:8px;width:100%;margin-top:10px"><button onClick="{{ co.retry }}" style="height:54px;border:0;border-radius:999px;background:#4d2535;color:#eee0d1;font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">Tentar novamente</button><button onClick="{{ co.changePay }}" style="height:54px;border:1px solid rgba(77,37,53,.35);border-radius:999px;background:transparent;color:#4d2535;font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">Trocar forma de pagamento</button></div>
+<span style="font:400 26px/1.15 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Pagamento não aprovado</span>
+<span style="font:400 14px/1.5 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">A operação demonstrativa foi recusada. Nenhum valor foi cobrado e suas vagas continuam reservadas por 10 minutos.</span>
+<div style="display:flex;flex-direction:column;gap:8px;width:100%;margin-top:10px"><button onClick="{{ co.retry }}" style="height:54px;border:0;border-radius:999px;background:{{ th.btn }};color:{{ th.btnFg }};font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">Tentar novamente</button><button onClick="{{ co.changePay }}" style="height:54px;border:1px solid {{ th.line2 }};border-radius:999px;background:transparent;color:{{ th.ink }};font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">Trocar forma de pagamento</button></div>
 </div>
 </sc-if>
 <sc-if value="{{ co.isSuccess }}" hint-placeholder-val="{{ false }}">
-<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 32px 80px;text-align:center;color:#4d2535">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 32px 80px;text-align:center;color:{{ th.ink }}">
 <span style="width:72px;height:72px;border-radius:50%;background:#c0d58f;color:#2d3a47;display:flex;align-items:center;justify-content:center">{{ ic.checkLg }}</span>
 <span style="font:400 28px 'TAN Aegean','Gilda Display',serif">Compra confirmada</span>
-<span style="display:flex;align-items:center;gap:10px;font:500 13.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ ic.spinnerSm }}Gerando seu ingresso digital…</span>
+<span style="display:flex;align-items:center;gap:10px;font:500 13.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ ic.spinnerSm }}Gerando seu ingresso digital…</span>
 </div>
 </sc-if>
 <sc-if value="{{ co.isDone }}" hint-placeholder-val="{{ false }}">
-<div style="flex:1;overflow-y:auto;background:#4d2535;color:#eee0d1;padding:64px 22px 36px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
-<span style="display:flex;color:#c0d58f">{{ ic.starLg }}</span>
+<div style="position:relative;flex:1;overflow-y:auto;overflow-x:hidden;background:#4d2535;color:#eee0d1;padding:64px 22px 36px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
+{{ purchaseFx }}
+<span style="display:flex;color:#c0d58f;animation:afpop .7s cubic-bezier(.3,1.4,.5,1) both">{{ ic.starLg }}</span>
 <span style="font:400 30px/1.15 'TAN Aegean','Gilda Display',serif;text-wrap:pretty">Pronto. Você acaba de sair do automático.</span>
 <span style="font:400 14px/1.5 'Glacial Indifference',sans-serif;color:#e0cfc0">Seu ingresso está em Ingressos e também foi enviado por e-mail (simulação).</span>
-<div style="width:100%;margin-top:6px;padding:20px;border-radius:20px;background:#eee0d1;color:#4d2535;display:flex;flex-direction:column;gap:6px;text-align:left">
+<div style="width:100%;margin-top:6px;padding:20px;border-radius:20px;background:#eee0d1;color:#4d2535;display:flex;flex-direction:column;gap:6px;text-align:left;animation:afrise .8s cubic-bezier(.2,.8,.2,1) .35s both;position:relative;z-index:2">
 <span style="font:600 10px 'Glacial Indifference',sans-serif;letter-spacing:.16em;color:#8c2f4f">INGRESSO CONFIRMADO</span>
 <span style="font:400 22px 'TAN Aegean','Gilda Display',serif">{{ co.ev.title }}</span>
 <span style="font:400 13px 'Glacial Indifference',sans-serif;color:#6b5660">{{ co.ev.dateTime }} · {{ co.ev.region }}</span>
@@ -772,18 +793,18 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 </sc-if>
 
 <sc-if value="{{ show.parceiro }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;inset:0;background:#eee0d1;overflow-y:auto;padding-bottom:40px;scrollbar-width:none">
+<div style="position:absolute;inset:0;background:{{ th.screen }};overflow-y:auto;padding-bottom:40px;scrollbar-width:none">
 <div style="position:relative;height:250px;background:{{ pt.bg }};display:flex;align-items:center;justify-content:center">
 <sc-if value="{{ pt.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ pt.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(45,26,34,.5),rgba(45,26,34,.1) 50%,rgba(45,26,34,.3))"></span></sc-if>
 <sc-if value="{{ pt.noImg }}" hint-placeholder-val="{{ true }}"><span style="font:400 72px 'TAN Aegean','Gilda Display',serif;color:#eee0d1">{{ pt.mono }}</span></sc-if>
 <button onClick="{{ back }}" aria-label="Voltar" style="position:absolute;top:54px;left:16px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(238,224,209,.92);color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button>
 </div>
 <div style="padding:22px 20px 0;display:flex;flex-direction:column;gap:8px">
-<span style="font:600 10.5px 'Glacial Indifference',sans-serif;letter-spacing:.16em;color:#8c2f4f">PARCEIRO AFORA</span>
-<h1 style="margin:0;font:400 30px/1.1 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ pt.name }}</h1>
-<span style="font:500 13.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ pt.type }} · {{ pt.region }}, Brasília</span>
-<p style="margin:6px 0 0;font:400 14.5px/1.6 'Glacial Indifference',sans-serif;color:#4d2535">{{ pt.desc }}</p>
-<span style="align-self:flex-start;margin-top:4px;padding:4px 10px;border-radius:999px;background:rgba(169,183,198,.4);color:#2d3a47;font:600 11px 'Glacial Indifference',sans-serif">Estabelecimento fictício para demonstração</span>
+<span style="font:600 10.5px 'Glacial Indifference',sans-serif;letter-spacing:.16em;color:{{ th.accent }}">PARCEIRO AFORA</span>
+<h1 style="margin:0;font:400 30px/1.1 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ pt.name }}</h1>
+<span style="font:500 13.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ pt.type }} · {{ pt.region }}, Brasília</span>
+<p style="margin:6px 0 0;font:400 14.5px/1.6 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ pt.desc }}</p>
+<span style="align-self:flex-start;margin-top:4px;padding:4px 10px;border-radius:999px;background:{{ th.info }};color:{{ th.infoFg }};font:600 11px 'Glacial Indifference',sans-serif">Estabelecimento fictício para demonstração</span>
 </div>
 <div onClick="{{ pt.openMap }}" style="position:relative;margin:20px 20px 0;height:150px;border-radius:18px;overflow:hidden;cursor:pointer;background:#e6d8c6">
 <div style="position:absolute;width:390px;height:720px;left:{{ pt.mapLeft }};top:{{ pt.mapTop }}">{{ mapBase }}</div>
@@ -791,24 +812,24 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 <span style="position:absolute;right:10px;bottom:10px;padding:6px 12px;border-radius:999px;background:#eee0d1;color:#4d2535;font:600 12px 'Glacial Indifference',sans-serif">Ver no mapa</span>
 </div>
 <sc-if value="{{ pt.hasBenefits }}" hint-placeholder-val="{{ false }}">
-<div style="padding:28px 20px 10px"><h2 style="margin:0;font:400 21px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Benefícios</h2></div>
+<div style="padding:28px 20px 10px"><h2 style="margin:0;font:400 21px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Benefícios</h2></div>
 <div style="display:flex;flex-direction:column;gap:10px;padding:0 20px">
 <sc-for list="{{ pt.benefits }}" as="b" hint-placeholder-count="1">
-<div style="padding:16px;border-radius:18px;background:#f6ede3;display:flex;flex-direction:column;gap:8px">
+<div style="padding:16px;border-radius:18px;background:{{ th.surf }};display:flex;flex-direction:column;gap:8px">
 <span style="align-self:flex-start;padding:4px 9px;border-radius:999px;background:{{ b.whoBg }};color:{{ b.whoFg }};font:700 10.5px 'Glacial Indifference',sans-serif">{{ b.whoLabel }}</span>
-<span style="font:400 19px 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ b.title }}</span>
-<span style="font:400 13px/1.5 'Glacial Indifference',sans-serif;color:#6b5660">{{ b.desc }} {{ b.validLabel }}.</span>
+<span style="font:400 19px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ b.title }}</span>
+<span style="font:400 13px/1.5 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ b.desc }} {{ b.validLabel }}.</span>
 <sc-if value="{{ b.notRedeemed }}" hint-placeholder-val="{{ true }}"><button onClick="{{ b.onRedeem }}" style="height:44px;border-radius:999px;border:1px solid {{ b.btnBd }};background:{{ b.btnBg }};color:{{ b.btnFg }};font:600 13px 'Glacial Indifference',sans-serif;cursor:pointer">{{ b.btnLabel }}</button></sc-if>
-<sc-if value="{{ b.redeemed }}" hint-placeholder-val="{{ false }}"><span style="padding:10px 14px;border-radius:12px;border:1.5px dashed #8c2f4f;font:700 14px 'Glacial Indifference',sans-serif;letter-spacing:.08em;color:#4d2535">{{ b.code }}</span></sc-if>
+<sc-if value="{{ b.redeemed }}" hint-placeholder-val="{{ false }}"><span style="padding:10px 14px;border-radius:12px;border:1.5px dashed {{ th.accent }};font:700 14px 'Glacial Indifference',sans-serif;letter-spacing:.08em;color:{{ th.ink }}">{{ b.code }}</span></sc-if>
 </div>
 </sc-for>
 </div>
 </sc-if>
 <sc-if value="{{ pt.hasEvents }}" hint-placeholder-val="{{ false }}">
-<div style="padding:28px 20px 10px"><h2 style="margin:0;font:400 21px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Experiências neste parceiro</h2></div>
+<div style="padding:28px 20px 10px"><h2 style="margin:0;font:400 21px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Experiências neste parceiro</h2></div>
 <div style="display:flex;flex-direction:column;gap:10px;padding:0 20px">
 <sc-for list="{{ pt.events }}" as="e" hint-placeholder-count="1">
-<div onClick="{{ e.open }}" style="display:flex;gap:14px;align-items:center;padding:10px;border-radius:18px;background:#f6ede3;cursor:pointer"><img src="{{ e.img }}" alt="" style="width:72px;height:72px;border-radius:12px;object-fit:cover"><div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:400 17px 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ e.title }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ e.dateTime }}</span><span style="font:600 13px 'Glacial Indifference',sans-serif;color:#4d2535">{{ e.priceLabel }}</span></div><span style="display:flex;color:#6b5660">{{ ic.rightSm }}</span></div>
+<div onClick="{{ e.open }}" style="display:flex;gap:14px;align-items:center;padding:10px;border-radius:18px;background:{{ th.surf }};cursor:pointer"><img src="{{ e.img }}" alt="" style="width:72px;height:72px;border-radius:12px;object-fit:cover"><div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:400 17px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ e.title }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ e.dateTime }}</span><span style="font:600 13px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">{{ e.priceLabel }}</span></div><span style="display:flex;color:{{ th.ink2 }}">{{ ic.rightSm }}</span></div>
 </sc-for>
 </div>
 </sc-if>
@@ -925,64 +946,64 @@ input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
 </sc-if>
 
 <sc-if value="{{ show.favoritos }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;inset:0;background:#eee0d1;overflow-y:auto;padding:54px 20px 40px;scrollbar-width:none">
-<div style="display:flex;align-items:center;gap:12px"><button onClick="{{ back }}" aria-label="Voltar" style="width:42px;height:42px;border-radius:50%;border:0;background:rgba(77,37,53,.07);color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button><h1 style="margin:0;font:400 26px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Eventos favoritos</h1></div>
+<div style="position:absolute;inset:0;background:{{ th.screen }};overflow-y:auto;padding:54px 20px 40px;scrollbar-width:none">
+<div style="display:flex;align-items:center;gap:12px"><button onClick="{{ back }}" aria-label="Voltar" style="width:42px;height:42px;border-radius:50%;border:0;background:{{ th.tint }};color:{{ th.ink }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button><h1 style="margin:0;font:400 26px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Eventos favoritos</h1></div>
 <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">
 <sc-for list="{{ favList }}" as="e" hint-placeholder-count="1">
-<div onClick="{{ e.open }}" style="position:relative;display:flex;gap:14px;padding:10px;border-radius:20px;background:#f6ede3;cursor:pointer"><img src="{{ e.img }}" alt="" style="width:84px;height:84px;border-radius:14px;object-fit:cover"><div style="flex:1;display:flex;flex-direction:column;gap:3px;padding-right:30px"><span style="font:400 17px 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ e.title }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ e.dateTime }} · {{ e.region }}</span><span style="font:600 13px 'Glacial Indifference',sans-serif;color:#4d2535;margin-top:auto">{{ e.priceLabel }}</span></div><button onClick="{{ e.toggleFav }}" aria-label="Remover" style="position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:{{ e.favColor }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ e.favIcon }}</button></div>
+<div onClick="{{ e.open }}" style="position:relative;display:flex;gap:14px;padding:10px;border-radius:20px;background:{{ th.surf }};cursor:pointer"><img src="{{ e.img }}" alt="" style="width:84px;height:84px;border-radius:14px;object-fit:cover"><div style="flex:1;display:flex;flex-direction:column;gap:3px;padding-right:30px"><span style="font:400 17px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ e.title }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ e.dateTime }} · {{ e.region }}</span><span style="font:600 13px 'Glacial Indifference',sans-serif;color:{{ th.ink }};margin-top:auto">{{ e.priceLabel }}</span></div><button onClick="{{ e.toggleFav }}" aria-label="Remover" style="position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:{{ e.favColorT }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ e.favIcon }}</button></div>
 </sc-for>
 </div>
-<sc-if value="{{ noFavs }}" hint-placeholder-val="{{ false }}"><div style="margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#4d2535"><span style="display:flex;color:#8c2f4f">{{ ic.heartLg }}</span><span style="font:400 20px 'TAN Aegean','Gilda Display',serif">Nenhum favorito ainda</span><span style="font:400 13.5px 'Glacial Indifference',sans-serif;color:#6b5660">Toque no coração de uma experiência para salvá-la aqui.</span></div></sc-if>
+<sc-if value="{{ noFavs }}" hint-placeholder-val="{{ false }}"><div style="margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:{{ th.ink }}"><span style="display:flex;color:{{ th.accent }}">{{ ic.heartLg }}</span><span style="font:400 20px 'TAN Aegean','Gilda Display',serif">Nenhum favorito ainda</span><span style="font:400 13.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Toque no coração de uma experiência para salvá-la aqui.</span></div></sc-if>
 </div>
 </sc-if>
 
 <sc-if value="{{ show.historico }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;inset:0;background:#eee0d1;overflow-y:auto;padding:54px 20px 40px;scrollbar-width:none">
-<div style="display:flex;align-items:center;gap:12px"><button onClick="{{ back }}" aria-label="Voltar" style="width:42px;height:42px;border-radius:50%;border:0;background:rgba(77,37,53,.07);color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button><h1 style="margin:0;font:400 26px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Histórico</h1></div>
-<p style="margin:16px 0 0;font:italic 400 17px/1.4 'TAN Aegean','Gilda Display',serif;color:#4d2535">Cada experiência vivida é uma vez em que você saiu do automático.</p>
+<div style="position:absolute;inset:0;background:{{ th.screen }};overflow-y:auto;padding:54px 20px 40px;scrollbar-width:none">
+<div style="display:flex;align-items:center;gap:12px"><button onClick="{{ back }}" aria-label="Voltar" style="width:42px;height:42px;border-radius:50%;border:0;background:{{ th.tint }};color:{{ th.ink }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button><h1 style="margin:0;font:400 26px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Histórico</h1></div>
+<p style="margin:16px 0 0;font:italic 400 17px/1.4 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Cada experiência vivida é uma vez em que você saiu do automático.</p>
 <div style="display:flex;flex-direction:column;margin-top:16px;border-left:1.5px solid rgba(140,47,79,.35);padding-left:18px;gap:16px">
 <sc-for list="{{ past }}" as="t" hint-placeholder-count="2">
-<div onClick="{{ t.open }}" style="position:relative;display:flex;gap:12px;align-items:center;cursor:pointer"><span style="position:absolute;left:-25px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#8c2f4f;border:2px solid #eee0d1"></span><img src="{{ t.img }}" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover"><div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:600 10.5px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:#8c2f4f">{{ t.date }}</span><span style="font:400 17px 'TAN Aegean','Gilda Display',serif;color:#4d2535">{{ t.title }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">{{ t.partner }} · {{ t.qtyLabel }}</span></div></div>
+<div onClick="{{ t.open }}" style="position:relative;display:flex;gap:12px;align-items:center;cursor:pointer"><span style="position:absolute;left:-25px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#8c2f4f;border:2px solid #eee0d1"></span><img src="{{ t.img }}" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover"><div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:600 10.5px 'Glacial Indifference',sans-serif;letter-spacing:.12em;color:{{ th.accent }}">{{ t.date }}</span><span style="font:400 17px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">{{ t.title }}</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ t.partner }} · {{ t.qtyLabel }}</span></div></div>
 </sc-for>
 </div>
 </div>
 </sc-if>
 
 <sc-if value="{{ show.config }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;inset:0;background:#eee0d1;overflow-y:auto;padding:54px 20px 40px;scrollbar-width:none">
-<div style="display:flex;align-items:center;gap:12px"><button onClick="{{ back }}" aria-label="Voltar" style="width:42px;height:42px;border-radius:50%;border:0;background:rgba(77,37,53,.07);color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button><h1 style="margin:0;font:400 26px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Configurações</h1></div>
+<div style="position:absolute;inset:0;background:{{ th.screen }};overflow-y:auto;padding:54px 20px 40px;scrollbar-width:none">
+<div style="display:flex;align-items:center;gap:12px"><button onClick="{{ back }}" aria-label="Voltar" style="width:42px;height:42px;border-radius:50%;border:0;background:{{ th.tint }};color:{{ th.ink }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button><h1 style="margin:0;font:400 26px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Configurações</h1></div>
 <div style="display:flex;flex-direction:column;margin-top:18px">
-<button onClick="{{ tgNotif.on }}" style="display:flex;align-items:center;gap:14px;min-height:64px;border:0;border-bottom:1px solid rgba(77,37,53,.1);background:none;padding:0;text-align:left;cursor:pointer;color:#4d2535"><span style="display:flex">{{ ic.bell }}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:500 15px 'Glacial Indifference',sans-serif">Notificações de experiências</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">Novidades e lembretes de ingressos</span></span><span style="position:relative;width:46px;height:26px;border-radius:13px;background:{{ tgNotif.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:2px;left:{{ tgNotif.knob }};width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s"></span></span></button>
-<button onClick="{{ tgAlo.on }}" style="display:flex;align-items:center;gap:14px;min-height:64px;border:0;border-bottom:1px solid rgba(77,37,53,.1);background:none;padding:0;text-align:left;cursor:pointer;color:#4d2535"><span style="display:flex">{{ ic.phone }}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:500 15px 'Glacial Indifference',sans-serif">Alertas ALÔ, AFORA?</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:#6b5660">Aviso quando os convites da semana chegarem</span></span><span style="position:relative;width:46px;height:26px;border-radius:13px;background:{{ tgAlo.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:2px;left:{{ tgAlo.knob }};width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s"></span></span></button>
-<div style="display:flex;align-items:center;gap:14px;min-height:60px;border-bottom:1px solid rgba(77,37,53,.1);color:#4d2535"><span style="display:flex">{{ ic.pin }}</span><span style="flex:1;font:500 15px 'Glacial Indifference',sans-serif">Cidade</span><span style="font:500 13px 'Glacial Indifference',sans-serif;color:#6b5660">Brasília, DF</span></div>
-<div style="display:flex;align-items:center;gap:14px;min-height:60px;border-bottom:1px solid rgba(77,37,53,.1);color:#4d2535"><span style="display:flex">{{ ic.info }}</span><span style="flex:1;font:500 15px 'Glacial Indifference',sans-serif">Idioma</span><span style="font:500 13px 'Glacial Indifference',sans-serif;color:#6b5660">Português (Brasil)</span></div>
-<sc-if value="{{ logged }}" hint-placeholder-val="{{ false }}"><button onClick="{{ logout }}" style="display:flex;align-items:center;gap:14px;min-height:60px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:#8c2f4f"><span style="display:flex">{{ ic.logout }}</span><span style="font:600 15px 'Glacial Indifference',sans-serif">Sair da conta</span></button></sc-if>
+<button onClick="{{ tgNotif.on }}" style="display:flex;align-items:center;gap:14px;min-height:64px;border:0;border-bottom:1px solid {{ th.line }};background:none;padding:0;text-align:left;cursor:pointer;color:{{ th.ink }}"><span style="display:flex">{{ ic.bell }}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:500 15px 'Glacial Indifference',sans-serif">Notificações de experiências</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Novidades e lembretes de ingressos</span></span><span style="position:relative;width:46px;height:26px;border-radius:13px;background:{{ tgNotif.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:2px;left:{{ tgNotif.knob }};width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s"></span></span></button>
+<button onClick="{{ tgAlo.on }}" style="display:flex;align-items:center;gap:14px;min-height:64px;border:0;border-bottom:1px solid {{ th.line }};background:none;padding:0;text-align:left;cursor:pointer;color:{{ th.ink }}"><span style="display:flex">{{ ic.phone }}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font:500 15px 'Glacial Indifference',sans-serif">Alertas ALÔ, AFORA?</span><span style="font:400 12.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Aviso quando os convites da semana chegarem</span></span><span style="position:relative;width:46px;height:26px;border-radius:13px;background:{{ tgAlo.bg }};transition:background .2s;flex:none"><span style="position:absolute;top:2px;left:{{ tgAlo.knob }};width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s"></span></span></button>
+<div style="display:flex;align-items:center;gap:14px;min-height:60px;border-bottom:1px solid {{ th.line }};color:{{ th.ink }}"><span style="display:flex">{{ ic.pin }}</span><span style="flex:1;font:500 15px 'Glacial Indifference',sans-serif">Cidade</span><span style="font:500 13px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Brasília, DF</span></div>
+<div style="display:flex;align-items:center;gap:14px;min-height:60px;border-bottom:1px solid {{ th.line }};color:{{ th.ink }}"><span style="display:flex">{{ ic.info }}</span><span style="flex:1;font:500 15px 'Glacial Indifference',sans-serif">Idioma</span><span style="font:500 13px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">Português (Brasil)</span></div>
+<sc-if value="{{ logged }}" hint-placeholder-val="{{ false }}"><button onClick="{{ logout }}" style="display:flex;align-items:center;gap:14px;min-height:60px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:{{ th.accent }}"><span style="display:flex">{{ ic.logout }}</span><span style="font:600 15px 'Glacial Indifference',sans-serif">Sair da conta</span></button></sc-if>
 </div>
-<p style="margin:20px 0 0;font:400 11.5px 'Glacial Indifference',sans-serif;color:#6b5660">AFORA · protótipo de alta fidelidade · v1</p>
+<p style="margin:20px 0 0;font:400 11.5px 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">AFORA · protótipo de alta fidelidade · v1</p>
 </div>
 </sc-if>
 
 <sc-if value="{{ show.ajuda }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;inset:0;background:#eee0d1;overflow-y:auto;padding:54px 20px 40px;scrollbar-width:none">
-<div style="display:flex;align-items:center;gap:12px"><button onClick="{{ back }}" aria-label="Voltar" style="width:42px;height:42px;border-radius:50%;border:0;background:rgba(77,37,53,.07);color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button><h1 style="margin:0;font:400 26px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Ajuda e suporte</h1></div>
+<div style="position:absolute;inset:0;background:{{ th.screen }};overflow-y:auto;padding:54px 20px 40px;scrollbar-width:none">
+<div style="display:flex;align-items:center;gap:12px"><button onClick="{{ back }}" aria-label="Voltar" style="width:42px;height:42px;border-radius:50%;border:0;background:{{ th.tint }};color:{{ th.ink }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button><h1 style="margin:0;font:400 26px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Ajuda e suporte</h1></div>
 <div style="display:flex;flex-direction:column;margin-top:18px">
 <sc-for list="{{ faq }}" as="f" hint-placeholder-count="4">
-<div style="border-bottom:1px solid rgba(77,37,53,.1)"><button onClick="{{ f.on }}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:60px;border:0;background:none;padding:10px 0;text-align:left;cursor:pointer;color:#4d2535"><span style="flex:1;font:500 15px/1.35 'Glacial Indifference',sans-serif">{{ f.q }}</span><span style="display:flex;transform:{{ f.rot }};transition:transform .2s">{{ ic.downSm }}</span></button><sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 16px;font:400 14px/1.55 'Glacial Indifference',sans-serif;color:#6b5660">{{ f.a }}</p></sc-if></div>
+<div style="border-bottom:1px solid {{ th.line }}"><button onClick="{{ f.on }}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:60px;border:0;background:none;padding:10px 0;text-align:left;cursor:pointer;color:{{ th.ink }}"><span style="flex:1;font:500 15px/1.35 'Glacial Indifference',sans-serif">{{ f.q }}</span><span style="display:flex;transform:{{ f.rot }};transition:transform .2s">{{ ic.downSm }}</span></button><sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 16px;font:400 14px/1.55 'Glacial Indifference',sans-serif;color:{{ th.ink2 }}">{{ f.a }}</p></sc-if></div>
 </sc-for>
 </div>
-<button onClick="{{ support }}" style="margin-top:24px;width:100%;height:54px;border:0;border-radius:999px;background:#4d2535;color:#eee0d1;font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">Falar com a AFORA</button>
+<button onClick="{{ support }}" style="margin-top:24px;width:100%;height:54px;border:0;border-radius:999px;background:{{ th.btn }};color:{{ th.btnFg }};font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">Falar com a AFORA</button>
 </div>
 </sc-if>
 
 <sc-if value="{{ show.editar }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;inset:0;background:#eee0d1;overflow-y:auto;padding:54px 20px 40px;scrollbar-width:none;display:flex;flex-direction:column;gap:18px">
-<div style="display:flex;align-items:center;gap:12px"><button onClick="{{ back }}" aria-label="Voltar" style="width:42px;height:42px;border-radius:50%;border:0;background:rgba(77,37,53,.07);color:#4d2535;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button><h1 style="margin:0;font:400 26px 'TAN Aegean','Gilda Display',serif;color:#4d2535">Editar perfil</h1></div>
-<div style="display:flex;flex-direction:column;align-items:center;gap:10px"><img src="assets/avatar.jpg" alt="" style="width:92px;height:92px;border-radius:50%;object-fit:cover"><button onClick="{{ changePhoto }}" style="border:0;background:none;padding:4px;font:600 13px 'Glacial Indifference',sans-serif;color:#8c2f4f;cursor:pointer">Alterar foto</button></div>
-<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">Nome</span><input value="{{ ef.name.value }}" onChange="{{ ef.name.onChange }}" style="height:50px;border-radius:12px;border:1px solid {{ ef.name.bd }};background:#f7efe5;padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:#4d2535;outline:none"><sc-if value="{{ ef.name.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#8c2f4f">{{ ef.name.err }}</span></sc-if></label>
-<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">E-mail</span><input value="{{ ef.email.value }}" onChange="{{ ef.email.onChange }}" type="email" style="height:50px;border-radius:12px;border:1px solid {{ ef.email.bd }};background:#f7efe5;padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:#4d2535;outline:none"><sc-if value="{{ ef.email.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:#8c2f4f">{{ ef.email.err }}</span></sc-if></label>
-<div style="display:flex;flex-direction:column;gap:8px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">Onde você mora</span><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ bairros }}" as="b" hint-placeholder-count="4"><button onClick="{{ b.on }}" style="height:36px;padding:0 13px;border-radius:999px;border:1px solid {{ b.bd }};background:{{ b.bg }};color:{{ b.fg }};font:500 13px 'Glacial Indifference',sans-serif;cursor:pointer">{{ b.label }}</button></sc-for></div></div>
-<div style="display:flex;flex-direction:column;gap:8px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:#4d2535">Interesses</span><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ interests }}" as="b" hint-placeholder-count="4"><button onClick="{{ b.on }}" style="height:36px;padding:0 13px;border-radius:999px;border:1px solid {{ b.bd }};background:{{ b.bg }};color:{{ b.fg }};font:500 13px 'Glacial Indifference',sans-serif;cursor:pointer">{{ b.label }}</button></sc-for></div></div>
-<button onClick="{{ saveEdit }}" style="margin-top:8px;height:54px;border:0;border-radius:999px;background:#4d2535;color:#eee0d1;font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">Salvar alterações</button>
+<div style="position:absolute;inset:0;background:{{ th.screen }};overflow-y:auto;padding:54px 20px 40px;scrollbar-width:none;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;gap:12px"><button onClick="{{ back }}" aria-label="Voltar" style="width:42px;height:42px;border-radius:50%;border:0;background:{{ th.tint }};color:{{ th.ink }};display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.back }}</button><h1 style="margin:0;font:400 26px 'TAN Aegean','Gilda Display',serif;color:{{ th.ink }}">Editar perfil</h1></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px"><img src="assets/avatar-perfil.jpg" alt="" style="width:92px;height:92px;border-radius:50%;object-fit:cover"><button onClick="{{ changePhoto }}" style="border:0;background:none;padding:4px;font:600 13px 'Glacial Indifference',sans-serif;color:{{ th.accent }};cursor:pointer">Alterar foto</button></div>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">Nome</span><input value="{{ ef.name.value }}" onChange="{{ ef.name.onChange }}" style="height:50px;border-radius:12px;border:1px solid {{ ef.name.bd }};background:{{ th.inp }};padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }};outline:none"><sc-if value="{{ ef.name.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }}">{{ ef.name.err }}</span></sc-if></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">E-mail</span><input value="{{ ef.email.value }}" onChange="{{ ef.email.onChange }}" type="email" style="height:50px;border-radius:12px;border:1px solid {{ ef.email.bd }};background:{{ th.inp }};padding:0 14px;font:400 15px 'Glacial Indifference',sans-serif;color:{{ th.ink }};outline:none"><sc-if value="{{ ef.email.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font:500 12px 'Glacial Indifference',sans-serif;color:{{ th.accent }}">{{ ef.email.err }}</span></sc-if></label>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">Onde você mora</span><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ bairros }}" as="b" hint-placeholder-count="4"><button onClick="{{ b.on }}" style="height:36px;padding:0 13px;border-radius:999px;border:1px solid {{ b.bd }};background:{{ b.bg }};color:{{ b.fg }};font:500 13px 'Glacial Indifference',sans-serif;cursor:pointer">{{ b.label }}</button></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:600 12px 'Glacial Indifference',sans-serif;color:{{ th.ink }}">Interesses</span><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ interests }}" as="b" hint-placeholder-count="4"><button onClick="{{ b.on }}" style="height:36px;padding:0 13px;border-radius:999px;border:1px solid {{ b.bd }};background:{{ b.bg }};color:{{ b.fg }};font:500 13px 'Glacial Indifference',sans-serif;cursor:pointer">{{ b.label }}</button></sc-for></div></div>
+<button onClick="{{ saveEdit }}" style="margin-top:8px;height:54px;border:0;border-radius:999px;background:{{ th.btn }};color:{{ th.btnFg }};font:600 15px 'Glacial Indifference',sans-serif;cursor:pointer">Salvar alterações</button>
 </div>
 </sc-if>
 
@@ -1372,9 +1393,9 @@ class Component extends DCLogic {
       dateFull: `${e.dowL}, ${e.day} de dezembro de 2026`, timeRange: `${e.time} às ${e.end}`, dayNum: String(e.day).padStart(2, '0'), dow3: e.dow.toUpperCase(),
       catLabel: catL(e.cats[0]), catLabelUp: catL(e.cats[0]).toUpperCase(), catLabels: e.cats.map(k => ({ label: catL(k) })),
       partnerName: p.name, soldOut: left === 0, notSoldOut: left > 0, fewLeft: left > 0 && left <= 5,
-      vagasLabel: left === 0 ? 'Esgotado' : left <= 5 ? `Últimas ${left} vagas` : `${left} de ${e.cap} vagas disponíveis`, vagasColor: left <= 5 ? '#8c2f4f' : '#6b5660',
+      vagasLabel: left === 0 ? 'Esgotado' : left <= 5 ? `Últimas ${left} vagas` : `${left} de ${e.cap} vagas disponíveis`, vagasColor: left <= 5 ? this.T.accent : this.T.ink2,
       vagasPct: Math.round((e.cap - left) / e.cap * 100) + '%', distKm: d, distLabel: `≈ ${d.toFixed(1).replace('.', ',')} km`,
-      favIcon: fav ? ic.heartFill : ic.heart, favColor: fav ? '#8c2f4f' : '#4d2535', isFav: fav,
+      favIcon: fav ? ic.heartFill : ic.heart, favColor: fav ? '#8c2f4f' : '#4d2535', favColorT: fav ? (this.T.vip ? '#c0d58f' : '#8c2f4f') : this.T.ink, isFav: fav,
       open: () => this.openEvent(e.id), toggleFav: ev => { if (ev && ev.stopPropagation) ev.stopPropagation(); this.toggleFav(e.id); } };
   }
   pvm(id) {
@@ -1388,7 +1409,7 @@ class Component extends DCLogic {
       whoLabel: excl ? 'Exclusivo para assinantes' : 'Disponível para todos', whoBg: excl ? '#8c2f4f' : '#c0d58f', whoFg: excl ? '#eee0d1' : '#2d3a47',
       typeLabel: BTYPES[b.type], validLabel: 'Válido até ' + b.valid, condOpen: open, condRot: open ? 'rotate(180deg)' : 'none', condList: b.cond.map(t => ({ t })),
       toggleCond: () => this.setState({ openCond: open ? null : b.id }), redeemed: !!red, notRedeemed: !red, code: red || '',
-      btnLabel: locked ? 'Exclusivo para assinantes · Conhecer' : 'Resgatar benefício', btnBg: locked ? 'transparent' : '#4d2535', btnFg: locked ? '#8c2f4f' : '#eee0d1', btnBd: locked ? '#8c2f4f' : '#4d2535',
+      btnLabel: locked ? 'Exclusivo para assinantes · Conhecer' : 'Resgatar benefício', btnBg: locked ? 'transparent' : this.T.btn, btnFg: locked ? this.T.accent : this.T.btnFg, btnBd: locked ? this.T.accent : this.T.btn,
       onRedeem: () => this.redeem(b), copy: () => this.toast('Código copiado') };
   }
   tvm(t, evm) {
@@ -1400,14 +1421,59 @@ class Component extends DCLogic {
       open: () => this.openTicket(t.id), agendaLabel: s.agenda[t.id] ? 'Na agenda' : 'Adicionar à agenda', addAgenda: () => this.addAgenda(t.id),
       confirmPix: () => { this.setState(st2 => ({ tickets: st2.tickets.map(x => x.id === t.id ? { ...x, status: 'confirmado' } : x) })); this.toast('Pagamento confirmado. QR Code liberado.'); } };
   }
+  theme() {
+    return this.state.subscribed
+      ? { vip: true, bg: '#1a1216', screen: 'transparent', surf: '#271a20', inp: '#2c1e25', ink: '#eee0d1', ink2: '#bba9b0', ink3: '#9d8b92', accent: '#c0d58f', line: 'rgba(238,224,209,.1)', line2: 'rgba(238,224,209,.26)', tint: 'rgba(238,224,209,.08)', tint2: 'rgba(238,224,209,.16)', bar: 'rgba(26,18,22,.94)', btn: '#c0d58f', btnFg: '#1a1216', logo: 'assets/logo-light.png', info: 'rgba(169,183,198,.14)', infoFg: '#c9d2dc', green: 'rgba(192,213,143,.14)', greenFg: '#c0d58f', pill: 'rgba(192,213,143,.22)', ring: '#c0d58f', discount: '#c0d58f' }
+      : { vip: false, bg: '#eee0d1', screen: '#eee0d1', surf: '#f6ede3', inp: '#f7efe5', ink: '#4d2535', ink2: '#6b5660', ink3: '#7a666e', accent: '#8c2f4f', line: 'rgba(77,37,53,.12)', line2: 'rgba(77,37,53,.28)', tint: 'rgba(77,37,53,.07)', tint2: 'rgba(77,37,53,.14)', bar: 'rgba(238,224,209,.95)', btn: '#4d2535', btnFg: '#eee0d1', logo: 'assets/logo-vinho.png', info: 'rgba(169,183,198,.35)', infoFg: '#2d3a47', green: 'rgba(192,213,143,.35)', greenFg: '#2d3a47', pill: 'rgba(192,213,143,.65)', ring: 'rgba(77,37,53,.2)', discount: '#4a6420' };
+  }
+  starEl(key, size, color, style) {
+    const h = React.createElement;
+    return h('svg', { key, width: size, height: size, viewBox: '0 0 24 24', style: { position: 'absolute', display: 'block', ...style } },
+      h('path', { d: 'M12 2.5c.5 5 4.5 9 9.5 9.5-5 .5-9 4.5-9.5 9.5-.5-5-4.5-9-9.5-9.5 5-.5 9-4.5 9.5-9.5z', fill: color }));
+  }
+  normalShine() {
+    if (this._nshine) return this._nshine;
+    const h = React.createElement;
+    const S = [[34, 140, 14, '#8c2f4f', 0], [330, 96, 11, '#8c2f4f', 1.6], [300, 410, 18, '#9fb86a', 3.1], [48, 520, 12, '#9fb86a', 2.2], [210, 300, 8, '#8c2f4f', 4.2], [342, 690, 13, '#8c2f4f', .8], [120, 760, 10, '#9fb86a', 3.7], [250, 180, 7, '#9fb86a', 5.1], [90, 330, 7, '#8c2f4f', 2.8], [180, 600, 9, '#8c2f4f', 4.8]];
+    const blob = (key, l, t, s, col, dur, del) => h('div', { key, style: { position: 'absolute', left: l, top: t, width: s, height: s, borderRadius: '50%', background: `radial-gradient(circle, ${col}, transparent 68%)`, filter: 'blur(6px)', animation: `affloat ${dur}s ease-in-out ${del}s infinite` } });
+    return (this._nshine = h('div', { style: { position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 0 } },
+      blob('g1', -90, -60, 340, 'rgba(192,213,143,.34)', 16, 0),
+      blob('g2', 200, 330, 300, 'rgba(140,47,79,.10)', 19, -6),
+      blob('g3', -60, 610, 280, 'rgba(192,213,143,.26)', 22, -11),
+      h('div', { key: 'sw', style: { position: 'absolute', top: '-20%', bottom: '-20%', left: 0, width: '38%', background: 'linear-gradient(90deg, transparent, rgba(255,252,246,.0) 20%, rgba(255,252,246,.55) 50%, rgba(255,252,246,0) 80%, transparent)', mixBlendMode: 'soft-light', animation: 'afsoft 9s cubic-bezier(.45,.05,.35,1) 1s infinite' } }),
+      ...S.map(([l, t, s, c, d], i) => h('div', { key: 'w' + i, style: { position: 'absolute', left: l, top: t, width: s, height: s, animation: `afdrift ${6 + (i % 3) * 2}s ease-in-out ${-i}s infinite` } },
+        this.starEl('n' + i, s, c, { left: 0, top: 0, opacity: 0, filter: `drop-shadow(0 0 ${s / 3}px ${c}66)`, animation: `afstar ${5 + (i % 3)}s ease-in-out ${d}s infinite` })))));
+  }
+  purchaseFx() {
+    if (this._pfx) return this._pfx;
+    const h = React.createElement; const cols = ['#c0d58f', '#eee0d1', '#8c2f4f', '#a9b7c6'];
+    const burst = [...Array(14)].map((_, i) => { const a = (i / 14) * Math.PI * 2, r = 110 + (i % 3) * 40;
+      return this.starEl('b' + i, 10 + (i % 3) * 5, cols[i % 2], { left: 'calc(50% - 8px)', top: 70, '--dx': Math.cos(a) * r + 'px', '--dy': Math.sin(a) * r + 'px', '--r': (i % 2 ? 180 : -180) + 'deg', opacity: 0, animation: `afburst 1.4s cubic-bezier(.15,.7,.3,1) ${.1 + (i % 4) * .04}s both` }); });
+    const fall = [...Array(26)].map((_, i) => h('span', { key: 'f' + i, style: { position: 'absolute', top: -20, left: ((i * 37) % 100) + '%', width: i % 3 ? 6 : 8, height: i % 3 ? 10 : 8, borderRadius: i % 3 ? 2 : '50%', background: cols[i % 4], '--r': (i % 2 ? 540 : -480) + 'deg', opacity: 0, animation: `affall ${2.4 + (i % 5) * .35}s cubic-bezier(.3,.2,.6,1) ${.3 + (i % 7) * .18}s both` } }));
+    const twinkle = [[30, 180], [340, 230], [60, 420], [320, 470], [190, 40]].map(([l, t], i) => this.starEl('t' + i, 12, '#c0d58f', { left: l, top: t, opacity: 0, animation: `afstar 3.2s ease-in-out ${1.6 + i * .5}s infinite` }));
+    return (this._pfx = h('div', { style: { position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 3, overflow: 'hidden' } }, ...burst, ...fall, ...twinkle));
+  }
+  shine() {
+    if (this._shine) return this._shine;
+    const h = React.createElement;
+    const dots = [[38, 120, 0], [312, 88, 1.1], [210, 210, 2.3], [70, 330, .6], [340, 300, 1.8], [150, 450, 2.9], [290, 520, .3], [52, 600, 1.4], [230, 660, 2.1], [345, 720, .9], [120, 760, 2.6], [260, 400, 1.6]];
+    return (this._shine = h('div', { style: { position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 0,
+      background: 'radial-gradient(110% 55% at 15% -5%, rgba(140,47,79,.42), transparent 62%), radial-gradient(80% 45% at 105% 105%, rgba(192,213,143,.13), transparent 60%), linear-gradient(180deg,#1e141a,#140e11)' } },
+      h('div', { key: 'g', style: { position: 'absolute', left: '40%', top: '28%', width: 320, height: 320, borderRadius: '50%', background: 'radial-gradient(circle, rgba(238,224,209,.07), transparent 65%)', animation: 'afglow 9s ease-in-out infinite' } }),
+      h('div', { key: 's1', style: { position: 'absolute', top: '-25%', bottom: '-25%', left: 0, width: '45%', background: 'linear-gradient(90deg, transparent 0%, rgba(238,224,209,.05) 35%, rgba(255,250,240,.16) 50%, rgba(238,224,209,.05) 65%, transparent 100%)', animation: 'afsweep 7s cubic-bezier(.45,.05,.35,1) infinite' } }),
+      h('div', { key: 's2', style: { position: 'absolute', top: '-25%', bottom: '-25%', left: 0, width: '18%', background: 'linear-gradient(90deg, transparent, rgba(192,213,143,.10), transparent)', animation: 'afsweep 7s cubic-bezier(.45,.05,.35,1) 1.2s infinite' } }),
+      ...dots.map(([x, y, d], i) => h('span', { key: 'd' + i, style: { position: 'absolute', left: x, top: y, width: i % 3 ? 2 : 3, height: i % 3 ? 2 : 3, borderRadius: '50%', background: i % 4 ? '#fff6ea' : '#c0d58f', boxShadow: '0 0 8px 2px rgba(255,246,234,.55)', animation: `aftwinkle ${2.6 + (i % 3) * .7}s ease-in-out ${d}s infinite` } }))
+    ));
+  }
   renderVals() {
-    const s = this.state; if (!this.ic) this.ic = this.makeIcons(); const ic = this.ic;
+    const s = this.state; const T = this.T = this.theme(); if (!this.ic) this.ic = this.makeIcons(); const ic = this.ic;
     const price = this.props.subscriptionPrice ?? '79,90';
     const top = s.stack[s.stack.length - 1]; const tt = top ? top.type : null; const app = s.phase === 'app'; const user = s.user; const logged = !!user;
     const show = { splash: s.phase === 'splash', onboarding: s.phase === 'onboarding', home: app && !tt && s.tab === 'inicio', explore: app && !tt && s.tab === 'explorar',
       tickets: app && !tt && s.tab === 'ingressos', benefits: app && !tt && s.tab === 'beneficios', profile: app && !tt && s.tab === 'perfil', tabbar: app && !tt };
     ['event', 'checkout', 'ticket', 'assinatura', 'subflow', 'parceiro', 'mapa', 'alo', 'auth', 'favoritos', 'historico', 'config', 'ajuda', 'editar'].forEach(k => show[k] = app && tt === k);
-    const dark = show.splash || ['event', 'ticket', 'assinatura', 'alo'].includes(tt) || (tt === 'checkout' && s.co && s.co.status === 'done') || (tt === 'subflow' && s.sf && s.sf.step === 'success');
+    const themed = show.home || show.explore || show.tickets || show.benefits || show.profile || ['parceiro', 'favoritos', 'historico', 'config', 'ajuda', 'editar'].includes(tt) || (tt === 'checkout' && s.co && s.co.status !== 'done');
+    const dark = (s.subscribed && themed) || show.splash || ['event', 'ticket', 'assinatura', 'alo'].includes(tt) || (tt === 'checkout' && s.co && s.co.status === 'done') || (tt === 'subflow' && s.sf && s.sf.step === 'success');
     const evs = EVENTS.map(e => this.ev(e)); const evm = id => evs.find(e => e.id === id);
     const back = () => this.pop();
     // onboarding
@@ -1445,7 +1511,7 @@ class Component extends DCLogic {
       ev = { ...e, partner: p, mapLeft: (175 - e.x) + 'px', mapTop: (85 - e.y) + 'px', hasPerk: !!e.perk, perkTitle: s.subscribed ? 'Seu benefício de assinante' : 'Vantagem para assinantes AFORA',
         perkNote: s.subscribed ? 'Aplicado automaticamente na compra.' : 'É um bônus opcional. A compra avulsa continua disponível para todos.', showSubLink: !s.subscribed,
         incl: e.incl.map(t => ({ t })), cond: e.cond.map(t => ({ t })),
-        ctaLabel: e.soldOut ? (wl ? 'Na lista de espera' : 'Avise-me se abrir vaga') : 'Garantir ingresso', ctaBg: e.soldOut ? (wl ? '#c0d58f' : '#8c2f4f') : '#4d2535', ctaFg: e.soldOut && wl ? '#2d3a47' : '#eee0d1',
+        ctaLabel: e.soldOut ? (wl ? 'Na lista de espera' : 'Avise-me se abrir vaga') : 'Garantir ingresso', ctaBg: e.soldOut ? (wl ? '#c0d58f' : '#8c2f4f') : T.btn, ctaFg: e.soldOut ? (wl ? '#2d3a47' : '#eee0d1') : T.btnFg,
         cta: () => { if (!e.soldOut) return this.startCheckout(e.id); this.setState(st => ({ waitlist: { ...st.waitlist, [e.id]: !wl } })); this.toast(wl ? 'Você saiu da lista de espera' : 'Avisaremos se abrir uma vaga (demonstrativo)'); },
         share: () => this.toast('Link da experiência copiado (demonstrativo)'), openMap: () => this.openMap({ sel: 'ev-' + e.id }) };
     }
@@ -1460,7 +1526,7 @@ class Component extends DCLogic {
         cardNum: this.fld(c.cardNum, err.cardNum, set('cardNum', mCard)), cardExp: this.fld(c.cardExp, err.cardExp, set('cardExp', mExp)), cardCvv: this.fld(c.cardCvv, err.cardCvv, set('cardCvv', v => v.replace(/\D/g, '').slice(0, 3))), cardName: this.fld(c.cardName, err.cardName, set('cardName')) };
       const form = c.status === 'form';
       const tk = c.ticketId ? s.tickets.find(t => t.id === c.ticketId) : null;
-      co = { ev: e, step: c.step, steps: [1, 2, 3, 4].map(i => ({ bg: i <= c.step ? '#4d2535' : 'rgba(77,37,53,.15)' })), stepLabel: `Etapa ${c.step} de 4 · ${['Quantidade', 'Identificação', 'Seus dados', 'Pagamento'][c.step - 1]}`,
+      co = { ev: e, step: c.step, steps: [1, 2, 3, 4].map(i => ({ bg: i <= c.step ? this.T.btn : this.T.tint2 })), stepLabel: `Etapa ${c.step} de 4 · ${['Quantidade', 'Identificação', 'Seus dados', 'Pagamento'][c.step - 1]}`,
         isForm: form, is1: form && c.step === 1, is2: form && c.step === 2, is3: form && c.step === 3, is4: form && c.step === 4,
         isLoading: c.status === 'loading' || c.status === 'authLoading', loadingTitle: c.status === 'authLoading' ? 'Entrando na sua conta…' : 'Processando pagamento…', loadingSub: c.status === 'authLoading' ? 'Autenticação demonstrativa.' : 'Simulação. Nenhum valor real é cobrado.',
         isError: c.status === 'error', isSuccess: c.status === 'success', isDone: c.status === 'done', notDone: c.status !== 'done',
@@ -1468,13 +1534,13 @@ class Component extends DCLogic {
         decOp: c.qty > 1 ? 1 : 0.35, incOp: c.qty < max ? 1 : 0.35, dec: () => c.qty > 1 && this.setCo({ qty: c.qty - 1 }), inc: () => c.qty < max && this.setCo({ qty: c.qty + 1 }),
         vagasNote: `Até ${max} ${max > 1 ? 'ingressos' : 'ingresso'} por pedido · ${e.left} vagas restantes`, showSubHint: !s.subscribed && !!e.disc,
         logged, notLogged: !logged, userName: user ? user.name : '', userEmail: user ? user.email : '', isSignup: c.am === 'signup',
-        amLogin: { bg: c.am === 'login' ? '#4d2535' : 'transparent', fg: c.am === 'login' ? '#eee0d1' : '#4d2535', on: () => this.setCo({ am: 'login', err: {} }) },
-        amSignup: { bg: c.am === 'signup' ? '#4d2535' : 'transparent', fg: c.am === 'signup' ? '#eee0d1' : '#4d2535', on: () => this.setCo({ am: 'signup', err: {} }) },
+        amLogin: { bg: c.am === 'login' ? this.T.btn : 'transparent', fg: c.am === 'login' ? this.T.btnFg : this.T.ink, on: () => this.setCo({ am: 'login', err: {} }) },
+        amSignup: { bg: c.am === 'signup' ? this.T.btn : 'transparent', fg: c.am === 'signup' ? this.T.btnFg : this.T.ink, on: () => this.setCo({ am: 'signup', err: {} }) },
         switchUser: () => { this.setState(st => ({ user: null, subscribed: false, tickets: st.tickets.filter(t => !t.id.startsWith('t-')) })); },
         participants: [...Array(Math.max(0, c.qty - 1))].map((_, i) => ({ label: `Participante ${i + 2}`, ...this.fld(c.names[i] || '', err['n' + i], ev2 => { const v = ev2.target.value; this.setState(st => { const names = [...st.co.names]; names[i] = v; return { co: { ...st.co, names, err: { ...st.co.err, ['n' + i]: '' } } }; }); }) })),
         hasParticipants: c.qty > 1,
-        payOpts: [['pix', 'Pix', 'Aprovação imediata', ic.pix], ['card', 'Cartão de crédito', 'Em até 1× sem juros', ic.card]].map(([k, l, sub2, icon]) => ({ label: l, sub: sub2, icon, bd: c.pay === k ? '#4d2535' : 'rgba(77,37,53,.16)', dot: c.pay === k ? '#4d2535' : 'transparent', on: () => this.setCo({ pay: k, err: {} }) })),
-        isCard: c.pay === 'card', isPix: c.pay === 'pix', failBg: c.fail ? '#8c2f4f' : 'transparent', failBd: c.fail ? '#8c2f4f' : 'rgba(77,37,53,.35)', failOn: c.fail,
+        payOpts: [['pix', 'Pix', 'Aprovação imediata', ic.pix], ['card', 'Cartão de crédito', 'Em até 1× sem juros', ic.card]].map(([k, l, sub2, icon]) => ({ label: l, sub: sub2, icon, bd: c.pay === k ? this.T.ink : this.T.line2, dot: c.pay === k ? this.T.btn : 'transparent', on: () => this.setCo({ pay: k, err: {} }) })),
+        isCard: c.pay === 'card', isPix: c.pay === 'pix', failBg: c.fail ? '#8c2f4f' : 'transparent', failBd: c.fail ? '#8c2f4f' : T.line2, failOn: c.fail,
         toggleFail: () => this.setCo({ fail: !c.fail }),
         fillTest: () => this.setCo({ cardNum: '4242 4242 4242 4242', cardExp: '12/29', cardCvv: '123', cardName: (c.fullName || 'Marina Alves').toUpperCase(), err: {} }),
         fillData: () => this.setCo({ cpf: '123.456.789-09', phone: '(61) 99999-0000', names: c.names.map((n, i) => n || ['Júlia Rocha', 'Pedro Lima', 'Ana Souza'][i]).concat([...Array(Math.max(0, c.qty - 1 - c.names.length))].map((_, i) => ['Júlia Rocha', 'Pedro Lima', 'Ana Souza'][c.names.length + i])), err: {} }),
@@ -1487,7 +1553,7 @@ class Component extends DCLogic {
     // tickets
     const myT = logged ? s.tickets : [];
     const upcoming = myT.filter(t => !t.past).map(t => this.tvm(t, evm)); const past = myT.filter(t => t.past).map(t => this.tvm(t, evm));
-    const tabSeg = (k, l) => ({ label: l, bg: s.tTab === k ? '#4d2535' : 'transparent', fg: s.tTab === k ? '#eee0d1' : '#4d2535', on: () => this.setState({ tTab: k }) });
+    const tabSeg = (k, l) => ({ label: l, bg: s.tTab === k ? this.T.btn : 'transparent', fg: s.tTab === k ? this.T.btnFg : this.T.ink, on: () => this.setState({ tTab: k }) });
     let tk = null;
     if (show.ticket) {
       const t = s.tickets.find(x => x.id === top.id); const v = this.tvm(t, evm); const i = Math.min(s.tkIdx, t.qty - 1);
@@ -1497,7 +1563,7 @@ class Component extends DCLogic {
     }
     // benefits
     const blist = BENEFITS.filter(b => (s.bWho === 'all' || b.who === s.bWho) && (s.bType === 'all' || b.type === s.bType)).map(b => this.bvm(b));
-    const seg = (key, k, l) => ({ label: l, bg: s[key] === k ? '#4d2535' : 'transparent', fg: s[key] === k ? '#eee0d1' : '#4d2535', bd: s[key] === k ? '#4d2535' : 'rgba(77,37,53,.25)', on: () => this.setState({ [key]: k }) });
+    const seg = (key, k, l) => ({ label: l, bg: s[key] === k ? this.T.btn : 'transparent', fg: s[key] === k ? this.T.btnFg : this.T.ink, bd: s[key] === k ? this.T.btn : this.T.line2, on: () => this.setState({ [key]: k }) });
     let rs = null;
     if (s.rs) { const b = this.bvm(BENEFITS.find(x => x.id === s.rs.id)); rs = { ...b, isConfirm: s.rs.status === 'confirm', isLoading: s.rs.status === 'loading', isDone: s.rs.status === 'done', confirm: () => this.rsConfirm(), close: () => this.setState({ rs: null }) }; }
     // partner
@@ -1537,7 +1603,7 @@ class Component extends DCLogic {
       { icon: ic.gear, label: 'Configurações', meta: '', onClick: () => this.push('config') },
       { icon: ic.help, label: 'Ajuda e suporte', meta: '', onClick: () => this.push('ajuda') }
     ];
-    const tg = on => ({ bg: on ? '#4d2535' : 'rgba(77,37,53,.2)', knob: on ? '22px' : '2px' });
+    const tg = on => ({ bg: on ? this.T.btn : this.T.tint2, knob: on ? '22px' : '2px' });
     const ed = s.ed || {};
     const edSet = k => e2 => { const v = e2.target.value; this.setState(st => ({ ed: { ...st.ed, [k]: v, err: { ...(st.ed.err || {}), [k]: '' } } })); };
     const auth = s.auth || { err: {} };
@@ -1545,15 +1611,15 @@ class Component extends DCLogic {
     const sf = s.sf || {};
     const tabsDef = [['inicio', 'Início', ic.home], ['explorar', 'Explorar', ic.explore], ['ingressos', 'Ingressos', ic.ticket], ['beneficios', 'Benefícios', ic.gift], ['perfil', 'Perfil', ic.user]];
     return {
-      ic, show, statusColor: dark ? '#eee0d1' : '#4d2535', back, price, logged, notLogged: !logged, subscribed: s.subscribed, notSubscribed: !s.subscribed,
+      ic, show, th: T, vipShine: this.shine(), normalShine: this.normalShine(), isNormal: !T.vip, purchaseFx: this.purchaseFx(), statusColor: dark ? '#eee0d1' : '#4d2535', back, price, logged, notLogged: !logged, subscribed: s.subscribed, notSubscribed: !s.subscribed,
       user: user ? { ...user, first, initials: user.name.split(' ').map(x => x[0]).slice(0, 2).join('') } : { name: '', email: '', first: '' },
       toast: s.toast, hasToast: !!s.toast, toastBottom: show.tabbar ? '100px' : '40px',
       splash: { opacity: s.splashIn ? 1 : 0, shift: s.splashIn ? 'translateY(0)' : 'translateY(14px)', imgOpacity: s.splashIn ? 0.9 : 0, imgScale: s.splashIn ? 'scale(1)' : 'scale(1.08)' },
       skipSplash: () => this.setState({ phase: 'onboarding' }),
-      ob, obDots: [0, 1, 2].map(i => ({ w: i === s.ob ? '22px' : '6px', bg: i === s.ob ? '#4d2535' : 'rgba(77,37,53,.25)' })),
+      ob, obDots: [0, 1, 2].map(i => ({ w: i === s.ob ? '22px' : '6px', bg: i === s.ob ? this.T.btn : this.T.line2 })),
       obNext: () => this.setState({ ob: s.ob + 1 }), goExplore: () => this.setState({ phase: 'app', tab: 'inicio', stack: [] }),
       obSignup: () => this.openAuth('signup'), obLogin: () => this.openAuth('login'),
-      tabItems: tabsDef.map(([k, l, icon]) => ({ label: l, icon, color: s.tab === k ? '#4d2535' : '#7a666e', weight: s.tab === k ? 700 : 500, dot: s.tab === k ? 1 : 0, onClick: () => this.goTab(k) })),
+      tabItems: tabsDef.map(([k, l, icon]) => ({ label: l, icon, color: s.tab === k ? T.ink : T.ink3, weight: s.tab === k ? 700 : 500, pill: s.tab === k ? T.pill : 'transparent', onClick: () => this.goTab(k) })),
       // home
       greeting: logged ? `${greet}, ${first}.` : 'O que vamos viver esta semana?', todayLabel: 'DOMINGO, 29 DE NOVEMBRO',
       hero: evm('e2'), discover: ['e1', 'e3', 'e7', 'e8', 'e4'].map(evm), happening: byDate.slice(0, 5),
@@ -1566,13 +1632,13 @@ class Component extends DCLogic {
       openAlo: () => this.push('alo'), openMapHome: () => this.openMap(), openSub: () => this.push('assinatura'), login: () => this.openAuth('login'), signup: () => this.openAuth('signup'),
       // explore
       q: s.q, hasQ: !!s.q, onQ: e2 => this.setState({ q: e2.target.value }), clearQ: () => this.setState({ q: '' }), searchRef: this.searchRef,
-      catChips: CATS.map(c => ({ label: c.l, bg: s.cat === c.k ? '#4d2535' : 'transparent', fg: s.cat === c.k ? '#eee0d1' : '#4d2535', bd: s.cat === c.k ? '#4d2535' : 'rgba(77,37,53,.25)', on: () => this.setState({ cat: c.k }) })),
+      catChips: CATS.map(c => ({ label: c.l, bg: s.cat === c.k ? this.T.btn : 'transparent', fg: s.cat === c.k ? this.T.btnFg : this.T.ink, bd: s.cat === c.k ? this.T.btn : this.T.line2, on: () => this.setState({ cat: c.k }) })),
       showCatGrid, catGrid: CATS.slice(1).map(c => { const n = EVENTS.filter(e => e.cats.includes(c.k)).length; return { label: c.l, img: IMG(c.img), count: `${n} ${n === 1 ? 'experiência' : 'experiências'}`, on: () => this.setState({ cat: c.k }) }; }),
       results, noResults: results.length === 0, hasResults: results.length > 0,
       resultTitle: showCatGrid ? 'Todas as experiências' : `${results.length} ${results.length === 1 ? 'experiência encontrada' : 'experiências encontradas'}`,
       activeFilters, hasActiveFilters: activeFilters.length > 0, filterCount: activeFilters.length, hasFilterCount: activeFilters.length > 0,
       clearFilters, surprise, filterSheet: s.filterSheet, openFilters: () => this.setState({ filterSheet: true }), closeFilters: () => this.setState({ filterSheet: false }),
-      filterGroups: FG.map(g => ({ title: g.title, opts: g.opts.map(([k, l]) => ({ label: l, bg: s[g.key] === k ? '#4d2535' : 'transparent', fg: s[g.key] === k ? '#eee0d1' : '#4d2535', bd: s[g.key] === k ? '#4d2535' : 'rgba(77,37,53,.25)', on: () => this.setState({ [g.key]: k }) })) })),
+      filterGroups: FG.map(g => ({ title: g.title, opts: g.opts.map(([k, l]) => ({ label: l, bg: s[g.key] === k ? this.T.btn : 'transparent', fg: s[g.key] === k ? this.T.btnFg : this.T.ink, bd: s[g.key] === k ? this.T.btn : this.T.line2, on: () => this.setState({ [g.key]: k }) })) })),
       filterApply: `Ver ${results.length} ${results.length === 1 ? 'experiência' : 'experiências'}`, resetFilters: () => this.setState({ fDate: 'all', fRegion: 'all', fPrice: 'all' }),
       ev, co, cf,
       // tickets
@@ -1585,8 +1651,8 @@ class Component extends DCLogic {
       doCancel: () => { this.setState({ subscribed: false, confirmCancel: false }); this.toast('Assinatura cancelada (demonstrativo)'); },
       continueFree: () => this.setState({ tab: 'explorar', stack: [] }),
       sf: { isConfirm: sf.step === 'confirm', isLoading: sf.step === 'loading', isSuccess: sf.step === 'success', err: sf.err || '', hasErr: !!sf.err,
-        termsBg: sf.terms ? '#4d2535' : 'transparent', termsBd: sf.terms ? '#4d2535' : 'rgba(77,37,53,.4)', termsOn: !!sf.terms, toggleTerms: () => this.setState(st => ({ sf: { ...st.sf, terms: !st.sf.terms, err: '' } })),
-        payOpts: [['card', 'Cartão de crédito', '•••• 4242 · demonstrativo', ic.card], ['pix', 'Pix Automático', 'Débito mensal recorrente', ic.pix]].map(([k, l, d, icon]) => ({ label: l, sub: d, icon, bd: sf.pay === k ? '#4d2535' : 'rgba(77,37,53,.16)', dot: sf.pay === k ? '#4d2535' : 'transparent', on: () => this.setState(st => ({ sf: { ...st.sf, pay: k } })) })),
+        termsBg: sf.terms ? this.T.btn : 'transparent', termsBd: sf.terms ? '#4d2535' : 'rgba(77,37,53,.4)', termsOn: !!sf.terms, toggleTerms: () => this.setState(st => ({ sf: { ...st.sf, terms: !st.sf.terms, err: '' } })),
+        payOpts: [['card', 'Cartão de crédito', '•••• 4242 · demonstrativo', ic.card], ['pix', 'Pix Automático', 'Débito mensal recorrente', ic.pix]].map(([k, l, d, icon]) => ({ label: l, sub: d, icon, bd: sf.pay === k ? this.T.ink : this.T.line2, dot: sf.pay === k ? this.T.btn : 'transparent', on: () => this.setState(st => ({ sf: { ...st.sf, pay: k } })) })),
         confirm: () => this.sfConfirm(), toBenefits: () => this.goTab('beneficios'), toHome: () => this.goTab('inicio') },
       // benefits
       bWhoSegs: [seg('bWho', 'all', 'Todos'), seg('bWho', 'todos', 'Para todos'), seg('bWho', 'assinantes', 'Assinantes')],
@@ -1607,8 +1673,8 @@ class Component extends DCLogic {
       logout: () => this.logout(), subLabel: s.subscribed ? 'Assinatura AFORA ativa' : 'Você não possui assinatura',
       openEdit: () => { this.setState(st => ({ ed: { name: st.user.name, email: st.user.email, bairro: st.user.bairro, interests: st.user.interests, err: {} }, stack: [...st.stack, { type: 'editar' }] })); },
       ef: { name: this.fld(ed.name || '', (ed.err || {}).name, edSet('name')), email: this.fld(ed.email || '', (ed.err || {}).email, edSet('email')) },
-      bairros: ['Asa Sul', 'Asa Norte', 'Lago Sul', 'Lago Norte', 'Sudoeste', 'Noroeste', 'Outra região'].map(b => ({ label: b, bg: ed.bairro === b ? '#4d2535' : 'transparent', fg: ed.bairro === b ? '#eee0d1' : '#4d2535', bd: ed.bairro === b ? '#4d2535' : 'rgba(77,37,53,.25)', on: () => this.setState(st => ({ ed: { ...st.ed, bairro: b } })) })),
-      interests: CATS.slice(1).map(c => { const on = (ed.interests || []).includes(c.k); return { label: c.l, bg: on ? '#8c2f4f' : 'transparent', fg: on ? '#eee0d1' : '#4d2535', bd: on ? '#8c2f4f' : 'rgba(77,37,53,.25)', on: () => this.setState(st => ({ ed: { ...st.ed, interests: on ? st.ed.interests.filter(x => x !== c.k) : [...st.ed.interests, c.k] } })) }; }),
+      bairros: ['Asa Sul', 'Asa Norte', 'Lago Sul', 'Lago Norte', 'Sudoeste', 'Noroeste', 'Outra região'].map(b => ({ label: b, bg: ed.bairro === b ? this.T.btn : 'transparent', fg: ed.bairro === b ? this.T.btnFg : this.T.ink, bd: ed.bairro === b ? this.T.btn : this.T.line2, on: () => this.setState(st => ({ ed: { ...st.ed, bairro: b } })) })),
+      interests: CATS.slice(1).map(c => { const on = (ed.interests || []).includes(c.k); return { label: c.l, bg: on ? '#8c2f4f' : 'transparent', fg: on ? '#eee0d1' : this.T.ink, bd: on ? '#8c2f4f' : 'rgba(77,37,53,.25)', on: () => this.setState(st => ({ ed: { ...st.ed, interests: on ? st.ed.interests.filter(x => x !== c.k) : [...st.ed.interests, c.k] } })) }; }),
       saveEdit: () => { const e2 = this.state.ed, err = {}; if (e2.name.trim().length < 3) err.name = 'Informe seu nome'; if (!/^\S+@\S+\.\S+$/.test(e2.email)) err.email = 'Informe um e-mail válido'; if (Object.keys(err).length) return this.setState({ ed: { ...e2, err } }); this.setState(st => ({ user: { ...st.user, name: e2.name.trim(), email: e2.email, bairro: e2.bairro, interests: e2.interests }, stack: st.stack.slice(0, -1) })); this.toast('Perfil atualizado'); },
       changePhoto: () => this.toast('Upload de foto demonstrativo, sem integração'),
       favList: evs.filter(e => e.isFav), noFavs: !evs.some(e => e.isFav),
@@ -1618,8 +1684,8 @@ class Component extends DCLogic {
       // auth
       au: { title: auth.mode === 'signup' ? 'Crie sua conta' : 'Que bom te ver por aqui', sub: auth.mode === 'signup' ? 'Leva menos de um minuto. Você não precisa assinar nada para usar a AFORA.' : 'Entre para ver seus ingressos, favoritos e benefícios.',
         isSignup: auth.mode === 'signup', loading: !!auth.loading, notLoading: !auth.loading, btn: auth.mode === 'signup' ? 'Criar conta' : 'Entrar',
-        segLogin: { bg: auth.mode !== 'signup' ? '#4d2535' : 'transparent', fg: auth.mode !== 'signup' ? '#eee0d1' : '#4d2535', on: () => this.setState(st => ({ auth: { ...st.auth, mode: 'login', err: {} } })) },
-        segSignup: { bg: auth.mode === 'signup' ? '#4d2535' : 'transparent', fg: auth.mode === 'signup' ? '#eee0d1' : '#4d2535', on: () => this.setState(st => ({ auth: { ...st.auth, mode: 'signup', err: {} } })) },
+        segLogin: { bg: auth.mode !== 'signup' ? this.T.btn : 'transparent', fg: auth.mode !== 'signup' ? this.T.btnFg : this.T.ink, on: () => this.setState(st => ({ auth: { ...st.auth, mode: 'login', err: {} } })) },
+        segSignup: { bg: auth.mode === 'signup' ? this.T.btn : 'transparent', fg: auth.mode === 'signup' ? this.T.btnFg : this.T.ink, on: () => this.setState(st => ({ auth: { ...st.auth, mode: 'signup', err: {} } })) },
         submit: () => this.authSubmit() },
       af: { name: this.fld(auth.name || '', auth.err.name, auSet('name')), email: this.fld(auth.email || '', auth.err.email, auSet('email')), pass: this.fld(auth.pass || '', auth.err.pass, auSet('pass')) },
       journeys: [

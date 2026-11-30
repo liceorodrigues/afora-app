@@ -54,10 +54,11 @@ export default class App extends React.Component {
   }
   // Status-bar tint follows the screen (light text on wine screens, dark on cream ones).
   syncChrome() {
-    const dark = this._dark ? '#4d2535' : '#eee0d1';
-    if (this._themeColor !== dark) {
-      this._themeColor = dark;
-      document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', dark));
+    const c = this._chrome || '#4d2535';
+    if (this._themeColor !== c) {
+      this._themeColor = c;
+      document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', c));
+      document.body.style.background = c === '#eee0d1' ? '' : c;
     }
   }
   applyStart() {
@@ -303,9 +304,9 @@ export default class App extends React.Component {
       dateFull: `${e.dowL}, ${e.day} de dezembro de 2026`, timeRange: `${e.time} às ${e.end}`, dayNum: String(e.day).padStart(2, '0'), dow3: e.dow.toUpperCase(),
       catLabel: catL(e.cats[0]), catLabelUp: catL(e.cats[0]).toUpperCase(), catLabels: e.cats.map(k => ({ label: catL(k) })),
       partnerName: p.name, soldOut: left === 0, notSoldOut: left > 0, fewLeft: left > 0 && left <= 5,
-      vagasLabel: left === 0 ? 'Esgotado' : left <= 5 ? `Últimas ${left} vagas` : `${left} de ${e.cap} vagas disponíveis`, vagasColor: left <= 5 ? '#8c2f4f' : '#6b5660',
+      vagasLabel: left === 0 ? 'Esgotado' : left <= 5 ? `Últimas ${left} vagas` : `${left} de ${e.cap} vagas disponíveis`, vagasColor: left <= 5 ? this.T.accent : this.T.ink2,
       vagasPct: Math.round((e.cap - left) / e.cap * 100) + '%', distKm: d, distLabel: `≈ ${d.toFixed(1).replace('.', ',')} km`,
-      favIcon: fav ? ic.heartFill : ic.heart, favColor: fav ? '#8c2f4f' : '#4d2535', isFav: fav,
+      favIcon: fav ? ic.heartFill : ic.heart, favColor: fav ? '#8c2f4f' : '#4d2535', favColorT: fav ? (this.T.vip ? '#c0d58f' : '#8c2f4f') : this.T.ink, isFav: fav,
       open: () => this.openEvent(e.id), toggleFav: ev => { if (ev && ev.stopPropagation) ev.stopPropagation(); this.toggleFav(e.id); } };
   }
   pvm(id) {
@@ -319,7 +320,7 @@ export default class App extends React.Component {
       whoLabel: excl ? 'Exclusivo para assinantes' : 'Disponível para todos', whoBg: excl ? '#8c2f4f' : '#c0d58f', whoFg: excl ? '#eee0d1' : '#2d3a47',
       typeLabel: BTYPES[b.type], validLabel: 'Válido até ' + b.valid, condOpen: open, condRot: open ? 'rotate(180deg)' : 'none', condList: b.cond.map(t => ({ t })),
       toggleCond: () => this.setState({ openCond: open ? null : b.id }), redeemed: !!red, notRedeemed: !red, code: red || '',
-      btnLabel: locked ? 'Exclusivo para assinantes · Conhecer' : 'Resgatar benefício', btnBg: locked ? 'transparent' : '#4d2535', btnFg: locked ? '#8c2f4f' : '#eee0d1', btnBd: locked ? '#8c2f4f' : '#4d2535',
+      btnLabel: locked ? 'Exclusivo para assinantes · Conhecer' : 'Resgatar benefício', btnBg: locked ? 'transparent' : this.T.btn, btnFg: locked ? this.T.accent : this.T.btnFg, btnBd: locked ? this.T.accent : this.T.btn,
       onRedeem: () => this.redeem(b), copy: () => copyText(red || b.code).then(ok => this.toast(ok ? 'Código copiado' : 'Não foi possível copiar')) };
   }
   tvm(t, evm) {
@@ -331,14 +332,60 @@ export default class App extends React.Component {
       open: () => this.openTicket(t.id), agendaLabel: s.agenda[t.id] ? 'Na agenda' : 'Adicionar à agenda', addAgenda: () => this.addAgenda(t.id),
       confirmPix: () => { this.setState(st2 => ({ tickets: st2.tickets.map(x => x.id === t.id ? { ...x, status: 'confirmado' } : x) })); this.toast('Pagamento confirmado. QR Code liberado.'); } };
   }
+  theme() {
+    return this.state.subscribed
+      ? { vip: true, bg: '#1a1216', screen: 'transparent', surf: '#271a20', inp: '#2c1e25', ink: '#eee0d1', ink2: '#bba9b0', ink3: '#9d8b92', accent: '#c0d58f', line: 'rgba(238,224,209,.1)', line2: 'rgba(238,224,209,.26)', tint: 'rgba(238,224,209,.08)', tint2: 'rgba(238,224,209,.16)', bar: 'rgba(26,18,22,.94)', btn: '#c0d58f', btnFg: '#1a1216', logo: 'assets/logo-light.png', info: 'rgba(169,183,198,.14)', infoFg: '#c9d2dc', green: 'rgba(192,213,143,.14)', greenFg: '#c0d58f', pill: 'rgba(192,213,143,.22)', ring: '#c0d58f', discount: '#c0d58f' }
+      : { vip: false, bg: '#eee0d1', screen: '#eee0d1', surf: '#f6ede3', inp: '#f7efe5', ink: '#4d2535', ink2: '#6b5660', ink3: '#7a666e', accent: '#8c2f4f', line: 'rgba(77,37,53,.12)', line2: 'rgba(77,37,53,.28)', tint: 'rgba(77,37,53,.07)', tint2: 'rgba(77,37,53,.14)', bar: 'rgba(238,224,209,.95)', btn: '#4d2535', btnFg: '#eee0d1', logo: 'assets/logo-vinho.png', info: 'rgba(169,183,198,.35)', infoFg: '#2d3a47', green: 'rgba(192,213,143,.35)', greenFg: '#2d3a47', pill: 'rgba(192,213,143,.65)', ring: 'rgba(77,37,53,.2)', discount: '#4a6420' };
+  }
+  starEl(key, size, color, style) {
+    const h = React.createElement;
+    return h('svg', { key, width: size, height: size, viewBox: '0 0 24 24', style: { position: 'absolute', display: 'block', ...style } },
+      h('path', { d: 'M12 2.5c.5 5 4.5 9 9.5 9.5-5 .5-9 4.5-9.5 9.5-.5-5-4.5-9-9.5-9.5 5-.5 9-4.5 9.5-9.5z', fill: color }));
+  }
+  normalShine() {
+    if (this._nshine) return this._nshine;
+    const h = React.createElement;
+    const S = [[34, 140, 14, '#8c2f4f', 0], [330, 96, 11, '#8c2f4f', 1.6], [300, 410, 18, '#9fb86a', 3.1], [48, 520, 12, '#9fb86a', 2.2], [210, 300, 8, '#8c2f4f', 4.2], [342, 690, 13, '#8c2f4f', .8], [120, 760, 10, '#9fb86a', 3.7], [250, 180, 7, '#9fb86a', 5.1], [90, 330, 7, '#8c2f4f', 2.8], [180, 600, 9, '#8c2f4f', 4.8]];
+    const blob = (key, l, t, s, col, dur, del) => h('div', { key, style: { position: 'absolute', left: l, top: t, width: s, height: s, borderRadius: '50%', background: `radial-gradient(circle, ${col}, transparent 68%)`, filter: 'blur(6px)', animation: `affloat ${dur}s ease-in-out ${del}s infinite` } });
+    return (this._nshine = h('div', { style: { position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 0 } },
+      blob('g1', -90, -60, 340, 'rgba(192,213,143,.34)', 16, 0),
+      blob('g2', 200, 330, 300, 'rgba(140,47,79,.10)', 19, -6),
+      blob('g3', -60, 610, 280, 'rgba(192,213,143,.26)', 22, -11),
+      h('div', { key: 'sw', style: { position: 'absolute', top: '-20%', bottom: '-20%', left: 0, width: '38%', background: 'linear-gradient(90deg, transparent, rgba(255,252,246,.0) 20%, rgba(255,252,246,.55) 50%, rgba(255,252,246,0) 80%, transparent)', mixBlendMode: 'soft-light', animation: 'afsoft 9s cubic-bezier(.45,.05,.35,1) 1s infinite' } }),
+      ...S.map(([l, t, s, c, d], i) => h('div', { key: 'w' + i, style: { position: 'absolute', left: l, top: t, width: s, height: s, animation: `afdrift ${6 + (i % 3) * 2}s ease-in-out ${-i}s infinite` } },
+        this.starEl('n' + i, s, c, { left: 0, top: 0, opacity: 0, filter: `drop-shadow(0 0 ${s / 3}px ${c}66)`, animation: `afstar ${5 + (i % 3)}s ease-in-out ${d}s infinite` })))));
+  }
+  purchaseFx() {
+    if (this._pfx) return this._pfx;
+    const h = React.createElement; const cols = ['#c0d58f', '#eee0d1', '#8c2f4f', '#a9b7c6'];
+    const burst = [...Array(14)].map((_, i) => { const a = (i / 14) * Math.PI * 2, r = 110 + (i % 3) * 40;
+      return this.starEl('b' + i, 10 + (i % 3) * 5, cols[i % 2], { left: 'calc(50% - 8px)', top: 70, '--dx': Math.cos(a) * r + 'px', '--dy': Math.sin(a) * r + 'px', '--r': (i % 2 ? 180 : -180) + 'deg', opacity: 0, animation: `afburst 1.4s cubic-bezier(.15,.7,.3,1) ${.1 + (i % 4) * .04}s both` }); });
+    const fall = [...Array(26)].map((_, i) => h('span', { key: 'f' + i, style: { position: 'absolute', top: -20, left: ((i * 37) % 100) + '%', width: i % 3 ? 6 : 8, height: i % 3 ? 10 : 8, borderRadius: i % 3 ? 2 : '50%', background: cols[i % 4], '--r': (i % 2 ? 540 : -480) + 'deg', opacity: 0, animation: `affall ${2.4 + (i % 5) * .35}s cubic-bezier(.3,.2,.6,1) ${.3 + (i % 7) * .18}s both` } }));
+    const twinkle = [[30, 180], [340, 230], [60, 420], [320, 470], [190, 40]].map(([l, t], i) => this.starEl('t' + i, 12, '#c0d58f', { left: l, top: t, opacity: 0, animation: `afstar 3.2s ease-in-out ${1.6 + i * .5}s infinite` }));
+    return (this._pfx = h('div', { style: { position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 3, overflow: 'hidden' } }, ...burst, ...fall, ...twinkle));
+  }
+  shine() {
+    if (this._shine) return this._shine;
+    const h = React.createElement;
+    const dots = [[38, 120, 0], [312, 88, 1.1], [210, 210, 2.3], [70, 330, .6], [340, 300, 1.8], [150, 450, 2.9], [290, 520, .3], [52, 600, 1.4], [230, 660, 2.1], [345, 720, .9], [120, 760, 2.6], [260, 400, 1.6]];
+    return (this._shine = h('div', { style: { position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 0,
+      background: 'radial-gradient(110% 55% at 15% -5%, rgba(140,47,79,.42), transparent 62%), radial-gradient(80% 45% at 105% 105%, rgba(192,213,143,.13), transparent 60%), linear-gradient(180deg,#1e141a,#140e11)' } },
+      h('div', { key: 'g', style: { position: 'absolute', left: '40%', top: '28%', width: 320, height: 320, borderRadius: '50%', background: 'radial-gradient(circle, rgba(238,224,209,.07), transparent 65%)', animation: 'afglow 9s ease-in-out infinite' } }),
+      h('div', { key: 's1', style: { position: 'absolute', top: '-25%', bottom: '-25%', left: 0, width: '45%', background: 'linear-gradient(90deg, transparent 0%, rgba(238,224,209,.05) 35%, rgba(255,250,240,.16) 50%, rgba(238,224,209,.05) 65%, transparent 100%)', animation: 'afsweep 7s cubic-bezier(.45,.05,.35,1) infinite' } }),
+      h('div', { key: 's2', style: { position: 'absolute', top: '-25%', bottom: '-25%', left: 0, width: '18%', background: 'linear-gradient(90deg, transparent, rgba(192,213,143,.10), transparent)', animation: 'afsweep 7s cubic-bezier(.45,.05,.35,1) 1.2s infinite' } }),
+      ...dots.map(([x, y, d], i) => h('span', { key: 'd' + i, style: { position: 'absolute', left: x, top: y, width: i % 3 ? 2 : 3, height: i % 3 ? 2 : 3, borderRadius: '50%', background: i % 4 ? '#fff6ea' : '#c0d58f', boxShadow: '0 0 8px 2px rgba(255,246,234,.55)', animation: `aftwinkle ${2.6 + (i % 3) * .7}s ease-in-out ${d}s infinite` } }))
+    ));
+  }
   renderVals() {
-    const s = this.state; if (!this.ic) this.ic = this.makeIcons(); const ic = this.ic;
+    const s = this.state; const T = this.T = this.theme(); if (!this.ic) this.ic = this.makeIcons(); const ic = this.ic;
     const price = this.props.subscriptionPrice ?? '79,90';
     const top = s.stack[s.stack.length - 1]; const tt = top ? top.type : null; const app = s.phase === 'app'; const user = s.user; const logged = !!user;
     const show = { splash: s.phase === 'splash', onboarding: s.phase === 'onboarding', home: app && !tt && s.tab === 'inicio', explore: app && !tt && s.tab === 'explorar',
       tickets: app && !tt && s.tab === 'ingressos', benefits: app && !tt && s.tab === 'beneficios', profile: app && !tt && s.tab === 'perfil', tabbar: app && !tt };
     ['event', 'checkout', 'ticket', 'assinatura', 'subflow', 'parceiro', 'mapa', 'alo', 'auth', 'favoritos', 'historico', 'config', 'ajuda', 'editar'].forEach(k => show[k] = app && tt === k);
-    const dark = this._dark = show.splash || ['event', 'ticket', 'assinatura', 'alo'].includes(tt) || (tt === 'checkout' && s.co && s.co.status === 'done') || (tt === 'subflow' && s.sf && s.sf.step === 'success');
+    const themed = show.home || show.explore || show.tickets || show.benefits || show.profile || ['parceiro', 'favoritos', 'historico', 'config', 'ajuda', 'editar'].includes(tt) || (tt === 'checkout' && s.co && s.co.status !== 'done');
+    const vipChrome = s.subscribed && themed; const dark = (s.subscribed && themed) || show.splash || ['event', 'ticket', 'assinatura', 'alo'].includes(tt) || (tt === 'checkout' && s.co && s.co.status === 'done') || (tt === 'subflow' && s.sf && s.sf.step === 'success');
+    this._chrome = vipChrome ? T.bg : dark ? '#4d2535' : '#eee0d1';
     const evs = EVENTS.map(e => this.ev(e)); const evm = id => evs.find(e => e.id === id);
     const back = () => this.pop();
     // onboarding
@@ -376,7 +423,7 @@ export default class App extends React.Component {
       ev = { ...e, partner: p, mapLeft: (175 - e.x) + 'px', mapTop: (85 - e.y) + 'px', hasPerk: !!e.perk, perkTitle: s.subscribed ? 'Seu benefício de assinante' : 'Vantagem para assinantes AFORA',
         perkNote: s.subscribed ? 'Aplicado automaticamente na compra.' : 'É um bônus opcional. A compra avulsa continua disponível para todos.', showSubLink: !s.subscribed,
         incl: e.incl.map(t => ({ t })), cond: e.cond.map(t => ({ t })),
-        ctaLabel: e.soldOut ? (wl ? 'Na lista de espera' : 'Avise-me se abrir vaga') : 'Garantir ingresso', ctaBg: e.soldOut ? (wl ? '#c0d58f' : '#8c2f4f') : '#4d2535', ctaFg: e.soldOut && wl ? '#2d3a47' : '#eee0d1',
+        ctaLabel: e.soldOut ? (wl ? 'Na lista de espera' : 'Avise-me se abrir vaga') : 'Garantir ingresso', ctaBg: e.soldOut ? (wl ? '#c0d58f' : '#8c2f4f') : T.btn, ctaFg: e.soldOut ? (wl ? '#2d3a47' : '#eee0d1') : T.btnFg,
         cta: () => { if (!e.soldOut) return this.startCheckout(e.id); this.setState(st => ({ waitlist: { ...st.waitlist, [e.id]: !wl } })); this.toast(wl ? 'Você saiu da lista de espera' : 'Avisaremos se abrir uma vaga (demonstrativo)'); },
         share: () => this.share(e.title, `${e.title} · ${e.dateTime} · ${e.region}. ${e.short}`), openMap: () => this.openMap({ sel: 'ev-' + e.id }) };
     }
@@ -391,7 +438,7 @@ export default class App extends React.Component {
         cardNum: this.fld(c.cardNum, err.cardNum, set('cardNum', mCard)), cardExp: this.fld(c.cardExp, err.cardExp, set('cardExp', mExp)), cardCvv: this.fld(c.cardCvv, err.cardCvv, set('cardCvv', v => v.replace(/\D/g, '').slice(0, 3))), cardName: this.fld(c.cardName, err.cardName, set('cardName')) };
       const form = c.status === 'form';
       const tk = c.ticketId ? s.tickets.find(t => t.id === c.ticketId) : null;
-      co = { ev: e, step: c.step, steps: [1, 2, 3, 4].map(i => ({ bg: i <= c.step ? '#4d2535' : 'rgba(77,37,53,.15)' })), stepLabel: `Etapa ${c.step} de 4 · ${['Quantidade', 'Identificação', 'Seus dados', 'Pagamento'][c.step - 1]}`,
+      co = { ev: e, step: c.step, steps: [1, 2, 3, 4].map(i => ({ bg: i <= c.step ? this.T.btn : this.T.tint2 })), stepLabel: `Etapa ${c.step} de 4 · ${['Quantidade', 'Identificação', 'Seus dados', 'Pagamento'][c.step - 1]}`,
         isForm: form, is1: form && c.step === 1, is2: form && c.step === 2, is3: form && c.step === 3, is4: form && c.step === 4,
         isLoading: c.status === 'loading' || c.status === 'authLoading', loadingTitle: c.status === 'authLoading' ? 'Entrando na sua conta…' : 'Processando pagamento…', loadingSub: c.status === 'authLoading' ? 'Autenticação demonstrativa.' : 'Simulação. Nenhum valor real é cobrado.',
         isError: c.status === 'error', isSuccess: c.status === 'success', isDone: c.status === 'done', notDone: c.status !== 'done',
@@ -399,13 +446,13 @@ export default class App extends React.Component {
         decOp: c.qty > 1 ? 1 : 0.35, incOp: c.qty < max ? 1 : 0.35, dec: () => c.qty > 1 && this.setCo({ qty: c.qty - 1 }), inc: () => c.qty < max && this.setCo({ qty: c.qty + 1 }),
         vagasNote: `Até ${max} ${max > 1 ? 'ingressos' : 'ingresso'} por pedido · ${e.left} vagas restantes`, showSubHint: !s.subscribed && !!e.disc,
         logged, notLogged: !logged, userName: user ? user.name : '', userEmail: user ? user.email : '', isSignup: c.am === 'signup',
-        amLogin: { bg: c.am === 'login' ? '#4d2535' : 'transparent', fg: c.am === 'login' ? '#eee0d1' : '#4d2535', on: () => this.setCo({ am: 'login', err: {} }) },
-        amSignup: { bg: c.am === 'signup' ? '#4d2535' : 'transparent', fg: c.am === 'signup' ? '#eee0d1' : '#4d2535', on: () => this.setCo({ am: 'signup', err: {} }) },
+        amLogin: { bg: c.am === 'login' ? this.T.btn : 'transparent', fg: c.am === 'login' ? this.T.btnFg : this.T.ink, on: () => this.setCo({ am: 'login', err: {} }) },
+        amSignup: { bg: c.am === 'signup' ? this.T.btn : 'transparent', fg: c.am === 'signup' ? this.T.btnFg : this.T.ink, on: () => this.setCo({ am: 'signup', err: {} }) },
         switchUser: () => { this.setState(st => ({ user: null, subscribed: false, tickets: st.tickets.filter(t => !t.id.startsWith('t-')) })); },
         participants: [...Array(Math.max(0, c.qty - 1))].map((_, i) => ({ label: `Participante ${i + 2}`, ...this.fld(c.names[i] || '', err['n' + i], ev2 => { const v = ev2.target.value; this.setState(st => { const names = [...st.co.names]; names[i] = v; return { co: { ...st.co, names, err: { ...st.co.err, ['n' + i]: '' } } }; }); }) })),
         hasParticipants: c.qty > 1,
-        payOpts: [['pix', 'Pix', 'Aprovação imediata', ic.pix], ['card', 'Cartão de crédito', 'Em até 1× sem juros', ic.card]].map(([k, l, sub2, icon]) => ({ label: l, sub: sub2, icon, bd: c.pay === k ? '#4d2535' : 'rgba(77,37,53,.16)', dot: c.pay === k ? '#4d2535' : 'transparent', on: () => this.setCo({ pay: k, err: {} }) })),
-        isCard: c.pay === 'card', isPix: c.pay === 'pix', failBg: c.fail ? '#8c2f4f' : 'transparent', failBd: c.fail ? '#8c2f4f' : 'rgba(77,37,53,.35)', failOn: c.fail,
+        payOpts: [['pix', 'Pix', 'Aprovação imediata', ic.pix], ['card', 'Cartão de crédito', 'Em até 1× sem juros', ic.card]].map(([k, l, sub2, icon]) => ({ label: l, sub: sub2, icon, bd: c.pay === k ? this.T.ink : this.T.line2, dot: c.pay === k ? this.T.btn : 'transparent', on: () => this.setCo({ pay: k, err: {} }) })),
+        isCard: c.pay === 'card', isPix: c.pay === 'pix', failBg: c.fail ? '#8c2f4f' : 'transparent', failBd: c.fail ? '#8c2f4f' : T.line2, failOn: c.fail,
         toggleFail: () => this.setCo({ fail: !c.fail }),
         fillTest: () => this.setCo({ cardNum: '4242 4242 4242 4242', cardExp: '12/29', cardCvv: '123', cardName: (c.fullName || 'Marina Alves').toUpperCase(), err: {} }),
         fillData: () => this.setCo({ cpf: '123.456.789-09', phone: '(61) 99999-0000', names: c.names.map((n, i) => n || ['Júlia Rocha', 'Pedro Lima', 'Ana Souza'][i]).concat([...Array(Math.max(0, c.qty - 1 - c.names.length))].map((_, i) => ['Júlia Rocha', 'Pedro Lima', 'Ana Souza'][c.names.length + i])), err: {} }),
@@ -418,7 +465,7 @@ export default class App extends React.Component {
     // tickets
     const myT = logged ? s.tickets : [];
     const upcoming = myT.filter(t => !t.past).map(t => this.tvm(t, evm)); const past = myT.filter(t => t.past).map(t => this.tvm(t, evm));
-    const tabSeg = (k, l) => ({ label: l, bg: s.tTab === k ? '#4d2535' : 'transparent', fg: s.tTab === k ? '#eee0d1' : '#4d2535', on: () => this.setState({ tTab: k }) });
+    const tabSeg = (k, l) => ({ label: l, bg: s.tTab === k ? this.T.btn : 'transparent', fg: s.tTab === k ? this.T.btnFg : this.T.ink, on: () => this.setState({ tTab: k }) });
     let tk = null;
     if (show.ticket) {
       const t = s.tickets.find(x => x.id === top.id); const v = this.tvm(t, evm); const i = Math.min(s.tkIdx, t.qty - 1);
@@ -428,7 +475,7 @@ export default class App extends React.Component {
     }
     // benefits
     const blist = BENEFITS.filter(b => (s.bWho === 'all' || b.who === s.bWho) && (s.bType === 'all' || b.type === s.bType)).map(b => this.bvm(b));
-    const seg = (key, k, l) => ({ label: l, bg: s[key] === k ? '#4d2535' : 'transparent', fg: s[key] === k ? '#eee0d1' : '#4d2535', bd: s[key] === k ? '#4d2535' : 'rgba(77,37,53,.25)', on: () => this.setState({ [key]: k }) });
+    const seg = (key, k, l) => ({ label: l, bg: s[key] === k ? this.T.btn : 'transparent', fg: s[key] === k ? this.T.btnFg : this.T.ink, bd: s[key] === k ? this.T.btn : this.T.line2, on: () => this.setState({ [key]: k }) });
     let rs = null;
     if (s.rs) { const b = this.bvm(BENEFITS.find(x => x.id === s.rs.id)); rs = { ...b, isConfirm: s.rs.status === 'confirm', isLoading: s.rs.status === 'loading', isDone: s.rs.status === 'done', confirm: () => this.rsConfirm(), close: () => this.setState({ rs: null }) }; }
     // partner
@@ -468,7 +515,7 @@ export default class App extends React.Component {
       { icon: ic.gear, label: 'Configurações', meta: '', onClick: () => this.push('config') },
       { icon: ic.help, label: 'Ajuda e suporte', meta: '', onClick: () => this.push('ajuda') }
     ];
-    const tg = on => ({ bg: on ? '#4d2535' : 'rgba(77,37,53,.2)', knob: on ? '22px' : '2px' });
+    const tg = on => ({ bg: on ? this.T.btn : this.T.tint2, knob: on ? '22px' : '2px' });
     const ed = s.ed || {};
     const edSet = k => e2 => { const v = e2.target.value; this.setState(st => ({ ed: { ...st.ed, [k]: v, err: { ...(st.ed.err || {}), [k]: '' } } })); };
     const auth = s.auth || { err: {} };
@@ -476,15 +523,15 @@ export default class App extends React.Component {
     const sf = s.sf || {};
     const tabsDef = [['inicio', 'Início', ic.home], ['explorar', 'Explorar', ic.explore], ['ingressos', 'Ingressos', ic.ticket], ['beneficios', 'Benefícios', ic.gift], ['perfil', 'Perfil', ic.user]];
     return {
-      ic, show, statusColor: dark ? '#eee0d1' : '#4d2535', back, price, logged, notLogged: !logged, subscribed: s.subscribed, notSubscribed: !s.subscribed,
+      ic, show, th: T, vipShine: this.shine(), normalShine: this.normalShine(), isNormal: !T.vip, purchaseFx: this.purchaseFx(), statusColor: dark ? '#eee0d1' : '#4d2535', back, price, logged, notLogged: !logged, subscribed: s.subscribed, notSubscribed: !s.subscribed,
       user: user ? { ...user, first, initials: user.name.split(' ').map(x => x[0]).slice(0, 2).join('') } : { name: '', email: '', first: '' },
       toast: s.toast, hasToast: !!s.toast, toastBottom: show.tabbar ? '100px' : '40px',
       splash: { opacity: s.splashIn ? 1 : 0, shift: s.splashIn ? 'translateY(0)' : 'translateY(14px)', imgOpacity: s.splashIn ? 0.9 : 0, imgScale: s.splashIn ? 'scale(1)' : 'scale(1.08)' },
       skipSplash: () => this.setState(st => ({ phase: st.seenOnboarding ? 'app' : 'onboarding' })),
-      ob, obDots: [0, 1, 2].map(i => ({ w: i === s.ob ? '22px' : '6px', bg: i === s.ob ? '#4d2535' : 'rgba(77,37,53,.25)' })),
+      ob, obDots: [0, 1, 2].map(i => ({ w: i === s.ob ? '22px' : '6px', bg: i === s.ob ? this.T.btn : this.T.line2 })),
       obNext: () => this.setState({ ob: s.ob + 1 }), goExplore: () => this.setState({ phase: 'app', tab: 'inicio', stack: [], seenOnboarding: true }),
       obSignup: () => { this.setState({ seenOnboarding: true }); this.openAuth('signup'); }, obLogin: () => { this.setState({ seenOnboarding: true }); this.openAuth('login'); },
-      tabItems: tabsDef.map(([k, l, icon]) => ({ label: l, icon, color: s.tab === k ? '#4d2535' : '#7a666e', weight: s.tab === k ? 700 : 500, dot: s.tab === k ? 1 : 0, onClick: () => this.goTab(k) })),
+      tabItems: tabsDef.map(([k, l, icon]) => ({ label: l, icon, color: s.tab === k ? T.ink : T.ink3, weight: s.tab === k ? 700 : 500, pill: s.tab === k ? T.pill : 'transparent', onClick: () => this.goTab(k) })),
       // home
       greeting: logged ? `${greet}, ${first}.` : 'O que vamos viver esta semana?', todayLabel: todayInfo().label,
       hero: evm('e2'), discover: ['e1', 'e3', 'e7', 'e8', 'e4'].map(evm), happening: byDate.slice(0, 5),
@@ -497,13 +544,13 @@ export default class App extends React.Component {
       openAlo: () => this.push('alo'), openMapHome: () => this.openMap(), openSub: () => this.push('assinatura'), login: () => this.openAuth('login'), signup: () => this.openAuth('signup'),
       // explore
       q: s.q, hasQ: !!s.q, onQ: e2 => this.setState({ q: e2.target.value }), clearQ: () => this.setState({ q: '' }), searchRef: this.searchRef,
-      catChips: CATS.map(c => ({ label: c.l, bg: s.cat === c.k ? '#4d2535' : 'transparent', fg: s.cat === c.k ? '#eee0d1' : '#4d2535', bd: s.cat === c.k ? '#4d2535' : 'rgba(77,37,53,.25)', on: () => this.setState({ cat: c.k }) })),
+      catChips: CATS.map(c => ({ label: c.l, bg: s.cat === c.k ? this.T.btn : 'transparent', fg: s.cat === c.k ? this.T.btnFg : this.T.ink, bd: s.cat === c.k ? this.T.btn : this.T.line2, on: () => this.setState({ cat: c.k }) })),
       showCatGrid, catGrid: CATS.slice(1).map(c => { const n = EVENTS.filter(e => e.cats.includes(c.k)).length; return { label: c.l, img: IMG(c.img), count: `${n} ${n === 1 ? 'experiência' : 'experiências'}`, on: () => this.setState({ cat: c.k }) }; }),
       results, noResults: results.length === 0, hasResults: results.length > 0,
       resultTitle: showCatGrid ? 'Todas as experiências' : `${results.length} ${results.length === 1 ? 'experiência encontrada' : 'experiências encontradas'}`,
       activeFilters, hasActiveFilters: activeFilters.length > 0, filterCount: activeFilters.length, hasFilterCount: activeFilters.length > 0,
       clearFilters, surprise, filterSheet: s.filterSheet, openFilters: () => this.setState({ filterSheet: true }), closeFilters: () => this.setState({ filterSheet: false }),
-      filterGroups: FG.map(g => ({ title: g.title, opts: g.opts.map(([k, l]) => ({ label: l, bg: s[g.key] === k ? '#4d2535' : 'transparent', fg: s[g.key] === k ? '#eee0d1' : '#4d2535', bd: s[g.key] === k ? '#4d2535' : 'rgba(77,37,53,.25)', on: () => this.setState({ [g.key]: k }) })) })),
+      filterGroups: FG.map(g => ({ title: g.title, opts: g.opts.map(([k, l]) => ({ label: l, bg: s[g.key] === k ? this.T.btn : 'transparent', fg: s[g.key] === k ? this.T.btnFg : this.T.ink, bd: s[g.key] === k ? this.T.btn : this.T.line2, on: () => this.setState({ [g.key]: k }) })) })),
       filterApply: `Ver ${results.length} ${results.length === 1 ? 'experiência' : 'experiências'}`, resetFilters: () => this.setState({ fDate: 'all', fRegion: 'all', fPrice: 'all' }),
       ev, co, cf,
       // tickets
@@ -516,8 +563,8 @@ export default class App extends React.Component {
       doCancel: () => { this.setState({ subscribed: false, confirmCancel: false }); this.toast('Assinatura cancelada (demonstrativo)'); },
       continueFree: () => this.setState({ tab: 'explorar', stack: [] }),
       sf: { isConfirm: sf.step === 'confirm', isLoading: sf.step === 'loading', isSuccess: sf.step === 'success', err: sf.err || '', hasErr: !!sf.err,
-        termsBg: sf.terms ? '#4d2535' : 'transparent', termsBd: sf.terms ? '#4d2535' : 'rgba(77,37,53,.4)', termsOn: !!sf.terms, toggleTerms: () => this.setState(st => ({ sf: { ...st.sf, terms: !st.sf.terms, err: '' } })),
-        payOpts: [['card', 'Cartão de crédito', '•••• 4242 · demonstrativo', ic.card], ['pix', 'Pix Automático', 'Débito mensal recorrente', ic.pix]].map(([k, l, d, icon]) => ({ label: l, sub: d, icon, bd: sf.pay === k ? '#4d2535' : 'rgba(77,37,53,.16)', dot: sf.pay === k ? '#4d2535' : 'transparent', on: () => this.setState(st => ({ sf: { ...st.sf, pay: k } })) })),
+        termsBg: sf.terms ? this.T.btn : 'transparent', termsBd: sf.terms ? '#4d2535' : 'rgba(77,37,53,.4)', termsOn: !!sf.terms, toggleTerms: () => this.setState(st => ({ sf: { ...st.sf, terms: !st.sf.terms, err: '' } })),
+        payOpts: [['card', 'Cartão de crédito', '•••• 4242 · demonstrativo', ic.card], ['pix', 'Pix Automático', 'Débito mensal recorrente', ic.pix]].map(([k, l, d, icon]) => ({ label: l, sub: d, icon, bd: sf.pay === k ? this.T.ink : this.T.line2, dot: sf.pay === k ? this.T.btn : 'transparent', on: () => this.setState(st => ({ sf: { ...st.sf, pay: k } })) })),
         confirm: () => this.sfConfirm(), toBenefits: () => this.goTab('beneficios'), toHome: () => this.goTab('inicio') },
       // benefits
       bWhoSegs: [seg('bWho', 'all', 'Todos'), seg('bWho', 'todos', 'Para todos'), seg('bWho', 'assinantes', 'Assinantes')],
@@ -538,8 +585,8 @@ export default class App extends React.Component {
       logout: () => this.logout(), subLabel: s.subscribed ? 'Assinatura AFORA ativa' : 'Você não possui assinatura',
       openEdit: () => { this.setState(st => ({ ed: { name: st.user.name, email: st.user.email, bairro: st.user.bairro, interests: st.user.interests, err: {} }, stack: [...st.stack, { type: 'editar' }] })); },
       ef: { name: this.fld(ed.name || '', (ed.err || {}).name, edSet('name')), email: this.fld(ed.email || '', (ed.err || {}).email, edSet('email')) },
-      bairros: ['Asa Sul', 'Asa Norte', 'Lago Sul', 'Lago Norte', 'Sudoeste', 'Noroeste', 'Outra região'].map(b => ({ label: b, bg: ed.bairro === b ? '#4d2535' : 'transparent', fg: ed.bairro === b ? '#eee0d1' : '#4d2535', bd: ed.bairro === b ? '#4d2535' : 'rgba(77,37,53,.25)', on: () => this.setState(st => ({ ed: { ...st.ed, bairro: b } })) })),
-      interests: CATS.slice(1).map(c => { const on = (ed.interests || []).includes(c.k); return { label: c.l, bg: on ? '#8c2f4f' : 'transparent', fg: on ? '#eee0d1' : '#4d2535', bd: on ? '#8c2f4f' : 'rgba(77,37,53,.25)', on: () => this.setState(st => ({ ed: { ...st.ed, interests: on ? st.ed.interests.filter(x => x !== c.k) : [...st.ed.interests, c.k] } })) }; }),
+      bairros: ['Asa Sul', 'Asa Norte', 'Lago Sul', 'Lago Norte', 'Sudoeste', 'Noroeste', 'Outra região'].map(b => ({ label: b, bg: ed.bairro === b ? this.T.btn : 'transparent', fg: ed.bairro === b ? this.T.btnFg : this.T.ink, bd: ed.bairro === b ? this.T.btn : this.T.line2, on: () => this.setState(st => ({ ed: { ...st.ed, bairro: b } })) })),
+      interests: CATS.slice(1).map(c => { const on = (ed.interests || []).includes(c.k); return { label: c.l, bg: on ? '#8c2f4f' : 'transparent', fg: on ? '#eee0d1' : this.T.ink, bd: on ? '#8c2f4f' : 'rgba(77,37,53,.25)', on: () => this.setState(st => ({ ed: { ...st.ed, interests: on ? st.ed.interests.filter(x => x !== c.k) : [...st.ed.interests, c.k] } })) }; }),
       saveEdit: () => { const e2 = this.state.ed, err = {}; if (e2.name.trim().length < 3) err.name = 'Informe seu nome'; if (!/^\S+@\S+\.\S+$/.test(e2.email)) err.email = 'Informe um e-mail válido'; if (Object.keys(err).length) return this.setState({ ed: { ...e2, err } }); this.setState(st => ({ user: { ...st.user, name: e2.name.trim(), email: e2.email, bairro: e2.bairro, interests: e2.interests }, stack: st.stack.slice(0, -1) })); this.toast('Perfil atualizado'); },
       changePhoto: () => this.toast('Upload de foto demonstrativo, sem integração'),
       favList: evs.filter(e => e.isFav), noFavs: !evs.some(e => e.isFav),
@@ -549,8 +596,8 @@ export default class App extends React.Component {
       // auth
       au: { title: auth.mode === 'signup' ? 'Crie sua conta' : 'Que bom te ver por aqui', sub: auth.mode === 'signup' ? 'Leva menos de um minuto. Você não precisa assinar nada para usar a AFORA.' : 'Entre para ver seus ingressos, favoritos e benefícios.',
         isSignup: auth.mode === 'signup', loading: !!auth.loading, notLoading: !auth.loading, btn: auth.mode === 'signup' ? 'Criar conta' : 'Entrar',
-        segLogin: { bg: auth.mode !== 'signup' ? '#4d2535' : 'transparent', fg: auth.mode !== 'signup' ? '#eee0d1' : '#4d2535', on: () => this.setState(st => ({ auth: { ...st.auth, mode: 'login', err: {} } })) },
-        segSignup: { bg: auth.mode === 'signup' ? '#4d2535' : 'transparent', fg: auth.mode === 'signup' ? '#eee0d1' : '#4d2535', on: () => this.setState(st => ({ auth: { ...st.auth, mode: 'signup', err: {} } })) },
+        segLogin: { bg: auth.mode !== 'signup' ? this.T.btn : 'transparent', fg: auth.mode !== 'signup' ? this.T.btnFg : this.T.ink, on: () => this.setState(st => ({ auth: { ...st.auth, mode: 'login', err: {} } })) },
+        segSignup: { bg: auth.mode === 'signup' ? this.T.btn : 'transparent', fg: auth.mode === 'signup' ? this.T.btnFg : this.T.ink, on: () => this.setState(st => ({ auth: { ...st.auth, mode: 'signup', err: {} } })) },
         submit: () => this.authSubmit() },
       af: { name: this.fld(auth.name || '', auth.err.name, auSet('name')), email: this.fld(auth.email || '', auth.err.email, auSet('email')), pass: this.fld(auth.pass || '', auth.err.pass, auSet('pass')) },
       journeys: [
@@ -570,6 +617,7 @@ export default class App extends React.Component {
     };
   }
   render() {
-    return <div className="af-app"><Screens vm={this.renderVals()} /></div>;
+    const vm = this.renderVals();
+    return <div className="af-app" style={{ background: vm.th.bg }}><Screens vm={vm} /></div>;
   }
 }

@@ -19,7 +19,7 @@ const SRC = here + '../../project/AFORA App.dc.html';
 const OUT = here + '../src/Screens.jsx';
 
 const html = readFileSync(SRC, 'utf8');
-const start = html.indexOf('<sc-if value="{{ show.splash }}"');
+const start = html.indexOf('<sc-if value="{{ th.vip }}"');
 const end = html.indexOf('<div style="position:absolute;top:0;left:0;right:0;height:50px');
 if (start < 0 || end < 0) throw new Error('template markers not found');
 let tpl = html.slice(start, end);
