@@ -1,0 +1,29 @@
+/* Brand fonts (from the AFORA visual identity). TAN Aegean is used when installed
+   on the device; Gilda Display (bundled) is the design's fallback. */
+@font-face{font-family:'Glacial Indifference';src:url('/assets/fonts/GlacialIndifference-Regular.woff2') format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:'Glacial Indifference';src:url('/assets/fonts/GlacialIndifference-Bold.woff2') format('woff2');font-weight:600 800;font-display:swap}
+@font-face{font-family:'TAN Aegean';src:local('TAN - AEGEAN'),local('TAN Aegean'),local('TANAEGEAN-Regular');font-display:swap}
+
+:root{
+  /* real device safe areas (notch / status bar, home indicator / gesture bar) */
+  --st: max(env(safe-area-inset-top, 0px), 14px);
+  --sb: max(env(safe-area-inset-bottom, 0px), 14px);
+}
+html,body,#root{height:100%}
+body{margin:0;background:#e4d3c0;font-family:'Glacial Indifference',system-ui,sans-serif;color:#4d2535;-webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;touch-action:manipulation}
+a{color:#8c2f4f;text-decoration:none}
+*{box-sizing:border-box}*::-webkit-scrollbar{display:none}
+input,button,textarea{font-family:inherit}input::placeholder{color:#8a767e}
+button{-webkit-user-select:none;user-select:none}
+img{-webkit-user-drag:none;-webkit-touch-callout:none}
+[style*="overflow-y"]{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@keyframes afspin{to{transform:rotate(360deg)}}
+@keyframes afring{0%,100%{transform:rotate(0)}10%{transform:rotate(-16deg)}20%{transform:rotate(14deg)}30%{transform:rotate(-10deg)}40%{transform:rotate(8deg)}50%{transform:rotate(0)}}
+@keyframes afscan{0%{top:14%}50%{top:82%}100%{top:14%}}
+@keyframes afin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* The app fills the phone screen. On tablets/desktop it is shown as a centred phone-width column. */
+.af-app{position:fixed;inset:0;overflow:hidden;background:#eee0d1;isolation:isolate;margin:0 auto;max-width:520px}
+@media (min-width:560px){.af-app{box-shadow:0 0 0 1px rgba(77,37,53,.12),0 30px 80px -30px rgba(77,37,53,.45)}}
+label,input{min-width:0}
