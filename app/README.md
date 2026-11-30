@@ -26,6 +26,8 @@ npm run preview    # serve o build
 `app/dist` é um site estático: pode ser hospedado em qualquer lugar (GitHub Pages, Netlify, Vercel,
 servidor próprio), inclusive em subpasta. Precisa de **HTTPS** para instalar e funcionar offline.
 
+**No ar:** https://liceorodrigues.github.io/afora-app/ (QR code em `afora-qr.png`, na raiz do repositório).
+
 O workflow `.github/workflows/deploy-pages.yml` publica no GitHub Pages a cada push na `main`
 (ative em *Settings › Pages › Source: GitHub Actions*).
 
