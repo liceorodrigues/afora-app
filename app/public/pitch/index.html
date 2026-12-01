@@ -89,6 +89,7 @@ body.notes #notes{display:block}
 .logo-glow{animation:logoglow 4.5s ease-in-out infinite}
 .sw{height:130px;border-radius:22px;animation:swglow 6s ease-in-out infinite;animation-delay:calc(var(--k) * 1.1s + 1.2s)}
 .levitate{animation:levitate 5.5s ease-in-out infinite alternate}
+.mono-float{animation:logoglow 4.5s ease-in-out infinite}
 .kitobj{display:block;filter:drop-shadow(0 22px 18px rgba(20,8,12,.55));animation:objfloat 6s ease-in-out infinite alternate}
 @keyframes objfloat{0%{transform:translateY(-14px) rotate(calc(var(--r) * -1))}100%{transform:translateY(14px) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){.glow,.sweep,.sw,.levitate,.kitobj,.logo-glow{animation:none}.a,.kb{transition:none!important;opacity:1!important;transform:none!important}.star{animation:none}}
@@ -171,10 +172,6 @@ Três palavras resumem o que buscam: descoberta, conexão, movimento. Elas guiam
     <h2 class="a" style="--d:.4;font-size:80px"><em>Saia do automático.</em></h2>
     <p class="a lead" style="--d:.55">Viva mais a cidade. Conecte-se com novas experiências.</p>
     <div style="display:flex;flex-wrap:wrap;gap:14px"><span class="pill a" style="--d:.7">Acolhedora</span><span class="pill a" style="--d:.8">Contemporânea</span><span class="pill a" style="--d:.9">Divertida</span><span class="pill a" style="--d:1">Sofisticada</span></div>
-    <div class="a" style="--d:1.1;display:flex;gap:64px">
-      <div><p class="kicker">Títulos</p><p class="serif" style="font-size:84px;line-height:1.1">Aa</p><p class="lead" style="font-size:24px">TAN Aegean · serifada</p></div>
-      <div><p class="kicker">Texto</p><p style="font-size:84px;line-height:1.1">Aa</p><p class="lead" style="font-size:24px">Glacial Indifference</p></div>
-    </div>
   </div>
   <div style="position:relative;flex:1;display:flex;flex-direction:column;gap:40px">
     <div>
@@ -187,19 +184,17 @@ Três palavras resumem o que buscam: descoberta, conexão, movimento. Elas guiam
         <div class="a zoom" style="--d:.9;flex:1"><div class="sw" style="--k:4;background:#2d3a47"></div><p style="font-size:24px;margin-top:12px">Azul-noite</p></div>
       </div>
     </div>
-    <div style="position:relative;height:570px">
-      <div class="a zoom" style="--d:0.90;position:absolute;left:0px;top:0px"><img class="kitobj" src="img/kit/caixa.png" alt="caixa AFORA" style="width:340px;height:232px;--r:-3deg;animation-duration:5.0s;animation-delay:0.0s"></div>
-      <div class="a zoom" style="--d:0.98;position:absolute;left:365px;top:24px"><img class="kitobj" src="img/kit/chaveiro.png" alt="chaveiro AFORA" style="width:66px;height:129px;--r:5deg;animation-duration:5.9s;animation-delay:-0.7s"></div>
-      <div class="a zoom" style="--d:1.06;position:absolute;left:500px;top:0px"><img class="kitobj" src="img/kit/ecobag.png" alt="ecobag AFORA" style="width:301px;height:271px;--r:3deg;animation-duration:6.8s;animation-delay:-1.4s"></div>
-      <div class="a zoom" style="--d:1.14;position:absolute;left:372px;top:170px"><img class="kitobj" src="img/kit/garrafa.png" alt="garrafa AFORA" style="width:91px;height:222px;--r:-4deg;animation-duration:7.7s;animation-delay:-2.1s"></div>
-      <div class="a zoom" style="--d:1.22;position:absolute;left:0px;top:290px"><img class="kitobj" src="img/kit/saquinho.png" alt="saquinho AFORA" style="width:164px;height:170px;--r:4deg;animation-duration:5.0s;animation-delay:-2.8s"></div>
-      <div class="a zoom" style="--d:1.30;position:absolute;left:190px;top:262px"><img class="kitobj" src="img/kit/caderno.png" alt="caderno AFORA" style="width:139px;height:164px;--r:-5deg;animation-duration:5.9s;animation-delay:-3.5s"></div>
-      <div class="a zoom" style="--d:1.38;position:absolute;left:470px;top:300px"><img class="kitobj" src="img/kit/cartao.png" alt="cartao AFORA" style="width:98px;height:86px;--r:6deg;animation-duration:6.8s;animation-delay:-4.2s"></div>
-      <div class="a zoom" style="--d:1.46;position:absolute;left:606px;top:300px"><img class="kitobj" src="img/kit/oculos.png" alt="oculos AFORA" style="width:143px;height:87px;--r:-3deg;animation-duration:7.7s;animation-delay:-4.9s"></div>
-      <div class="a zoom" style="--d:1.54;position:absolute;left:352px;top:430px"><img class="kitobj" src="img/kit/hidratante.png" alt="hidratante AFORA" style="width:63px;height:102px;--r:5deg;animation-duration:5.0s;animation-delay:-5.6s"></div>
-      <div class="a zoom" style="--d:1.62;position:absolute;left:478px;top:428px"><img class="kitobj" src="img/kit/porta-copo.png" alt="porta copo AFORA" style="width:74px;height:68px;--r:-6deg;animation-duration:5.9s;animation-delay:-6.3s"></div>
-      <div class="a zoom" style="--d:1.70;position:absolute;left:206px;top:456px"><img class="kitobj" src="img/kit/scrunchie.png" alt="scrunchie AFORA" style="width:109px;height:110px;--r:4deg;animation-duration:6.8s;animation-delay:-7.0s"></div>
-      <div class="a zoom" style="--d:1.78;position:absolute;left:596px;top:410px"><img class="kitobj" src="img/kit/postal.png" alt="postal AFORA" style="width:191px;height:140px;--r:-4deg;animation-duration:7.7s;animation-delay:-7.7s"></div>
+    <div class="a" style="--d:1;display:flex;gap:64px">
+      <div><p class="kicker">Títulos</p><p class="serif" style="font-size:96px;line-height:1.1">Aa</p><p class="lead" style="font-size:24px">TAN Aegean · serifada</p></div>
+      <div><p class="kicker">Texto</p><p style="font-size:96px;line-height:1.1">Aa</p><p class="lead" style="font-size:24px">Glacial Indifference</p></div>
+    </div>
+    <div>
+      <p class="kicker a" style="--d:1.1;margin-bottom:18px">Logo secundária · monograma</p>
+      <div style="display:flex;gap:18px">
+        <div class="a zoom" style="--d:1.2;flex:1;height:200px;border-radius:24px;background:#3a1b28;border:1.5px solid rgba(238,224,209,.25);display:flex;align-items:center;justify-content:center"><img class="mono-float" src="../assets/mono-light.png" alt="Monograma AFORA claro" style="height:132px"></div>
+        <div class="a zoom" style="--d:1.3;flex:1;height:200px;border-radius:24px;background:#eee0d1;display:flex;align-items:center;justify-content:center"><img class="mono-float" src="../assets/mono-vinho.png" alt="Monograma AFORA vinho" style="height:132px;animation-delay:-1.5s"></div>
+        <div class="a zoom" style="--d:1.4;flex:1;height:200px;border-radius:24px;background:#2d3a47;display:flex;align-items:center;justify-content:center"><img class="mono-float" src="../assets/mono-verde.png" alt="Monograma AFORA verde" style="height:132px;animation-delay:-3s"></div>
+      </div>
     </div>
   </div>
   <aside hidden>O nome AFORA: ir para fora do automático.
@@ -273,8 +268,22 @@ Ingresso avulso: qualquer pessoa compra, sem assinar nada. Baixa barreira de ent
 AFORA CLUB, R$ 79,90/mês: para quem quer fazer da descoberta um hábito. Receita recorrente e fidelização.</aside>
 </section>
 
-<section class="slide night" style="flex-direction:row;gap:72px;align-items:center" data-title="Benefícios funcionais">
-  <div style="width:820px;flex:none;display:flex;flex-direction:column;gap:50px">
+<section class="slide night" style="flex-direction:row;align-items:center" data-title="Benefícios funcionais">
+  <div style="position:absolute;inset:0;pointer-events:none">
+    <div class="a zoom" style="--d:0.80;position:absolute;left:950px;top:40px"><img class="kitobj" src="img/kit/cartao.png" alt="cartao AFORA" style="width:98px;height:86px;--r:6deg;animation-duration:5.0s;animation-delay:0.0s"></div>
+    <div class="a zoom" style="--d:0.87;position:absolute;left:1250px;top:50px"><img class="kitobj" src="img/kit/chaveiro.png" alt="chaveiro AFORA" style="width:60px;height:117px;--r:5deg;animation-duration:5.9s;animation-delay:-0.7s"></div>
+    <div class="a zoom" style="--d:0.94;position:absolute;left:1560px;top:60px"><img class="kitobj" src="img/kit/ecobag.png" alt="ecobag AFORA" style="width:234px;height:211px;--r:3deg;animation-duration:6.8s;animation-delay:-1.4s"></div>
+    <div class="a zoom" style="--d:1.01;position:absolute;left:1505px;top:330px"><img class="kitobj" src="img/kit/garrafa.png" alt="garrafa AFORA" style="width:82px;height:200px;--r:-4deg;animation-duration:7.7s;animation-delay:-2.1s"></div>
+    <div class="a zoom" style="--d:1.08;position:absolute;left:1640px;top:350px"><img class="kitobj" src="img/kit/postal.png" alt="postal AFORA" style="width:170px;height:124px;--r:-4deg;animation-duration:5.0s;animation-delay:-2.8s"></div>
+    <div class="a zoom" style="--d:1.15;position:absolute;left:1570px;top:560px"><img class="kitobj" src="img/kit/oculos.png" alt="oculos AFORA" style="width:143px;height:87px;--r:-3deg;animation-duration:5.9s;animation-delay:-3.5s"></div>
+    <div class="a zoom" style="--d:1.22;position:absolute;left:1745px;top:620px"><img class="kitobj" src="img/kit/scrunchie.png" alt="scrunchie AFORA" style="width:98px;height:99px;--r:4deg;animation-duration:6.8s;animation-delay:-4.2s"></div>
+    <div class="a zoom" style="--d:1.29;position:absolute;left:1505px;top:700px"><img class="kitobj" src="img/kit/caixa.png" alt="caixa AFORA" style="width:204px;height:139px;--r:-3deg;animation-duration:7.7s;animation-delay:-4.9s"></div>
+    <div class="a zoom" style="--d:1.36;position:absolute;left:1770px;top:790px"><img class="kitobj" src="img/kit/hidratante.png" alt="hidratante AFORA" style="width:63px;height:102px;--r:5deg;animation-duration:5.0s;animation-delay:-5.6s"></div>
+    <div class="a zoom" style="--d:1.43;position:absolute;left:1505px;top:880px"><img class="kitobj" src="img/kit/caderno.png" alt="caderno AFORA" style="width:106px;height:125px;--r:-5deg;animation-duration:5.9s;animation-delay:-6.3s"></div>
+    <div class="a zoom" style="--d:1.50;position:absolute;left:1660px;top:880px"><img class="kitobj" src="img/kit/saquinho.png" alt="saquinho AFORA" style="width:133px;height:138px;--r:4deg;animation-duration:6.8s;animation-delay:-7.0s"></div>
+    <div class="a zoom" style="--d:1.57;position:absolute;left:1000px;top:945px"><img class="kitobj" src="img/kit/porta-copo.png" alt="porta copo AFORA" style="width:74px;height:68px;--r:-6deg;animation-duration:7.7s;animation-delay:-7.7s"></div>
+  </div>
+  <div style="position:relative;width:720px;flex:none;display:flex;flex-direction:column;gap:50px">
     <h2 class="a">Mais do que sair de casa. <span class="green"><em>É ter tudo facilitado.</em></span></h2>
     <div style="display:flex;flex-direction:column;gap:32px">
       <div class="row a" style="--d:.35"><div class="icon"><svg><use href="#i-bolt"/></svg></div><div><h3>Praticidade</h3><p class="lead" style="font-size:32px">Descoberta e compra em um só aplicativo.</p></div></div>
@@ -283,11 +292,9 @@ AFORA CLUB, R$ 79,90/mês: para quem quer fazer da descoberta um hábito. Receit
       <div class="row a" style="--d:.8"><div class="icon"><svg><use href="#i-ticket"/></svg></div><div><h3>Acesso</h3><p class="lead" style="font-size:32px">Ingresso digital e benefícios exclusivos.</p></div></div>
     </div>
   </div>
-  <div style="position:relative;flex:1;height:880px">
-    <div class="a tilt" style="--d:.4;position:absolute;left:0;top:0"><div class="levitate"><div class="phone" style="transform:scale(.9);transform-origin:top left"><img src="img/app-home.jpg" alt="Tela inicial do app" style="width:390px;height:844px"></div></div></div>
-    <div class="a tilt" style="--d:.65;position:absolute;left:398px;top:70px"><div class="levitate" style="animation-delay:-2.75s"><div class="phone" style="transform:scale(.9);transform-origin:top left"><img src="img/app-done.jpg" alt="Compra concluída com confete" style="width:390px;height:844px"></div></div></div>
-  </div>
-  <aside hidden>Praticidade: descobrir e comprar no mesmo lugar. Variedade: gastronomia, arte, música, bem-estar, ar livre, encontros. Economia: cupons dos parceiros. Acesso: ingresso digital com QR Code e benefícios exclusivos.</aside>
+  <div class="a tilt" style="--d:.4;position:absolute;left:880px;top:150px"><div class="levitate"><div class="phone" style="transform:scale(.8);transform-origin:top left"><img src="img/app-home.jpg" alt="Tela inicial do app" style="width:390px;height:844px"></div></div></div>
+  <div class="a tilt" style="--d:.65;position:absolute;left:1130px;top:225px"><div class="levitate" style="animation-delay:-2.75s"><div class="phone" style="transform:scale(.8);transform-origin:top left"><img src="img/app-done.jpg" alt="Compra concluída com confete" style="width:390px;height:844px"></div></div></div>
+  <aside hidden>Praticidade: descobrir e comprar no mesmo lugar. Variedade: gastronomia, arte, música, bem-estar, ar livre, encontros. Economia: cupons e brindes dos parceiros (aponte os objetos flutuando: o kit AFORA). Acesso: ingresso digital com QR Code e benefícios exclusivos.</aside>
 </section>
 
 <section class="slide light" style="gap:56px" data-title="Processos e praça">
