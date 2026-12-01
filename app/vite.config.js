@@ -33,7 +33,10 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff,woff2,png,jpg,svg}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-        navigateFallback: 'index.html'
+        navigateFallback: 'index.html',
+        // the pitch deck (public/pitch) is a separate site: keep it out of the app's offline cache
+        navigateFallbackDenylist: [/\/pitch\//],
+        globIgnores: ['pitch/**']
       }
     })
   ]

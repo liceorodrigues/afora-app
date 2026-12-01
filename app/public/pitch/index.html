@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AFORA · Pitch</title>
+<meta name="theme-color" content="#1a1216">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Glacial';src:url('../assets/fonts/GlacialIndifference-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Glacial';src:url('../assets/fonts/GlacialIndifference-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{--marsala:#4d2535;--vinho:#8c2f4f;--creme:#eee0d1;--surf:#f6ede3;--verde:#c0d58f;--navy:#2d3a47;--noite:#1a1216;--muted:#6b5660;--muted-d:#cdbbc2;
+  --serif:'TAN Aegean','Gilda Display',Georgia,serif;--sans:'Glacial',Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0e0a0c;overflow:hidden}
+body{font-family:var(--sans);color:var(--marsala);-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center;overflow:hidden;background:var(--noite)}
+.slide{position:absolute;inset:0;padding:110px 128px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s}
+.light{background:var(--creme);color:var(--marsala)}
+.wine{background:var(--marsala);color:var(--creme)}
+.night{background:var(--noite);color:var(--creme)}
+.navy{background:var(--navy);color:var(--creme)}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:400}
+h1{font-size:132px;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:86px;line-height:1.06;letter-spacing:-.01em}
+h3{font-size:52px;line-height:1.1}
+p{font-size:36px;line-height:1.42}
+.kicker{font:700 26px var(--sans);letter-spacing:.22em;color:var(--vinho);text-transform:uppercase}
+.wine .kicker,.night .kicker,.navy .kicker{color:var(--verde)}
+.lead{color:var(--muted)} .wine .lead,.night .lead,.navy .lead{color:var(--muted-d)}
+.accent{color:var(--vinho)} .green{color:var(--verde)}
+em{font-style:italic}
+img{display:block}
+.photo{border-radius:28px;box-shadow:0 40px 80px -40px rgba(0,0,0,.55)}
+
+/* entrance animation: replays every time a slide is shown */
+.a{opacity:0;transform:translateY(46px);transition:opacity .9s ease,transform 1s var(--ease);transition-delay:calc(var(--d,0) * 1s)}
+.active .a{opacity:1;transform:none}
+.a.zoom{transform:scale(.92)} .active .a.zoom{transform:none}
+.a.tilt{transform:translateY(120px) rotate(-5deg)} .active .a.tilt{transform:none}
+.slide:not(.active) .a{transition-delay:0s;transition-duration:.25s}
+.kb{transform:scale(1.14);transition:transform 14s ease-out}
+.active .kb{transform:scale(1)}
+.slide:not(.active) .kb{transition:none}
+
+/* chrome */
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--verde);width:0;transition:width .6s var(--ease);z-index:20}
+#count{position:fixed;right:22px;bottom:14px;font:700 15px var(--sans);letter-spacing:.14em;color:rgba(238,224,209,.55);z-index:20;mix-blend-mode:difference}
+.nav{position:fixed;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:0;background:rgba(238,224,209,.14);color:#eee0d1;font-size:26px;cursor:pointer;z-index:20;opacity:0;transition:opacity .3s;backdrop-filter:blur(8px)}
+body.show-ui .nav{opacity:1} #prev{left:16px} #next{right:16px}
+#help{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:rgba(26,18,22,.8);color:#eee0d1;font:15px var(--sans);z-index:20;opacity:0;transition:opacity .4s;pointer-events:none}
+body.show-ui #help{opacity:1}
+#notes{position:fixed;left:24px;right:24px;bottom:24px;max-height:40vh;overflow:auto;padding:24px 28px;border-radius:18px;background:rgba(20,14,17,.94);color:#eee0d1;font:20px/1.5 var(--sans);white-space:pre-line;z-index:30;display:none}
+body.notes #notes{display:block}
+
+/* shared pieces */
+.icon{width:88px;height:88px;border-radius:50%;background:var(--vinho);color:var(--creme);display:flex;align-items:center;justify-content:center;flex:none}
+.icon svg{width:42px;height:42px}
+.night .icon,.wine .icon{background:rgba(192,213,143,.16);color:var(--verde)}
+.row{display:flex;gap:30px;align-items:center}
+.pill{display:inline-block;padding:12px 28px;border-radius:999px;font-size:28px;border:1.5px solid rgba(238,224,209,.35)}
+.phone{background:#120c0f;border-radius:58px;padding:13px;box-shadow:0 50px 100px -40px rgba(0,0,0,.8),0 0 0 1.5px rgba(238,224,209,.08)}
+.phone img,.phone iframe{display:block;border-radius:45px;border:0}
+.card{background:var(--surf);border-radius:32px;padding:52px}
+.hover-lift{transition:transform .35s var(--ease),box-shadow .35s}
+.hover-lift:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(77,37,53,.5)}
+.star{position:absolute;width:26px;height:26px;color:var(--verde);animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes ring{0%,100%{transform:rotate(0)}10%{transform:rotate(-16deg)}20%{transform:rotate(14deg)}30%{transform:rotate(-10deg)}40%{transform:rotate(8deg)}50%{transform:rotate(0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(140,47,79,.7)}100%{box-shadow:0 0 0 46px rgba(140,47,79,0)}}
+@keyframes glow{0%,100%{box-shadow:0 30px 90px -30px rgba(192,213,143,.25)}50%{box-shadow:0 30px 110px -20px rgba(192,213,143,.55)}}
+@media (prefers-reduced-motion:reduce){.a,.kb{transition:none!important;opacity:1!important;transform:none!important}.star{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5c.5 5 4.5 9 9.5 9.5-5 .5-9 4.5-9.5 9.5-.5-5-4.5-9-9.5-9.5 5-.5 9-4.5 9.5-9.5z"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5l3 3-3 3"/><path d="M4 11v-1.5a4 4 0 0 1 4-4h12"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 13v1.5a4 4 0 0 1-4 4H4"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4.5 6h15v14h-15z"/><path d="M4.5 10h15M8.5 3.5v4M15.5 3.5v4"/></g></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 20c.9-3.4 3.3-5.2 6-5.2s5.1 1.8 6 5.2"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.5 14.6c2.3.2 3.9 1.8 4.5 4.4"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/></symbol>
+  <symbol id="i-pct" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.3"/><circle cx="17" cy="17" r="2.3"/></g></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3.4h-17v-3.4a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v10"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6 3.8h3.2l1.6 4.4-2.2 1.4a11 11 0 0 0 5.8 5.8l1.4-2.2 4.4 1.6V18a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4 6a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
+</svg>
+
+<div id="viewport"><div id="stage">
+
+<!-- ═══════════ ATO 1 · DESPERTAR ═══════════ -->
+<section class="slide night" style="padding:0" data-title="O problema">
+  <img class="kb" src="img/s01.webp" alt="Jovem caminhando sozinha em Brasília ao entardecer, com o Congresso ao fundo" style="width:1920px;height:1080px;object-fit:cover">
+  <aside hidden>Silêncio por alguns segundos. Deixe a imagem falar.
+Pergunta mental: quantas vezes você fez o mesmo caminho esta semana?
+Sem título nem logo: a banca se reconhece na cena antes de conhecer a marca.</aside>
+</section>
+
+<section class="slide night" style="justify-content:center" data-title="Pé na porta">
+  <svg class="star" style="left:1640px;top:220px"><use href="#i-star"/></svg>
+  <svg class="star" style="left:1500px;top:760px;animation-delay:1.6s;width:18px;height:18px"><use href="#i-star"/></svg>
+  <h1 class="a" style="--d:.1;width:1500px">Brasília não tem falta de lugares.</h1>
+  <h1 class="a green" style="--d:.8;margin-top:24px"><em>Tem falta de descobertas.</em></h1>
+  <p class="a lead" style="--d:1.6;margin-top:80px;width:1250px;font-size:40px">E, muitas vezes, o problema não é não querer sair. É não saber por onde começar.</p>
+  <aside hidden>"Brasília não tem falta de lugares." (pausa) "Tem falta de descobertas."
+Depois, mais baixo: o problema não é falta de vontade, é não saber por onde começar.</aside>
+</section>
+
+<section class="slide light" style="flex-direction:row;gap:80px;align-items:center" data-title="As dores">
+  <div style="width:780px;flex:none;display:flex;flex-direction:column;gap:56px">
+    <h2 class="a" style="--d:.1">O que impede as pessoas de viverem mais?</h2>
+    <div style="display:flex;flex-direction:column;gap:34px">
+      <div class="row a" style="--d:.4"><div class="icon"><svg><use href="#i-repeat"/></svg></div><div><h3>Repetição</h3><p class="lead" style="font-size:32px">Sempre os mesmos programas.</p></div></div>
+      <div class="row a" style="--d:.6"><div class="icon"><svg><use href="#i-search"/></svg></div><div><h3>Descoberta</h3><p class="lead" style="font-size:32px">Dificuldade de encontrar experiências diferentes.</p></div></div>
+      <div class="row a" style="--d:.8"><div class="icon"><svg><use href="#i-cal"/></svg></div><div><h3>Organização</h3><p class="lead" style="font-size:32px">Depender de alguém para planejar tudo.</p></div></div>
+      <div class="row a" style="--d:1"><div class="icon"><svg><use href="#i-users"/></svg></div><div><h3>Conexão</h3><p class="lead" style="font-size:32px">Vontade de conhecer pessoas e fazer coisas novas.</p></div></div>
+    </div>
+  </div>
+  <img class="a zoom photo" style="--d:.3;width:860px;height:463px;object-fit:cover" src="img/s03.webp" alt="Amigas num bar, cada uma olhando para o próprio celular">
+  <aside hidden>Aponte a foto: estão juntas, mas cada uma no seu celular.
+Repetição, descoberta, organização e conexão: a AFORA responde a cada uma nos próximos slides.</aside>
+</section>
+
+<section class="slide wine" style="flex-direction:row;gap:72px;align-items:center" data-title="Para quem existe">
+  <div style="width:800px;flex:none;display:flex;flex-direction:column;gap:34px">
+    <p class="kicker a">Público-alvo</p>
+    <h2 class="a" style="--d:.15">Para quem quer mais da cidade.</h2>
+    <p class="a lead" style="--d:.3;font-size:34px">Jovens adultos de Brasília que desejam sair da rotina, descobrir novos lugares, experimentar atividades diferentes e ampliar suas conexões sociais.</p>
+    <div style="margin-top:20px">
+      <p class="serif a" style="--d:.6;font-size:96px;line-height:1.04;color:var(--verde)">DESCOBERTA.</p>
+      <p class="serif a" style="--d:.8;font-size:96px;line-height:1.04">CONEXÃO.</p>
+      <p class="serif a" style="--d:1;font-size:96px;line-height:1.04;color:#e6a3b8">MOVIMENTO.</p>
+    </div>
+  </div>
+  <div style="position:relative;flex:1;height:860px">
+    <img class="a tilt photo" style="--d:.3;position:absolute;left:0;top:0;width:480px;height:640px;object-fit:cover;border-radius:240px 240px 28px 28px" src="img/s04a.webp" alt="Amigos conversando num píer à beira de um lago">
+    <img class="a tilt photo" style="--d:.6;position:absolute;right:0;bottom:0;width:500px;height:375px;object-fit:cover" src="img/s04b.webp" alt="Amigas se abraçando numa rua iluminada à noite">
+  </div>
+  <aside hidden>Jovens adultos de Brasília que querem sair da rotina.
+Três palavras resumem o que buscam: descoberta, conexão, movimento. Elas guiam tudo o que a AFORA faz.</aside>
+</section>
+
+<!-- ═══════════ ATO 2 · O UNIVERSO DA MARCA ═══════════ -->
+<section class="slide wine" style="flex-direction:row;gap:96px;align-items:center" data-title="A marca">
+  <div style="width:760px;flex:none;display:flex;flex-direction:column;gap:40px">
+    <img class="a zoom" style="--d:.1;width:640px" src="../assets/logo-light.png" alt="AFORA">
+    <h2 class="a" style="--d:.4;font-size:76px"><em>Saia do automático.</em></h2>
+    <p class="a lead" style="--d:.55">Viva mais a cidade. Conecte-se com novas experiências.</p>
+    <div class="a" style="--d:.7;display:flex;flex-wrap:wrap;gap:14px"><span class="pill">Acolhedora</span><span class="pill">Contemporânea</span><span class="pill">Divertida</span><span class="pill">Sofisticada</span></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:40px">
+    <div class="a" style="--d:.5">
+      <p class="kicker" style="margin-bottom:18px">Paleta</p>
+      <div style="display:flex;gap:18px">
+        <div style="flex:1"><div class="hover-lift" style="height:120px;border-radius:20px;background:#4d2535;border:1.5px solid rgba(238,224,209,.3)"></div><p style="font-size:24px;margin-top:10px">Marsala</p></div>
+        <div style="flex:1"><div class="hover-lift" style="height:120px;border-radius:20px;background:#8c2f4f"></div><p style="font-size:24px;margin-top:10px">Vinho</p></div>
+        <div style="flex:1"><div class="hover-lift" style="height:120px;border-radius:20px;background:#eee0d1"></div><p style="font-size:24px;margin-top:10px">Creme</p></div>
+        <div style="flex:1"><div class="hover-lift" style="height:120px;border-radius:20px;background:#c0d58f"></div><p style="font-size:24px;margin-top:10px">Verde</p></div>
+        <div style="flex:1"><div class="hover-lift" style="height:120px;border-radius:20px;background:#2d3a47"></div><p style="font-size:24px;margin-top:10px">Azul-noite</p></div>
+      </div>
+    </div>
+    <div class="a" style="--d:.65;display:flex;gap:64px">
+      <div><p class="kicker">Títulos</p><p class="serif" style="font-size:96px;line-height:1.1">Aa</p><p class="lead" style="font-size:24px">TAN Aegean · serifada</p></div>
+      <div><p class="kicker">Texto</p><p style="font-size:96px;line-height:1.1">Aa</p><p class="lead" style="font-size:24px">Glacial Indifference</p></div>
+    </div>
+    <img class="a zoom photo" style="--d:.8;width:100%;height:330px;object-fit:cover" src="../assets/kit-brindes.png" alt="Kit de produtos AFORA">
+  </div>
+  <aside hidden>O nome AFORA: ir para fora do automático.
+Personalidade: acolhedora, contemporânea, divertida e sofisticada.
+Marsala, vinho e creme, com verde como respiro e azul-noite da campanha ALÔ. Tudo, do app à cabine, é a mesma família.</aside>
+</section>
+
+<section class="slide light" style="justify-content:center" data-title="Proposta única de valor">
+  <img class="a zoom" style="--d:.6;position:absolute;right:120px;top:150px;height:780px;opacity:.1" src="../assets/mono-vinho.png" alt="">
+  <p class="kicker a">Proposta única de valor</p>
+  <h2 class="a" style="--d:.15;font-size:96px;width:1500px;margin-top:28px">Não é sobre encontrar o que fazer. <span class="accent"><em>É sobre viver mais.</em></span></h2>
+  <p class="a" style="--d:.5;width:1280px;margin-top:52px;font-size:38px"><b>AFORA</b> é a plataforma de experiências presenciais que conecta jovens adultos a atividades temáticas, novas pessoas e benefícios exclusivos de negócios locais, e transforma momentos comuns em experiências memoráveis.</p>
+  <p class="a serif accent" style="--d:.9;margin-top:48px;font-size:46px"><em>Porque a vida acontece quando você sai do automático.</em></p>
+  <aside hidden>Não vendemos o que fazer, vendemos viver mais.
+Quatro peças: experiências presenciais, atividades temáticas, novas pessoas e benefícios de negócios locais.</aside>
+</section>
+
+<section class="slide night" style="gap:56px" data-title="A solução">
+  <div><p class="kicker a">A solução</p><h2 class="a" style="--d:.15;margin-top:18px">Experiências que tiram você da rotina.</h2></div>
+  <div style="display:flex;gap:40px;align-items:flex-start">
+    <div class="a" style="--d:.35;width:760px"><img class="photo hover-lift" style="width:760px;height:540px;object-fit:cover" src="img/s07a.jpg" alt="Amigos pintando aquarela juntos"><h3 style="margin-top:26px">Experiências</h3><p class="lead" style="font-size:30px">Eventos temáticos e atividades diferenciadas.</p></div>
+    <div class="a" style="--d:.55;width:392px"><img class="photo hover-lift" style="width:392px;height:540px;object-fit:cover" src="img/s07-conexoes.jpg" alt="Amigos juntos em um encontro"><h3 style="margin-top:26px">Conexões</h3><p class="lead" style="font-size:30px">Conhecer pessoas presencialmente.</p></div>
+    <div class="a" style="--d:.75;width:392px"><img class="photo hover-lift" style="width:392px;height:540px;object-fit:cover" src="img/s07-beneficios.png" alt="Benefícios e ingressos AFORA"><h3 style="margin-top:26px">Benefícios</h3><p class="lead" style="font-size:30px">Vantagens e descontos em parceiros.</p></div>
+  </div>
+  <aside hidden>Três pilares que respondem às dores:
+Experiências: repetição e descoberta. Conexões: vontade de conhecer gente. Benefícios: motivo extra para sair, e movimento para negócios locais.</aside>
+</section>
+
+<section class="slide night" style="flex-direction:row;gap:40px;align-items:center;background:linear-gradient(135deg,#1a1216 0%,#4d2535 100%)" data-title="O aplicativo" data-app>
+  <div style="width:640px;flex:none;display:flex;flex-direction:column;gap:30px">
+    <p class="kicker a">O aplicativo</p>
+    <h2 class="a" style="--d:.15;font-size:92px">Sua próxima experiência começa aqui.</h2>
+    <p class="a lead" style="--d:.3;font-size:32px">O celular ao lado é o app de verdade: explore, abra um evento, compre e receba o ingresso com QR Code.</p>
+    <div class="a" style="--d:.5;display:flex;gap:28px;align-items:center;background:var(--creme);color:var(--marsala);border-radius:30px;padding:26px;margin-top:6px">
+      <img src="img/qr.png" alt="QR Code do app AFORA" style="width:210px;height:210px;border-radius:12px">
+      <div><p style="font:700 34px var(--sans)">Experimente agora</p><p style="font-size:26px;color:var(--muted);margin-top:6px">Aponte a câmera e use no seu celular.</p></div>
+    </div>
+  </div>
+  <div style="position:relative;flex:1;height:900px">
+    <div class="a tilt" style="--d:.4;position:absolute;left:30px;top:150px;transform-origin:bottom right"><div class="phone" style="transform:rotate(-7deg) scale(.78)"><img src="img/app-explore.jpg" alt="Tela Explorar" style="width:390px;height:844px"></div></div>
+    <div class="a tilt" style="--d:.55;position:absolute;right:20px;top:150px"><div class="phone" style="transform:rotate(7deg) scale(.78)"><img src="img/app-ticket.jpg" alt="Ingresso com QR Code" style="width:390px;height:844px"></div></div>
+    <div class="a zoom" style="--d:.25;position:absolute;left:50%;top:0;margin-left:-208px">
+      <div class="phone" style="width:416px"><iframe id="liveapp" title="App AFORA ao vivo" data-src="../" style="width:390px;height:844px;background:#4d2535"></iframe></div>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:-8px">
+        <button id="appReset" style="margin-top:22px;height:48px;padding:0 22px;border-radius:999px;border:1.5px solid rgba(238,224,209,.35);background:transparent;color:var(--creme);font:700 20px var(--sans);cursor:pointer">↻ Recomeçar o app</button>
+      </div>
+    </div>
+  </div>
+  <aside hidden>Slide-chave: o app existe e funciona. O celular do meio é o app real, clicável.
+Demonstre: Explorar → Oficina de Cerâmica → Garantir ingresso → compra → ingresso com QR Code.
+Dica: e-mail marina.alves@email.com e senha 123456; "Preencher teste" e "Usar cartão de teste" agilizam.
+Convide a banca a escanear o QR Code e testar no próprio celular.</aside>
+</section>
+
+<!-- ═══════════ ATO 3 · PRODUTO E MODELO DE NEGÓCIO ═══════════ -->
+<section class="slide light" style="gap:56px" data-title="Produtos e preços">
+  <div><p class="kicker a">Produtos e preços</p><h2 class="a" style="--d:.15;margin-top:18px">Uma experiência para cada forma de viver.</h2></div>
+  <div style="display:grid;grid-template-columns:1fr 1.12fr;gap:44px;flex:1">
+    <div class="card a hover-lift" style="--d:.35;display:flex;flex-direction:column;gap:22px;border:1.5px solid rgba(77,37,53,.16)">
+      <p class="kicker">Acesso livre</p>
+      <h3 style="font-size:76px">Ingresso avulso</h3>
+      <p style="font:700 36px var(--sans);color:var(--vinho)">Por evento</p>
+      <p class="lead">Compre individualmente a experiência que mais combina com você.</p>
+      <span class="pill" style="align-self:flex-start;margin-top:auto;border-color:rgba(77,37,53,.3)">Sem necessidade de assinatura</span>
+    </div>
+    <div class="a hover-lift" style="--d:.55;display:flex;flex-direction:column;gap:22px;padding:52px;border-radius:32px;background:var(--marsala);color:var(--creme);animation:glow 4s ease-in-out infinite;position:relative;overflow:hidden">
+      <svg class="star" style="right:54px;top:54px;width:44px;height:44px;opacity:1;animation:none"><use href="#i-star"/></svg>
+      <p class="kicker" style="color:var(--verde)">Clube de assinatura</p>
+      <h3 style="font-size:76px">AFORA CLUB</h3>
+      <div style="display:flex;align-items:baseline;gap:18px"><p class="serif" style="font-size:132px;line-height:1">R$ 79,90</p><p style="color:var(--muted-d)">por mês</p></div>
+      <p style="color:var(--muted-d)">Uma experiência coletiva mensal, mimo, cupons, descontos, acesso antecipado e oportunidades especiais.</p>
+    </div>
+  </div>
+  <aside hidden>Dois formatos; nenhum exclui o outro.
+Ingresso avulso: qualquer pessoa compra, sem assinar nada. Baixa barreira de entrada.
+AFORA CLUB, R$ 79,90/mês: para quem quer fazer da descoberta um hábito. Receita recorrente e fidelização.</aside>
+</section>
+
+<section class="slide night" style="flex-direction:row;gap:72px;align-items:center" data-title="Benefícios funcionais">
+  <div style="width:880px;flex:none;display:flex;flex-direction:column;gap:50px">
+    <h2 class="a">Mais do que sair de casa. <span class="green"><em>É ter tudo facilitado.</em></span></h2>
+    <div style="display:flex;flex-direction:column;gap:32px">
+      <div class="row a" style="--d:.35"><div class="icon"><svg><use href="#i-bolt"/></svg></div><div><h3>Praticidade</h3><p class="lead" style="font-size:32px">Descoberta e compra em um só aplicativo.</p></div></div>
+      <div class="row a" style="--d:.5"><div class="icon"><svg><use href="#i-star"/></svg></div><div><h3>Variedade</h3><p class="lead" style="font-size:32px">Experiências de diferentes categorias.</p></div></div>
+      <div class="row a" style="--d:.65"><div class="icon"><svg><use href="#i-pct"/></svg></div><div><h3>Economia</h3><p class="lead" style="font-size:32px">Cupons e vantagens de parceiros.</p></div></div>
+      <div class="row a" style="--d:.8"><div class="icon"><svg><use href="#i-ticket"/></svg></div><div><h3>Acesso</h3><p class="lead" style="font-size:32px">Ingresso digital e benefícios exclusivos.</p></div></div>
+    </div>
+  </div>
+  <div style="position:relative;flex:1;height:860px">
+    <div class="a tilt" style="--d:.4;position:absolute;left:0;top:10px"><div class="phone" style="transform:scale(.86);transform-origin:top left"><img src="img/app-home.jpg" alt="Tela inicial do app" style="width:390px;height:844px"></div></div>
+    <div class="a tilt" style="--d:.65;position:absolute;right:0;top:110px"><div class="phone" style="transform:scale(.86);transform-origin:top right"><img src="img/app-done.jpg" alt="Compra concluída com confete" style="width:390px;height:844px"></div></div>
+  </div>
+  <aside hidden>Praticidade: descobrir e comprar no mesmo lugar. Variedade: gastronomia, arte, música, bem-estar, ar livre, encontros. Economia: cupons dos parceiros. Acesso: ingresso digital com QR Code e benefícios exclusivos.</aside>
+</section>
+
+<section class="slide light" style="gap:56px" data-title="Processos e praça">
+  <div><p class="kicker a">Processos e praça</p><h2 class="a" style="--d:.15;margin-top:18px">Do digital para o presencial.</h2></div>
+  <div style="position:relative">
+    <div style="position:absolute;left:52px;right:52px;top:51px;height:3px;background:rgba(77,37,53,.15)"></div>
+    <div id="jline" style="position:absolute;left:52px;top:51px;height:3px;width:0;background:var(--vinho);transition:width 2.2s var(--ease) .5s"></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px;position:relative">
+      <div class="a" style="--d:.4"><div class="icon serif" style="width:104px;height:104px;font-size:52px">1</div><h3 style="margin-top:28px">Descobre</h3><p class="lead" style="font-size:31px;margin-top:8px">Encontra experiências no aplicativo.</p></div>
+      <div class="a" style="--d:.9"><div class="icon serif" style="width:104px;height:104px;font-size:52px">2</div><h3 style="margin-top:28px">Escolhe</h3><p class="lead" style="font-size:31px;margin-top:8px">Consulta informações, valores e parceiros.</p></div>
+      <div class="a" style="--d:1.4"><div class="icon serif" style="width:104px;height:104px;font-size:52px">3</div><h3 style="margin-top:28px">Participa</h3><p class="lead" style="font-size:31px;margin-top:8px">Compra o ingresso ou usa a assinatura e apresenta o QR Code.</p></div>
+      <div class="a" style="--d:1.9"><div class="icon serif" style="width:104px;height:104px;font-size:52px;background:var(--marsala);color:var(--verde)">4</div><h3 style="margin-top:28px">Vive</h3><p class="lead" style="font-size:31px;margin-top:8px">Participa da atividade e conhece novas pessoas e lugares.</p></div>
+    </div>
+  </div>
+  <div class="a" style="--d:2.2;margin-top:auto;display:flex;gap:48px;align-items:center;background:var(--marsala);color:var(--creme);border-radius:32px;padding:44px 52px">
+    <div style="width:360px;flex:none"><p class="kicker" style="color:var(--verde)">Praça</p><p class="serif" style="font-size:60px;line-height:1.05">Brasília · DF</p></div>
+    <p style="flex:1;font-size:30px;color:#e0cfc0">Aplicativo como canal de descoberta e compra.</p>
+    <p style="flex:1;font-size:30px;color:#e0cfc0">Eventos em espaços físicos e estabelecimentos parceiros.</p>
+    <p style="flex:1;font-size:30px;color:#e0cfc0">Rede de negócios locais como parte da experiência.</p>
+  </div>
+  <aside hidden>A jornada sai do celular e termina na rua: descobre, escolhe, participa, vive.
+Praça: Brasília. O app é o canal; os eventos acontecem em espaços físicos e negócios parceiros.</aside>
+</section>
+
+<!-- ═══════════ ATO 4 · DIFERENCIAÇÃO E FATOR X ═══════════ -->
+<section class="slide night" style="gap:60px" data-title="Diferenciais">
+  <img class="kb" src="img/s12.jpg" alt="" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;opacity:.55">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,18,22,.45),rgba(26,18,22,.96) 72%)"></div>
+  <div style="position:relative"><p class="kicker a">Diferenciais competitivos</p><h2 class="a" style="--d:.15;margin-top:18px;width:1500px;font-size:94px">Não vendemos apenas ingressos. <span class="green"><em>Criamos possibilidades.</em></span></h2></div>
+  <div style="position:relative;margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:56px">
+    <div class="a" style="--d:.5;border-top:3px solid var(--verde);padding-top:34px"><h3 style="font-size:64px">Curadoria</h3><p class="lead" style="margin-top:14px">Experiências selecionadas para estimular descobertas.</p></div>
+    <div class="a" style="--d:.7;border-top:3px solid var(--verde);padding-top:34px"><h3 style="font-size:64px">Conexão</h3><p class="lead" style="margin-top:14px">Oportunidades reais de interação presencial.</p></div>
+    <div class="a" style="--d:.9;border-top:3px solid var(--verde);padding-top:34px"><h3 style="font-size:64px">Ecossistema local</h3><p class="lead" style="margin-top:14px">Experiências conectadas a negócios de Brasília.</p></div>
+  </div>
+  <aside hidden>Curadoria: a gente escolhe, a pessoa não precisa garimpar. Conexão: grupos pequenos e formatos para interagir. Ecossistema local: cada experiência acontece com um negócio de Brasília.</aside>
+</section>
+
+<section class="slide navy" style="padding:0" data-title="ALÔ, AFORA?" data-alo>
+  <img class="kb" src="img/s13-cabine.jpg" alt="Cabine telefônica marsala da AFORA com telefone vintage, ao entardecer em Brasília" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(45,58,71,0) 18%,rgba(45,58,71,.88) 52%,rgba(45,58,71,.97) 100%)"></div>
+  <div style="position:absolute;left:1000px;top:0;bottom:0;width:800px;display:flex;flex-direction:column;justify-content:center;gap:36px">
+    <p class="kicker a">Fator X · Marketing de experiência · Ativação urbana</p>
+    <button id="ringBtn" class="a" title="Tocar o telefone" style="--d:.2;width:132px;height:132px;border-radius:50%;border:0;background:var(--vinho);color:var(--creme);cursor:pointer;display:flex;align-items:center;justify-content:center;animation:pulse 1.6s ease-out infinite">
+      <svg id="ringIcon" width="64" height="64"><use href="#i-phone"/></svg>
+    </button>
+    <h1 class="a" style="--d:.35;font-size:150px">ALÔ, AFORA?</h1>
+    <p class="a serif" style="--d:.6;font-size:56px;line-height:1.2;color:#e6dccf"><em>Uma ligação. Um convite.<br>Uma nova experiência.</em></p>
+    <p class="a" style="--d:.9;font-size:24px;color:rgba(238,224,209,.6)">Toque no telefone</p>
+  </div>
+  <div id="invite" style="position:absolute;left:280px;top:250px;width:620px;padding:44px;border-radius:26px;background:var(--creme);color:var(--marsala);border:2.5px dashed var(--vinho);display:flex;gap:34px;align-items:center;box-shadow:0 60px 120px -30px rgba(0,0,0,.7);opacity:0;transform:translateY(80px) rotate(-8deg) scale(.9);transition:opacity .7s,transform .9s var(--ease);pointer-events:none">
+    <img src="img/qr.png" alt="QR Code do convite" style="width:200px;height:200px;border-radius:10px">
+    <div><p style="font:700 22px var(--sans);letter-spacing:.2em;color:var(--vinho)">CONVITE Nº 01</p><p class="serif" style="font-size:54px;line-height:1.05;margin-top:10px">Sunset Sessions</p><p style="font-size:26px;color:var(--muted);margin-top:10px">Dom, 6 dez · 17h · Lago Norte</p><p style="font-size:22px;color:var(--muted);margin-top:14px">Escaneie para garantir sua vaga.</p></div>
+  </div>
+  <aside hidden>Momento de maior impacto. Toque no telefone: ele toca e o convite aparece.
+Cabines marsala pela cidade. Toda semana o telefone toca; quem atende recebe um convite para o fim de semana e um bilhete físico com QR Code.
+É a marca saindo do digital e indo até as pessoas, na rua.</aside>
+</section>
+
+<section class="slide navy" style="gap:50px" data-title="ALÔ · como funciona">
+  <div><p class="kicker a">ALÔ, AFORA? · Como funciona</p><h2 class="a" style="--d:.15;margin-top:18px;font-size:80px">Do toque inesperado à experiência vivida.</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:44px">
+    <div class="a" style="--d:.4"><img class="photo" src="img/s01.webp" alt="Pessoa caminhando por Brasília" style="width:100%;height:300px;object-fit:cover"><p class="kicker" style="margin-top:28px">1 · Caminhando</p><p style="font-size:30px;color:#d5dbe1;margin-top:10px">No caminho de sempre, um telefone toca dentro de uma cabine marsala.</p></div>
+    <div class="a" style="--d:.7"><img class="photo" src="img/s13-cabine.jpg" alt="Cabine AFORA com o telefone" style="width:100%;height:300px;object-fit:cover;object-position:18% 50%"><p class="kicker" style="margin-top:28px">2 · Atendendo</p><p style="font-size:30px;color:#d5dbe1;margin-top:10px">Quem atende ouve um convite para uma experiência do fim de semana.</p></div>
+    <div class="a" style="--d:1"><div style="height:300px;border-radius:28px;background:var(--creme);border:2.5px dashed var(--vinho);display:flex;align-items:center;gap:28px;padding:34px;color:var(--marsala)"><img src="img/qr.png" alt="" style="width:170px;height:170px;border-radius:8px"><div><p style="font:700 20px var(--sans);letter-spacing:.18em;color:var(--vinho)">CONVITE Nº 01</p><p class="serif" style="font-size:44px;line-height:1.05;margin-top:8px">Sunset Sessions</p><p style="font-size:24px;color:var(--muted);margin-top:8px">Dom, 6 dez · Lago Norte</p></div></div><p class="kicker" style="margin-top:28px">3 · Recebendo o convite</p><p style="font-size:30px;color:#d5dbe1;margin-top:10px">O bilhete com QR Code leva direto ao app para garantir a vaga.</p></div>
+  </div>
+  <p class="a serif" style="--d:1.4;margin-top:auto;font-size:42px"><em>A cabine traduz a marca: tira a pessoa do automático no meio do caminho e a leva a viver uma experiência real.</em></p>
+  <aside hidden>Como a ativação traduz o posicionamento:
+1. Interrupção positiva da rotina. 2. Interação: a pessoa escolhe atender. 3. Conversão: o bilhete com QR Code leva ao app.
+Tudo com a identidade AFORA: cabine marsala, telefone vintage, bilhete creme. A mesma marca do app, dos eventos e dos benefícios.</aside>
+</section>
+
+<section class="slide light" style="gap:70px" data-title="Por que essa experiência">
+  <div><p class="kicker a">Por que essa experiência?</p><h2 class="a" style="--d:.15;margin-top:18px;width:1600px;font-size:90px">A marca não espera ser encontrada. <span class="accent"><em>Ela vai ao encontro das pessoas.</em></span></h2></div>
+  <div style="margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:40px">
+    <div class="card a hover-lift" style="--d:.5"><div class="icon"><svg><use href="#i-bulb"/></svg></div><h3 style="margin-top:30px;font-size:60px">Surpresa</h3><p class="lead" style="margin-top:12px">Rompe a previsibilidade da rotina.</p></div>
+    <div class="card a hover-lift" style="--d:.7"><div class="icon"><svg><use href="#i-chat"/></svg></div><h3 style="margin-top:30px;font-size:60px">Interação</h3><p class="lead" style="margin-top:12px">Transforma o público em participante ativo.</p></div>
+    <div class="card a hover-lift" style="--d:.9"><div class="icon"><svg><use href="#i-star"/></svg></div><h3 style="margin-top:30px;font-size:60px">Memorabilidade</h3><p class="lead" style="margin-top:12px">Cria uma lembrança física e emocional associada à marca.</p></div>
+  </div>
+  <aside hidden>Surpresa: ninguém espera um telefone tocar para si. Interação: a pessoa age, atende, escolhe. Memorabilidade: o bilhete físico e a história contada depois ficam associados à AFORA.</aside>
+</section>
+
+<!-- ═══════════ ATO 5 · ENCERRAMENTO ═══════════ -->
+<section class="slide night" style="justify-content:center" data-title="Encerramento">
+  <img class="kb" src="img/s16.jpg" alt="Catedral de Brasília ao entardecer" style="position:absolute;right:0;top:0;width:1040px;height:1080px;object-fit:cover">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#1a1216 42%,rgba(26,18,22,.55) 70%,rgba(26,18,22,.1) 100%)"></div>
+  <svg class="star" style="left:1180px;top:200px"><use href="#i-star"/></svg>
+  <div style="position:relative;width:1150px">
+    <h1 class="a" style="--d:.1;font-size:118px">A vida não acontece no automático.</h1>
+    <h1 class="a green" style="--d:.9;font-size:118px;margin-top:20px"><em>Ela acontece AFORA.</em></h1>
+    <p class="a serif" style="--d:1.8;font-size:50px;color:#e6dccf;margin-top:56px">E você, vai continuar fazendo sempre as mesmas coisas?</p>
+  </div>
+  <div class="a" style="--d:2.4;position:absolute;left:128px;right:128px;bottom:84px;display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:40px"><img src="../assets/logo-light.png" alt="AFORA" style="width:330px"><p class="kicker" style="font-size:30px">Saia do automático.</p></div>
+    <div style="display:flex;align-items:center;gap:22px"><p style="font-size:26px;color:var(--muted-d);text-align:right">Experimente<br>o app</p><img src="img/qr.png" alt="QR Code do app" style="width:160px;height:160px;border-radius:12px"></div>
+  </div>
+  <aside hidden>Devagar, olhando para a banca: "A vida não acontece no automático. Ela acontece AFORA."
+"E você, vai continuar fazendo sempre as mesmas coisas?"
+Encerramento: "AFORA. Saia do automático."</aside>
+</section>
+
+</div></div>
+
+<div id="bar"></div><div id="count"></div>
+<button class="nav" id="prev" aria-label="Slide anterior">‹</button><button class="nav" id="next" aria-label="Próximo slide">›</button>
+<div id="help">← → ou espaço para navegar · F tela cheia · N notas</div>
+<div id="notes"></div>
+
+<script>
+{
+const stage = document.getElementById('stage');
+const slides = [...document.querySelectorAll('.slide')];
+const bar = document.getElementById('bar'), count = document.getElementById('count'), notes = document.getElementById('notes');
+let cur = -1;
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+
+function go(n) {
+  n = Math.max(0, Math.min(slides.length - 1, n));
+  if (n === cur) return;
+  if (cur >= 0) slides[cur].classList.remove('active');
+  cur = n;
+  const s = slides[cur];
+  // re-trigger entrance animations on every visit
+  void s.offsetWidth;
+  s.classList.add('active');
+  bar.style.width = ((cur + 1) / slides.length * 100) + '%';
+  count.textContent = String(cur + 1).padStart(2, '0') + ' / ' + slides.length;
+  const a = s.querySelector('aside'); notes.textContent = (s.dataset.title || '') + '\n\n' + (a ? a.textContent.trim() : '');
+  history.replaceState(null, '', '#' + (cur + 1));
+  onEnter(s);
+}
+const next = () => go(cur + 1), prev = () => go(cur - 1);
+
+// per-slide behaviour
+const jline = document.getElementById('jline');
+function onEnter(s) {
+  if (jline) { jline.style.transition = 'none'; jline.style.width = '0'; if (s.contains(jline)) requestAnimationFrame(() => requestAnimationFrame(() => { jline.style.transition = ''; jline.style.width = 'calc(100% - 104px)'; })); }
+  if (s.hasAttribute('data-app')) { const f = document.getElementById('liveapp'); if (!f.src) f.src = f.dataset.src; }
+  resetInvite();
+}
+
+// live app
+document.getElementById('appReset').addEventListener('click', () => { const f = document.getElementById('liveapp'); f.src = f.dataset.src + '?r=' + Date.now(); });
+const live = document.getElementById('liveapp');
+live.addEventListener('mouseleave', () => { live.blur(); window.focus(); });
+
+// ALÔ: the phone rings and the invite appears
+let actx;
+function ringSound() {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = actx.currentTime, g = actx.createGain(); g.connect(actx.destination); g.gain.value = 0;
+    [440, 480].forEach(fq => { const o = actx.createOscillator(); o.frequency.value = fq; o.connect(g); o.start(t0); o.stop(t0 + 3.2); });
+    [0, 1.6].forEach(st => { g.gain.setValueAtTime(0, t0 + st); g.gain.linearRampToValueAtTime(.08, t0 + st + .05); g.gain.setValueAtTime(.08, t0 + st + 1); g.gain.linearRampToValueAtTime(0, t0 + st + 1.05); });
+  } catch (e) {}
+}
+const invite = document.getElementById('invite'), ringIcon = document.getElementById('ringIcon');
+function resetInvite() { invite.style.opacity = 0; invite.style.transform = 'translateY(80px) rotate(-8deg) scale(.9)'; ringIcon.style.animation = ''; }
+document.getElementById('ringBtn').addEventListener('click', () => {
+  ringSound();
+  ringIcon.style.animation = 'ring 1.1s ease-in-out 3';
+  setTimeout(() => { invite.style.opacity = 1; invite.style.transform = 'translateY(0) rotate(-3deg) scale(1)'; }, 2600);
+});
+
+// keyboard, presenter clickers, swipe
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'ArrowUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+  else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('notes');
+});
+document.getElementById('next').onclick = next; document.getElementById('prev').onclick = prev;
+let tx = null;
+addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60) dx < 0 ? next() : prev(); tx = null; });
+let uiT; addEventListener('mousemove', () => { document.body.classList.add('show-ui'); clearTimeout(uiT); uiT = setTimeout(() => document.body.classList.remove('show-ui'), 2200); });
+
+go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+}
+</script>
+</body>
+</html>
