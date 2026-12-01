@@ -89,8 +89,9 @@ body.notes #notes{display:block}
 .logo-glow{animation:logoglow 4.5s ease-in-out infinite}
 .sw{height:130px;border-radius:22px;animation:swglow 6s ease-in-out infinite;animation-delay:calc(var(--k) * 1.1s + 1.2s)}
 .levitate{animation:levitate 5.5s ease-in-out infinite alternate}
-.kit{animation:levitate 7s ease-in-out infinite alternate;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
-@media (prefers-reduced-motion:reduce){.glow,.sweep,.sw,.levitate,.kit,.logo-glow{animation:none}.a,.kb{transition:none!important;opacity:1!important;transform:none!important}.star{animation:none}}
+.kitobj{display:block;filter:drop-shadow(0 22px 18px rgba(20,8,12,.55));animation:objfloat 6s ease-in-out infinite alternate}
+@keyframes objfloat{0%{transform:translateY(-14px) rotate(calc(var(--r) * -1))}100%{transform:translateY(14px) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.glow,.sweep,.sw,.levitate,.kitobj,.logo-glow{animation:none}.a,.kb{transition:none!important;opacity:1!important;transform:none!important}.star{animation:none}}
 </style>
 </head>
 <body>
@@ -163,13 +164,17 @@ Três palavras resumem o que buscam: descoberta, conexão, movimento. Elas guiam
 </section>
 
 <!-- ═══════════ ATO 2 · O UNIVERSO DA MARCA ═══════════ -->
-<section class="slide wine" style="flex-direction:row;gap:96px;align-items:center" data-title="A marca">
+<section class="slide wine" style="flex-direction:row;gap:72px;align-items:center" data-title="A marca">
   <div class="shine" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span><span class="sweep"></span><svg class="star" style="left:90px;top:120px;width:22px;height:22px;animation-delay:0s"><use href="#i-star"/></svg><svg class="star" style="left:860px;top:90px;width:16px;height:16px;animation-delay:1.3s"><use href="#i-star"/></svg><svg class="star" style="left:1180px;top:200px;width:26px;height:26px;animation-delay:2.6s"><use href="#i-star"/></svg><svg class="star" style="left:1760px;top:110px;width:18px;height:18px;animation-delay:0.7s"><use href="#i-star"/></svg><svg class="star" style="left:1840px;top:520px;width:24px;height:24px;animation-delay:3.4s"><use href="#i-star"/></svg><svg class="star" style="left:980px;top:640px;width:14px;height:14px;animation-delay:1.9s"><use href="#i-star"/></svg><svg class="star" style="left:120px;top:930px;width:20px;height:20px;animation-delay:2.2s"><use href="#i-star"/></svg><svg class="star" style="left:700px;top:980px;width:16px;height:16px;animation-delay:0.4s"><use href="#i-star"/></svg><svg class="star" style="left:1500px;top:960px;width:22px;height:22px;animation-delay:3s"><use href="#i-star"/></svg><svg class="star" style="left:1640px;top:330px;width:14px;height:14px;animation-delay:4.1s"><use href="#i-star"/></svg><svg class="star" style="left:420px;top:60px;width:14px;height:14px;animation-delay:3.7s"><use href="#i-star"/></svg><svg class="star" style="left:1320px;top:760px;width:18px;height:18px;animation-delay:1.1s"><use href="#i-star"/></svg></div>
-  <div style="position:relative;width:760px;flex:none;display:flex;flex-direction:column;gap:40px">
-    <div class="a zoom" style="--d:.1"><img class="logo-glow" style="width:660px" src="../assets/logo-light.png" alt="AFORA"></div>
+  <div style="position:relative;width:760px;flex:none;display:flex;flex-direction:column;gap:34px">
+    <div class="a zoom" style="--d:.1"><img class="logo-glow" style="width:600px" src="../assets/logo-light.png" alt="AFORA"></div>
     <h2 class="a" style="--d:.4;font-size:80px"><em>Saia do automático.</em></h2>
     <p class="a lead" style="--d:.55">Viva mais a cidade. Conecte-se com novas experiências.</p>
     <div style="display:flex;flex-wrap:wrap;gap:14px"><span class="pill a" style="--d:.7">Acolhedora</span><span class="pill a" style="--d:.8">Contemporânea</span><span class="pill a" style="--d:.9">Divertida</span><span class="pill a" style="--d:1">Sofisticada</span></div>
+    <div class="a" style="--d:1.1;display:flex;gap:64px">
+      <div><p class="kicker">Títulos</p><p class="serif" style="font-size:84px;line-height:1.1">Aa</p><p class="lead" style="font-size:24px">TAN Aegean · serifada</p></div>
+      <div><p class="kicker">Texto</p><p style="font-size:84px;line-height:1.1">Aa</p><p class="lead" style="font-size:24px">Glacial Indifference</p></div>
+    </div>
   </div>
   <div style="position:relative;flex:1;display:flex;flex-direction:column;gap:40px">
     <div>
@@ -182,11 +187,20 @@ Três palavras resumem o que buscam: descoberta, conexão, movimento. Elas guiam
         <div class="a zoom" style="--d:.9;flex:1"><div class="sw" style="--k:4;background:#2d3a47"></div><p style="font-size:24px;margin-top:12px">Azul-noite</p></div>
       </div>
     </div>
-    <div class="a" style="--d:1;display:flex;gap:64px">
-      <div><p class="kicker">Títulos</p><p class="serif" style="font-size:100px;line-height:1.1">Aa</p><p class="lead" style="font-size:24px">TAN Aegean · serifada</p></div>
-      <div><p class="kicker">Texto</p><p style="font-size:100px;line-height:1.1">Aa</p><p class="lead" style="font-size:24px">Glacial Indifference</p></div>
+    <div style="position:relative;height:570px">
+      <div class="a zoom" style="--d:0.90;position:absolute;left:0px;top:0px"><img class="kitobj" src="img/kit/caixa.png" alt="caixa AFORA" style="width:340px;height:232px;--r:-3deg;animation-duration:5.0s;animation-delay:0.0s"></div>
+      <div class="a zoom" style="--d:0.98;position:absolute;left:365px;top:24px"><img class="kitobj" src="img/kit/chaveiro.png" alt="chaveiro AFORA" style="width:66px;height:129px;--r:5deg;animation-duration:5.9s;animation-delay:-0.7s"></div>
+      <div class="a zoom" style="--d:1.06;position:absolute;left:500px;top:0px"><img class="kitobj" src="img/kit/ecobag.png" alt="ecobag AFORA" style="width:301px;height:271px;--r:3deg;animation-duration:6.8s;animation-delay:-1.4s"></div>
+      <div class="a zoom" style="--d:1.14;position:absolute;left:372px;top:170px"><img class="kitobj" src="img/kit/garrafa.png" alt="garrafa AFORA" style="width:91px;height:222px;--r:-4deg;animation-duration:7.7s;animation-delay:-2.1s"></div>
+      <div class="a zoom" style="--d:1.22;position:absolute;left:0px;top:290px"><img class="kitobj" src="img/kit/saquinho.png" alt="saquinho AFORA" style="width:164px;height:170px;--r:4deg;animation-duration:5.0s;animation-delay:-2.8s"></div>
+      <div class="a zoom" style="--d:1.30;position:absolute;left:190px;top:262px"><img class="kitobj" src="img/kit/caderno.png" alt="caderno AFORA" style="width:139px;height:164px;--r:-5deg;animation-duration:5.9s;animation-delay:-3.5s"></div>
+      <div class="a zoom" style="--d:1.38;position:absolute;left:470px;top:300px"><img class="kitobj" src="img/kit/cartao.png" alt="cartao AFORA" style="width:98px;height:86px;--r:6deg;animation-duration:6.8s;animation-delay:-4.2s"></div>
+      <div class="a zoom" style="--d:1.46;position:absolute;left:606px;top:300px"><img class="kitobj" src="img/kit/oculos.png" alt="oculos AFORA" style="width:143px;height:87px;--r:-3deg;animation-duration:7.7s;animation-delay:-4.9s"></div>
+      <div class="a zoom" style="--d:1.54;position:absolute;left:352px;top:430px"><img class="kitobj" src="img/kit/hidratante.png" alt="hidratante AFORA" style="width:63px;height:102px;--r:5deg;animation-duration:5.0s;animation-delay:-5.6s"></div>
+      <div class="a zoom" style="--d:1.62;position:absolute;left:478px;top:428px"><img class="kitobj" src="img/kit/porta-copo.png" alt="porta copo AFORA" style="width:74px;height:68px;--r:-6deg;animation-duration:5.9s;animation-delay:-6.3s"></div>
+      <div class="a zoom" style="--d:1.70;position:absolute;left:206px;top:456px"><img class="kitobj" src="img/kit/scrunchie.png" alt="scrunchie AFORA" style="width:109px;height:110px;--r:4deg;animation-duration:6.8s;animation-delay:-7.0s"></div>
+      <div class="a zoom" style="--d:1.78;position:absolute;left:596px;top:410px"><img class="kitobj" src="img/kit/postal.png" alt="postal AFORA" style="width:191px;height:140px;--r:-4deg;animation-duration:7.7s;animation-delay:-7.7s"></div>
     </div>
-    <div class="a zoom" style="--d:1.2"><img class="photo kit" style="width:100%;height:330px;object-fit:cover" src="../assets/kit-brindes.png" alt="Kit de produtos AFORA"></div>
   </div>
   <aside hidden>O nome AFORA: ir para fora do automático.
 Personalidade: acolhedora, contemporânea, divertida e sofisticada.
@@ -359,7 +373,7 @@ Tudo com a identidade AFORA: cabine marsala, telefone vintage, bilhete creme. A 
 
 <!-- ═══════════ ATO 5 · ENCERRAMENTO ═══════════ -->
 <section class="slide night" style="justify-content:flex-start;padding-top:250px" data-title="Encerramento">
-  <img class="kb" src="img/s16.webp" alt="Letreiro Eu ♥ Brasília ao pôr do sol, com o Congresso ao fundo" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover">
+  <img class="kb" src="img/s16.jpg" alt="Catedral de Brasília e as esculturas dos Evangelistas ao pôr do sol" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,18,22,.92) 0%,rgba(26,18,22,.78) 45%,rgba(26,18,22,.05) 75%)"></div>
   <svg class="star" style="left:1180px;top:200px"><use href="#i-star"/></svg>
   <div style="position:relative;width:1500px">
@@ -371,6 +385,7 @@ Tudo com a identidade AFORA: cabine marsala, telefone vintage, bilhete creme. A 
     <div style="display:flex;align-items:center;gap:40px"><img src="../assets/logo-light.png" alt="AFORA" style="width:330px"><p class="kicker" style="font-size:30px">Saia do automático.</p></div>
     <div style="display:flex;align-items:center;gap:22px"><p style="font-size:26px;color:var(--muted-d);text-align:right">Experimente<br>o app</p><img src="img/qr.png" alt="QR Code do app" style="width:130px;height:130px;border-radius:12px"></div>
   </div>
+  <p style="position:absolute;right:28px;bottom:40px;font-size:16px;color:rgba(238,224,209,.55)">Foto: © SaltaConmigo.com</p>
   <aside hidden>Devagar, olhando para a banca: "A vida não acontece no automático. Ela acontece AFORA."
 "E você, vai continuar fazendo sempre as mesmas coisas?"
 Encerramento: "AFORA. Saia do automático."</aside>
@@ -428,21 +443,15 @@ const live = document.getElementById('liveapp');
 live.addEventListener('mouseleave', () => { live.blur(); window.focus(); });
 
 // ALÔ: the phone rings and the invite appears
-let actx;
-function ringSound() {
-  try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    const t0 = actx.currentTime, g = actx.createGain(); g.connect(actx.destination); g.gain.value = 0;
-    [440, 480].forEach(fq => { const o = actx.createOscillator(); o.frequency.value = fq; o.connect(g); o.start(t0); o.stop(t0 + 3.2); });
-    [0, 1.6].forEach(st => { g.gain.setValueAtTime(0, t0 + st); g.gain.linearRampToValueAtTime(.08, t0 + st + .05); g.gain.setValueAtTime(.08, t0 + st + 1); g.gain.linearRampToValueAtTime(0, t0 + st + 1.05); });
-  } catch (e) {}
-}
+const bell = window.__bell = new Audio('img/telefone.mp3'); bell.preload = 'auto'; bell.volume = 1;
+function ringSound() { try { bell.pause(); bell.currentTime = 0; bell.play().catch(() => {}); } catch (e) {} }
 const invite = document.getElementById('invite'), ringIcon = document.getElementById('ringIcon');
-function resetInvite() { invite.style.opacity = 0; invite.style.transform = 'translateY(80px) rotate(-8deg) scale(.9)'; ringIcon.style.animation = ''; }
+function resetInvite() { try { bell.pause(); } catch (e) {} invite.style.opacity = 0; invite.style.transform = 'translateY(80px) rotate(-8deg) scale(.9)'; ringIcon.style.animation = ''; }
 document.getElementById('ringBtn').addEventListener('click', () => {
   ringSound();
-  ringIcon.style.animation = 'ring 1.1s ease-in-out 3';
-  setTimeout(() => { invite.style.opacity = 1; invite.style.transform = 'translateY(0) rotate(-3deg) scale(1)'; }, 2600);
+  ringIcon.style.animation = 'ring 1.1s ease-in-out 4';
+  // two long rings, then someone answers: the bell stops and the invite appears
+  setTimeout(() => { bell.pause(); invite.style.opacity = 1; invite.style.transform = 'translateY(0) rotate(-3deg) scale(1)'; }, 4700);
 });
 
 // keyboard, presenter clickers, swipe
