@@ -90,6 +90,12 @@ body.notes #notes{display:block}
 .sw{height:130px;border-radius:22px;animation:swglow 6s ease-in-out infinite;animation-delay:calc(var(--k) * 1.1s + 1.2s)}
 .levitate{animation:levitate 5.5s ease-in-out infinite alternate}
 .mono-float{animation:logoglow 4.5s ease-in-out infinite}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.6s var(--ease);transition-delay:calc(var(--d,0) * 1s)}
+.active .draw{stroke-dashoffset:0}
+.slide:not(.active) .draw{transition:none}
+.a.pillar{transform:translateY(160px)} .active .a.pillar{transform:none}
+.pillar-card{height:330px;border-radius:30px 30px 18px 18px;background:rgba(238,224,209,.07);border:1.5px solid rgba(238,224,209,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.pillar-card .icon{width:104px;height:104px}.pillar-card .icon svg{width:50px;height:50px}
 .b10 .kitobj{filter:drop-shadow(0 24px 20px rgba(77,37,53,.35))}
 .b10 .phone{box-shadow:0 50px 90px -35px rgba(77,37,53,.6)}
 .kitobj{display:block;filter:drop-shadow(0 22px 18px rgba(20,8,12,.55));animation:objfloat 6s ease-in-out infinite alternate}
@@ -109,6 +115,8 @@ body.notes #notes{display:block}
   <symbol id="i-ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3.4h-17v-3.4a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v10"/></g></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6 3.8h3.2l1.6 4.4-2.2 1.4a11 11 0 0 0 5.8 5.8l1.4-2.2 4.4 1.6V18a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4 6a2 2 0 0 1 2-2.2z"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
 </svg>
 
@@ -125,11 +133,11 @@ Sem título nem logo: a banca se reconhece na cena antes de conhecer a marca.</a
 <section class="slide night" style="justify-content:center" data-title="Pé na porta">
   <svg class="star" style="left:1640px;top:220px"><use href="#i-star"/></svg>
   <svg class="star" style="left:1500px;top:760px;animation-delay:1.6s;width:18px;height:18px"><use href="#i-star"/></svg>
-  <h1 class="a" style="--d:.1;width:1500px">Brasília não tem falta de lugares.</h1>
-  <h1 class="a green" style="--d:.8;margin-top:24px"><em>Tem falta de descobertas.</em></h1>
-  <p class="a lead" style="--d:1.6;margin-top:80px;width:1250px;font-size:40px">E, muitas vezes, o problema não é não querer sair. É não saber por onde começar.</p>
-  <aside hidden>"Brasília não tem falta de lugares." (pausa) "Tem falta de descobertas."
-Depois, mais baixo: o problema não é falta de vontade, é não saber por onde começar.</aside>
+  <h1 class="a" style="--d:.1;width:1600px;font-size:118px">Brasília não tem falta de oportunidades,</h1>
+  <h1 class="a green" style="--d:.8;margin-top:20px;font-size:118px"><em>você que não sabe encontrá-las.</em></h1>
+  <p class="a lead" style="--d:1.6;margin-top:80px;width:1300px;font-size:42px">E se uma das melhores experiências da sua vida pudesse acontecer na sua própria cidade?</p>
+  <aside hidden>"Brasília não tem falta de oportunidades," (pausa) "você que não sabe encontrá-las."
+Depois, mais baixo, como provocação: "E se uma das melhores experiências da sua vida pudesse acontecer na sua própria cidade?"</aside>
 </section>
 
 <section class="slide light" style="flex-direction:row;gap:80px;align-items:center" data-title="As dores">
@@ -147,23 +155,30 @@ Depois, mais baixo: o problema não é falta de vontade, é não saber por onde 
 Repetição, descoberta, organização e conexão: a AFORA responde a cada uma nos próximos slides.</aside>
 </section>
 
-<section class="slide wine" style="flex-direction:row;gap:56px;align-items:center" data-title="Para quem existe">
-  <div style="width:760px;flex:none;display:flex;flex-direction:column;gap:34px">
-    <p class="kicker a">Público-alvo</p>
-    <h2 class="a" style="--d:.15">Para quem quer mais da cidade.</h2>
-    <p class="a lead" style="--d:.3;font-size:34px">Jovens adultos de Brasília que desejam sair da rotina, descobrir novos lugares, experimentar atividades diferentes e ampliar suas conexões sociais.</p>
-    <div style="margin-top:20px">
-      <p class="serif a" style="--d:.6;font-size:96px;line-height:1.04;color:var(--verde)">DESCOBERTA.</p>
-      <p class="serif a" style="--d:.8;font-size:96px;line-height:1.04">CONEXÃO.</p>
-      <p class="serif a" style="--d:1;font-size:96px;line-height:1.04;color:#e6a3b8">MOVIMENTO.</p>
+<section class="slide night" style="gap:28px" data-title="Arquitetura das experiências">
+  <svg class="star" style="left:1700px;top:160px"><use href="#i-star"/></svg>
+  <div><p class="kicker a">Como a AFORA pensa cada encontro</p><h2 class="a" style="--d:.15;margin-top:16px;font-size:92px">Arquitetura das experiências</h2></div>
+  <div style="position:relative;height:580px;margin-top:8px">
+    <svg width="1664" height="250" viewBox="0 0 1664 250" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true">
+      <path class="draw" style="--len:1500;--d:1.5" d="M193 250 Q832 -170 1471 250" fill="none" stroke="#c0d58f" stroke-width="3" stroke-linecap="round"/>
+      <path class="draw" style="--len:190;--d:2.3" d="M619 70 V250" fill="none" stroke="#c0d58f" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+      <path class="draw" style="--len:190;--d:2.3" d="M1045 70 V250" fill="none" stroke="#c0d58f" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+    </svg>
+    <svg class="a zoom" style="--d:2.7;position:absolute;left:810px;top:20px;width:44px;height:44px;color:#c0d58f"><use href="#i-star"/></svg>
+    <div style="position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:40px">
+      <div class="a pillar" style="--d:.4"><div class="pillar-card"><div class="icon"><svg><use href="#i-users"/></svg></div><h3 style="font-size:64px">Pessoas</h3></div></div>
+      <div class="a pillar" style="--d:.65"><div class="pillar-card"><div class="icon"><svg><use href="#i-pin"/></svg></div><h3 style="font-size:64px">Local</h3></div></div>
+      <div class="a pillar" style="--d:.9"><div class="pillar-card"><div class="icon"><svg><use href="#i-star"/></svg></div><h3 style="font-size:64px">O evento</h3></div></div>
+      <div class="a pillar" style="--d:1.15"><div class="pillar-card"><div class="icon"><svg><use href="#i-heart"/></svg></div><h3 style="font-size:64px">Memória</h3></div></div>
     </div>
   </div>
-  <div style="position:relative;flex:1;height:900px;margin:-20px 0">
-    <img class="a tilt photo" style="--d:.3;position:absolute;left:0;top:0;width:510px;height:680px;object-fit:cover;border-radius:255px 255px 28px 28px" src="img/s04a.webp" alt="Amigos conversando num píer à beira de um lago">
-    <img class="a tilt photo" style="--d:.6;position:absolute;right:0;bottom:0;width:560px;height:420px;object-fit:cover" src="img/s04b.webp" alt="Amigas se abraçando numa rua iluminada à noite">
-  </div>
-  <aside hidden>Jovens adultos de Brasília que querem sair da rotina.
-Três palavras resumem o que buscam: descoberta, conexão, movimento. Elas guiam tudo o que a AFORA faz.</aside>
+  <p class="a serif" style="--d:3.1;margin-top:auto;font-size:54px;color:#efe4d8"><em>Como a gente transforma isso em produto?</em></p>
+  <aside hidden>Toda experiência AFORA é construída sobre quatro pilares, como uma obra de Brasília:
+Pessoas: quem vai estar junto, em grupos pequenos, para que a conexão aconteça.
+Local: espaços e negócios parceiros da cidade, escolhidos a dedo.
+O evento: a atividade em si, com curadoria e tema.
+Memória: o que fica depois, a lembrança, o brinde, a história para contar.
+Feche com a pergunta: "Como a gente transforma isso em produto?" e passe para a marca.</aside>
 </section>
 
 <!-- ═══════════ ATO 2 · O UNIVERSO DA MARCA ═══════════ -->
@@ -202,6 +217,25 @@ Três palavras resumem o que buscam: descoberta, conexão, movimento. Elas guiam
   <aside hidden>O nome AFORA: ir para fora do automático.
 Personalidade: acolhedora, contemporânea, divertida e sofisticada.
 Marsala, vinho e creme, com verde como respiro e azul-noite da campanha ALÔ. Tudo, do app à cabine, é a mesma família.</aside>
+</section>
+
+<section class="slide wine" style="flex-direction:row;gap:56px;align-items:center" data-title="Para quem existe">
+  <div style="width:760px;flex:none;display:flex;flex-direction:column;gap:34px">
+    <p class="kicker a">Público-alvo</p>
+    <h2 class="a" style="--d:.15">Para quem quer mais da cidade.</h2>
+    <p class="a lead" style="--d:.3;font-size:34px">Jovens adultos de Brasília que desejam sair da rotina, descobrir novos lugares, experimentar atividades diferentes e ampliar suas conexões sociais.</p>
+    <div style="margin-top:20px">
+      <p class="serif a" style="--d:.6;font-size:96px;line-height:1.04;color:var(--verde)">DESCOBERTA.</p>
+      <p class="serif a" style="--d:.8;font-size:96px;line-height:1.04">CONEXÃO.</p>
+      <p class="serif a" style="--d:1;font-size:96px;line-height:1.04;color:#e6a3b8">MOVIMENTO.</p>
+    </div>
+  </div>
+  <div style="position:relative;flex:1;height:900px;margin:-20px 0">
+    <img class="a tilt photo" style="--d:.3;position:absolute;left:0;top:0;width:510px;height:680px;object-fit:cover;border-radius:255px 255px 28px 28px" src="img/s04a.webp" alt="Amigos conversando num píer à beira de um lago">
+    <img class="a tilt photo" style="--d:.6;position:absolute;right:0;bottom:0;width:560px;height:420px;object-fit:cover" src="img/s04b.webp" alt="Amigas se abraçando numa rua iluminada à noite">
+  </div>
+  <aside hidden>Jovens adultos de Brasília que querem sair da rotina.
+Três palavras resumem o que buscam: descoberta, conexão, movimento. Elas guiam tudo o que a AFORA faz.</aside>
 </section>
 
 <section class="slide light" style="justify-content:center" data-title="Proposta única de valor">
