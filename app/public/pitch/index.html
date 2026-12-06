@@ -273,10 +273,10 @@ Experiências: repetição e descoberta. Conexões: vontade de conhecer gente. B
   <div style="width:560px;flex:none;display:flex;flex-direction:column;gap:30px">
     <p class="kicker a">O aplicativo</p>
     <h2 class="a" style="--d:.15;font-size:84px">Sua próxima experiência começa aqui.</h2>
-    <p class="a lead" style="--d:.3;font-size:32px">O celular ao lado é o app de verdade: explore, abra um evento, compre e receba o ingresso com QR Code.</p>
+    <p class="a lead" style="--d:.3;font-size:32px">Experiências por categoria, fotos e descrições, mapa do que está perto, o AFORA CLUB e os benefícios exclusivos, como alguém usaria no dia a dia.</p>
   </div>
   <div class="a zoom" style="--d:.25;flex:none;width:462px;height:962px;margin:-40px 0">
-    <div class="phone" style="width:416px;transform:scale(1.11);transform-origin:top left"><iframe id="liveapp" title="App AFORA ao vivo" data-src="../" style="width:390px;height:844px;background:#4d2535"></iframe></div>
+    <div class="phone" style="width:416px;transform:scale(1.11);transform-origin:top left"><video id="appdemo" src="img/s09-uso-app.mp4" poster="img/s09-uso-app.jpg" autoplay muted loop playsinline preload="auto" aria-label="Gravação de tela: uma pessoa usando o app AFORA" style="display:block;width:390px;height:844px;object-fit:cover;border-radius:45px;background:#4d2535"></video><iframe id="liveapp" title="App AFORA ao vivo" data-src="../" style="display:none;width:390px;height:844px;background:#4d2535"></iframe></div>
   </div>
   <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:22px">
     <div class="a" style="--d:.5;display:flex;flex-direction:column;align-items:center;gap:22px;background:var(--creme);color:var(--marsala);border-radius:34px;padding:34px 34px 30px;animation:glow 4s ease-in-out infinite">
@@ -284,10 +284,11 @@ Experiências: repetição e descoberta. Conexões: vontade de conhecer gente. B
       <p style="font:700 36px var(--sans);text-align:center">Experimente agora</p>
       <p style="font-size:26px;color:var(--muted);text-align:center;margin-top:-12px">Aponte a câmera do celular</p>
     </div>
-    <button id="appReset" class="a" style="--d:.7;height:46px;padding:0 22px;border-radius:999px;border:1.5px solid rgba(238,224,209,.35);background:transparent;color:var(--creme);font:700 20px var(--sans);cursor:pointer">↻ Recomeçar o app</button>
+    <div class="a" style="--d:.7;display:flex;gap:12px"><button id="appMode" style="height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--verde);color:#2d3a47;font:700 20px var(--sans);cursor:pointer">▶ Usar o app ao vivo</button><button id="appReset" style="height:46px;padding:0 22px;border-radius:999px;border:1.5px solid rgba(238,224,209,.35);background:transparent;color:var(--creme);font:700 20px var(--sans);cursor:pointer">↻ Recomeçar</button></div>
   </div>
-  <aside hidden>Slide-chave: o app existe e funciona. O celular do meio é o app real, clicável.
-Demonstre: Explorar → Oficina de Cerâmica → Garantir ingresso → compra → ingresso com QR Code.
+  <aside hidden>Slide-chave: o app existe e funciona. O celular mostra uma gravação de uso real (cerca de 85 s, em loop):
+tela inicial → carrossel de experiências → agenda → categorias → mapa com as experiências por perto → detalhes da Oficina de Cerâmica → Explorar por categoria → Benefícios → AFORA CLUB → assinatura (o app vira o tema VIP escuro) → resgate de um benefício exclusivo.
+Quer mostrar ao vivo? Clique em "Usar o app ao vivo": o celular vira o app real, clicável.
 Dica: e-mail marina.alves@email.com e senha 123456; "Preencher teste" e "Usar cartão de teste" agilizam.
 Convide a banca a escanear o QR Code e testar no próprio celular.</aside>
 </section>
@@ -493,13 +494,28 @@ function onEnter(s, fromAnother) {
   try { sparkle.pause(); } catch (e) {}
   if (fromAnother && s.hasAttribute('data-sparkle')) { try { sparkle.currentTime = 0; sparkle.play().catch(() => {}); } catch (e) {} }
   if (jline) { jline.style.transition = 'none'; jline.style.width = '0'; if (s.contains(jline)) requestAnimationFrame(() => requestAnimationFrame(() => { jline.style.transition = ''; jline.style.width = 'calc(100% - 104px)'; })); }
-  if (s.hasAttribute('data-app')) { const f = document.getElementById('liveapp'); if (!f.src) f.src = f.dataset.src; }
+  if (s.hasAttribute('data-app')) setAppMode(false);
   resetInvite();
   s.querySelectorAll('video').forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
 }
 
 // live app
-document.getElementById('appReset').addEventListener('click', () => { const f = document.getElementById('liveapp'); f.src = f.dataset.src + '?r=' + Date.now(); });
+const demo = document.getElementById('appdemo'), modeBtn = document.getElementById('appMode');
+let liveMode = false;
+function setAppMode(live) {
+  liveMode = live;
+  const f = document.getElementById('liveapp');
+  if (live && !f.src) f.src = f.dataset.src;
+  f.style.display = live ? 'block' : 'none';
+  demo.style.display = live ? 'none' : 'block';
+  if (live) demo.pause(); else { demo.currentTime = 0; demo.play().catch(() => {}); }
+  modeBtn.textContent = live ? '▶ Ver demonstração' : '▶ Usar o app ao vivo';
+}
+modeBtn.addEventListener('click', () => setAppMode(!liveMode));
+document.getElementById('appReset').addEventListener('click', () => {
+  if (liveMode) { const f = document.getElementById('liveapp'); f.src = f.dataset.src + '?r=' + Date.now(); }
+  else { demo.currentTime = 0; demo.play().catch(() => {}); }
+});
 const live = document.getElementById('liveapp');
 live.addEventListener('mouseleave', () => { live.blur(); window.focus(); });
 
