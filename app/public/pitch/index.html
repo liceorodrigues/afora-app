@@ -90,6 +90,8 @@ body.notes #notes{display:block}
 .sw{height:130px;border-radius:22px;animation:swglow 6s ease-in-out infinite;animation-delay:calc(var(--k) * 1.1s + 1.2s)}
 .levitate{animation:levitate 5.5s ease-in-out infinite alternate}
 .mono-float{animation:logoglow 4.5s ease-in-out infinite}
+.qmark{animation:qfloat 9s ease-in-out infinite alternate}
+@keyframes qfloat{0%{transform:translateY(-18px) rotate(-4deg)}100%{transform:translateY(18px) rotate(3deg)}}
 .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.6s var(--ease);transition-delay:calc(var(--d,0) * 1s)}
 .active .draw{stroke-dashoffset:0}
 .slide:not(.active) .draw{transition:none}
@@ -141,10 +143,24 @@ Depois, mais baixo, como provocação: "E se uma das melhores experiências da s
 </section>
 
 <section class="slide light" style="justify-content:center" data-title="O que impede">
-  <svg class="star" style="left:1660px;top:250px;color:var(--vinho)"><use href="#i-star"/></svg>
-  <svg class="star" style="left:1540px;top:780px;width:18px;height:18px;animation-delay:1.8s;color:var(--vinho)"><use href="#i-star"/></svg>
-  <h1 class="a" style="--d:.1;font-size:140px;line-height:1.05;width:1664px">O que impede as pessoas<br>de <span class="accent"><em>viverem mais?</em></span></h1>
-  <aside hidden>Pausa. Deixe a pergunta no ar antes de mostrar as quatro respostas.</aside>
+  <p class="serif qmark" aria-hidden="true" style="position:absolute;right:70px;top:-160px;font-size:1150px;line-height:1;color:var(--vinho);opacity:.1"><em>?</em></p>
+  <svg class="star" style="left:1560px;top:210px;width:34px;height:34px;color:var(--vinho)"><use href="#i-star"/></svg>
+  <svg class="star" style="left:1700px;top:820px;width:20px;height:20px;animation-delay:1.8s;color:var(--vinho)"><use href="#i-star"/></svg>
+  <svg class="star" style="left:1240px;top:150px;width:16px;height:16px;animation-delay:3s;color:var(--vinho)"><use href="#i-star"/></svg>
+  <div style="position:relative">
+    <p class="kicker a" style="--d:.05;margin-bottom:34px">Antes da AFORA</p>
+    <h1 class="a" style="--d:.15;font-size:140px;line-height:1.05;width:1664px">O que impede as pessoas<br>de <span class="accent"><em>viverem mais?</em></span></h1>
+    <svg aria-hidden="true" width="720" height="60" viewBox="0 0 720 60" style="display:block;margin:6px 0 0 175px;overflow:visible">
+      <path class="draw" style="--len:820;--d:.9" d="M6 34 C 160 8, 330 54, 470 26 S 650 12, 712 30" fill="none" stroke="#8c2f4f" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <div style="display:flex;gap:16px;margin-top:64px">
+      <span class="pill a" style="--d:1.3;border-color:rgba(77,37,53,.25);display:flex;align-items:center;gap:12px"><svg style="width:28px;height:28px;color:var(--vinho)"><use href="#i-repeat"/></svg>Repetição</span>
+      <span class="pill a" style="--d:1.45;border-color:rgba(77,37,53,.25);display:flex;align-items:center;gap:12px"><svg style="width:28px;height:28px;color:var(--vinho)"><use href="#i-search"/></svg>Descoberta</span>
+      <span class="pill a" style="--d:1.6;border-color:rgba(77,37,53,.25);display:flex;align-items:center;gap:12px"><svg style="width:28px;height:28px;color:var(--vinho)"><use href="#i-cal"/></svg>Organização</span>
+      <span class="pill a" style="--d:1.75;border-color:rgba(77,37,53,.25);display:flex;align-items:center;gap:12px"><svg style="width:28px;height:28px;color:var(--vinho)"><use href="#i-users"/></svg>Conexão</span>
+    </div>
+  </div>
+  <aside hidden>Pausa. Deixe a pergunta no ar. As quatro respostas aparecem embaixo e cada uma ganha um slide a seguir.</aside>
 </section>
 <section class="slide night" style="padding:0" data-title="Dor 1: Repetição">
   <div class="a zoom" style="--d:.2;position:absolute;right:0;top:190px;width:1140px;height:641px;border-radius:36px 0 0 36px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(0,0,0,.8)"><img class="kb" src="img/s03-repeticao.webp" alt="A mesma pessoa fazendo o mesmo caminho em Brasília, do amanhecer à noite" style="width:1140px;height:641px;object-fit:cover"></div>
