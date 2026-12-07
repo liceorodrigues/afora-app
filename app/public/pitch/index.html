@@ -199,7 +199,7 @@ Depois, mais baixo, como provocação: "E se uma das melhores experiências da s
   <aside hidden>Conexão: vontade de conhecer pessoas e fazer coisas novas. A AFORA responde a cada uma dessas quatro dores nos próximos slides.</aside>
 </section>
 
-<section class="slide night" style="gap:28px;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#2a1b22 0%,#1a1216 70%)" data-title="Arquitetura das experiências">
+<section class="slide night" style="gap:28px;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#2a1b22 0%,#1a1216 70%)" data-title="Arquitetura das experiências" data-thread-arch>
   <svg aria-hidden="true" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0;opacity:.3">
     <defs>
       <pattern id="bp-fine" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#eee0d1" stroke-width=".6" opacity=".35"/></pattern>
@@ -212,7 +212,7 @@ Depois, mais baixo, como provocação: "E se uma das melhores experiências da s
   <div style="position:relative"><p class="kicker a">Como cada evento é pensado?</p><h2 class="a" style="--d:.15;margin-top:16px;font-size:92px">Arquitetura das experiências</h2></div>
   <div style="position:relative;height:580px;margin-top:8px">
     <svg width="1664" height="250" viewBox="0 0 1664 250" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true">
-      <path class="draw" style="--len:1500;--d:1.5" d="M193 250 Q832 -170 1471 250" fill="none" stroke="#c0d58f" stroke-width="3" stroke-linecap="round"/>
+      <path id="archMain" d="M193 250 Q832 -170 1471 250" fill="none" stroke="#c0d58f" stroke-width="3" stroke-linecap="round" style="visibility:hidden"/>
       <path class="draw" style="--len:190;--d:2.3" d="M619 70 V250" fill="none" stroke="#c0d58f" stroke-width="3" stroke-linecap="round" opacity=".6"/>
       <path class="draw" style="--len:190;--d:2.3" d="M1045 70 V250" fill="none" stroke="#c0d58f" stroke-width="3" stroke-linecap="round" opacity=".6"/>
     </svg>
@@ -493,7 +493,7 @@ Encerramento: "AFORA. Saia do automático."</aside>
 
 <svg id="thread" aria-hidden="true" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity .6s ease">
   <path id="threadPath" d="M-30 1000 C 180 930, 360 1050, 600 990 S 980 920, 1220 985 S 1640 1050, 1950 965" fill="none" stroke="#8c2f4f" stroke-width="5" stroke-linecap="round" style="transition:stroke .8s ease"/>
-  <g id="threadTip" style="transition:color .8s ease;color:#8c2f4f"><circle r="16" fill="currentColor" opacity=".18"/><use href="#i-star" x="-13" y="-13" width="26" height="26"/></g>
+  <g id="threadTip" style="transition:color .8s ease,opacity .5s ease;color:#8c2f4f"><circle r="16" fill="currentColor" opacity=".18"/><use href="#i-star" x="-13" y="-13" width="26" height="26"/></g>
 </svg>
 </div></div>
 
@@ -536,24 +536,49 @@ const next = () => go(cur + 1), prev = () => go(cur - 1);
 // per-slide behaviour
 const jline = document.getElementById('jline');
 const sparkle = window.__sparkle = new Audio('img/brilho.mp3'); sparkle.preload = 'auto'; sparkle.volume = .9;
-// a hand-drawn line that keeps walking across the pain-point slides
+// A hand-drawn line that keeps walking across the pain-point slides (3-7)
+// and, on the next slide, bends itself into the arch of "Arquitetura das experiências".
 const threadSvg = document.getElementById('thread'), tPath = document.getElementById('threadPath'), tTip = document.getElementById('threadTip');
-const tLen = tPath.getTotalLength(); tPath.style.strokeDasharray = tLen; tPath.style.strokeDashoffset = tLen;
 const threadSlides = slides.filter(x => x.hasAttribute('data-thread'));
-let tProg = 0, tAnim = 0;
+const archSlide = slides.find(x => x.hasAttribute('data-thread-arch'));
+const N = 160, ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const sample = (el, map) => { const L = el.getTotalLength(); return Array.from({ length: N }, (_, i) => map(el.getPointAtLength(L * i / (N - 1)))); };
+const wavePts = sample(tPath, p => ({ x: p.x, y: p.y }));
+function archPts() {   // the slide's own arch, in stage coordinates
+  const a = document.getElementById('archMain'), svg = a.ownerSVGElement;
+  const k = stage.getBoundingClientRect().width / 1920, r = svg.getBoundingClientRect(), st = stage.getBoundingClientRect();
+  const ox = (r.left - st.left) / k, oy = (r.top - st.top) / k;
+  return sample(a, p => ({ x: ox + p.x, y: oy + p.y }));
+}
+let pts = wavePts, tLen = 0, tProg = 0, tAnim = 0, isArch = false;
+function setD(ps) { pts = ps; tPath.setAttribute('d', 'M' + ps.map(q => q.x.toFixed(1) + ' ' + q.y.toFixed(1)).join(' L ')); tLen = tPath.getTotalLength(); tPath.style.strokeDasharray = tLen; }
 function setThread(pv) { tProg = pv; tPath.style.strokeDashoffset = tLen * (1 - pv); const pt = tPath.getPointAtLength(Math.max(1, tLen * pv)); tTip.setAttribute('transform', `translate(${pt.x},${pt.y})`); }
+function run(dur, fn, delay = 0) { cancelAnimationFrame(tAnim); const t0 = performance.now() + delay; const step = now => { const x = Math.max(0, Math.min(1, (now - t0) / dur)); fn(ease(x)); if (x < 1) tAnim = requestAnimationFrame(step); }; tAnim = requestAnimationFrame(step); }
 function moveThread(s) {
+  if (s === archSlide) {
+    threadSvg.style.opacity = 1; tTip.style.opacity = 0; tPath.style.stroke = '#c0d58f';
+    const target = archPts();
+    if (!isArch && tProg > .98 && threadSvg.dataset.on) {
+      // came from the last pain point: the finished line bends into the arch
+      const from = pts.map(q => ({ ...q })); isArch = true;
+      run(1600, e => { setD(from.map((q, i) => ({ x: q.x + (target[i].x - q.x) * e, y: q.y + (target[i].y - q.y) * e }))); tPath.style.strokeWidth = 5 - 2 * e; setThread(1); });
+    } else {
+      // arrived from elsewhere: draw the arch as the slide always did
+      isArch = true; setD(target); tPath.style.strokeWidth = 3; setThread(0);
+      run(1600, e => setThread(e), 1500);
+    }
+    threadSvg.dataset.on = 1; return;
+  }
   const k = threadSlides.indexOf(s);
-  threadSvg.style.opacity = k < 0 ? 0 : 1;
-  if (k < 0) { cancelAnimationFrame(tAnim); setThread(0); return; }
+  if (k < 0) { cancelAnimationFrame(tAnim); threadSvg.style.opacity = 0; delete threadSvg.dataset.on; isArch = false; setD(wavePts); tPath.style.strokeWidth = 5; setThread(0); return; }
+  threadSvg.style.opacity = 1; threadSvg.dataset.on = 1; tTip.style.opacity = 1;
+  if (isArch) { isArch = false; setD(wavePts); tPath.style.strokeWidth = 5; setThread(1); }
   const col = s.classList.contains('light') ? '#8c2f4f' : '#c0d58f';
   tPath.style.stroke = col; tTip.style.color = col;
-  const from = tProg, to = (k + 1) / threadSlides.length, t0 = performance.now(), dur = 1500;
-  cancelAnimationFrame(tAnim);
-  const step = now => { const x = Math.min(1, (now - t0) / dur), e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; setThread(from + (to - from) * e); if (x < 1) tAnim = requestAnimationFrame(step); };
-  tAnim = requestAnimationFrame(step);
+  const from = tProg, to = (k + 1) / threadSlides.length;
+  run(1500, e => setThread(from + (to - from) * e));
 }
-setThread(0);
+setD(wavePts); setThread(0);
 function onEnter(s, fromAnother) {
   moveThread(s);
   try { sparkle.pause(); } catch (e) {}
