@@ -1,6 +1,6 @@
 // Records a scripted "screen recording" of someone using the AFORA app, with a visible finger.
 // Usage (from app/): npm run build && npx vite preview --port 4173, then
-//   node scripts/record-demo.cjs <out-dir>   -> a .webm; convert with ffmpeg to public/pitch/img/s09-uso-app.mp4
+//   node scripts/record-demo.cjs <out-dir> 'http://localhost:4173/?acesso=<chave>'   -> a .webm; convert with ffmpeg to public/pitch/img/s09-uso-app.mp4
 const { chromium } = require('playwright');
 const OUT = process.argv[2];
 const URL = process.argv[3] || 'http://localhost:4173/';
