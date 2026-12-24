@@ -6,7 +6,6 @@
 <title>AFORA · Pitch</title>
 <meta name="theme-color" content="#1a1216">
 <meta name="robots" content="noindex, nofollow">
-<script src="../gate.js"></script>
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap" rel="stylesheet">
@@ -463,7 +462,6 @@ AFORA.</aside>
 <div id="notes"></div>
 
 <script>
-if (!window.__AFORA_LOCKED) {
 const stage = document.getElementById('stage');
 const slides = [...document.querySelectorAll('.slide')];
 const bar = document.getElementById('bar'), count = document.getElementById('count'), notes = document.getElementById('notes');
@@ -596,7 +594,6 @@ addEventListener('touchend', e => { if (tx === null) return; const dx = e.change
 let uiT; addEventListener('mousemove', () => { document.body.classList.add('show-ui'); clearTimeout(uiT); uiT = setTimeout(() => document.body.classList.remove('show-ui'), 2200); });
 
 go((parseInt(location.hash.slice(1), 10) || 1) - 1);
-}
 </script>
 </body>
 </html>
